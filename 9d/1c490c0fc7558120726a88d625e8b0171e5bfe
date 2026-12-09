@@ -1,0 +1,29 @@
+SECURITY.md
+  s_ef4ea4ea08c21b::t_4708c7fca055d1 67
+docs/RELEASE-0.3.7.md
+  s_ef4ea4ea08c21b::t_8b0c109885af1c 28-31
+reference/synthid-runner-linux-cpu.lock
+  s_ef4ea4ea08c21b::t_a1e9c46d60780d 11
+reference/synthid-runner-lock-v1.json
+  s_ef4ea4ea08c21b::t_218fa5f66a03b1 67-69
+release-manifest-v1.json
+  s_ef4ea4ea08c21b::t_7fda64d4de384d 229,234
+reports/security/december-update-2026-12-09.json
+  s_ef4ea4ea08c21b::t_d1b75a83365099 31,175-226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9d1c490c0fc7558120726a88d625e8b0171e5bfe",
+  "prompts": {},
+  "sessions": {
+    "s_ef4ea4ea08c21b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d171150c-6fd6-454c-9209-523fa6efc27d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
