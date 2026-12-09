@@ -51,7 +51,9 @@ def main() -> None:
             bundle.extractall(work / "source", filter="data")
         source, = (work / "source").iterdir()
         version = dict(line.split("=", 1) for line in (source / "VERSION.dat").read_text().splitlines() if "=" in line)
-        actual = f'{version["MAJOR"]}.{version["MINOR"]}.{version["PATCH"]}-{version["PRE_RELEASE_TAG"]}'
+        actual = f'{version["MAJOR"]}.{version["MINOR"]}.{version["PATCH"]}'
+        if version["PRE_RELEASE_TAG"]:
+            actual += f'-{version["PRE_RELEASE_TAG"]}'
         if actual != pin["version"]:
             raise ValueError(f"unexpected OpenSSL source version: {actual}")
         flags = ["no-shared", "no-module", "no-tests", "no-legacy", "--libdir=lib", f"--prefix={prefix.as_posix()}"]

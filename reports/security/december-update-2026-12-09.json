@@ -1,0 +1,228 @@
+{
+  "schema": "declawd.rust-osv-review/v1",
+  "observed_at": "2026-12-09T18:54:54.481218+00:00",
+  "scanner_version": "2.7.0",
+  "cargo_lock_sha256": "21d297523efafa41637774d1d26fd5217d950e2e160f39778ca8bf5e3cede90e",
+  "audited_packages": 359,
+  "findings": [
+    {
+      "package": {
+        "name": "chrono",
+        "version": "0.4.45",
+        "ecosystem": "crates.io",
+        "purl": "pkg:cargo/chrono@0.4.45"
+      },
+      "id": "RUSTSEC-2026-0543",
+      "aliases": [],
+      "decision": "informational_unmaintained"
+    },
+    {
+      "package": {
+        "name": "proc-macro-error",
+        "version": "1.0.4",
+        "ecosystem": "crates.io",
+        "purl": "pkg:cargo/proc-macro-error@1.0.4"
+      },
+      "id": "RUSTSEC-2024-0370",
+      "aliases": [],
+      "decision": "informational_unmaintained"
+    }
+  ],
+  "scope": "Full-lock OSV scan after the December crate updates, the c2pa 0.92.5 SDK update and the OpenSSL 3.5.10 pin, with the Python runner audit after the filelock update. Published 0.3.6 artefacts retain their original dependencies.",
+  "updated_packages": [
+    {
+      "name": "serde_json",
+      "from": "1.0.154",
+      "to": "1.0.157",
+      "advisories": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ],
+      "runtime_reachability": "not established"
+    },
+    {
+      "name": "url",
+      "from": "2.5.8",
+      "to": "2.5.9",
+      "advisories": [
+        "RUSTSEC-2026-0592"
+      ],
+      "runtime_reachability": "not established"
+    },
+    {
+      "name": "curve25519-dalek",
+      "from": "5.0.0",
+      "to": "5.1.0",
+      "advisories": [
+        "RUSTSEC-2026-0620"
+      ],
+      "runtime_reachability": "not established"
+    },
+    {
+      "name": "c2pa",
+      "from": "0.92.1",
+      "to": "0.92.5",
+      "advisories": [],
+      "reason": "Requires ed25519-dalek 3.0.0, which removes curve25519-dalek 4.1.3."
+    },
+    {
+      "name": "zip",
+      "from": "9.5.1",
+      "to": "9.9.0",
+      "advisories": [],
+      "reason": "c2pa 0.92.5 requires 9.6.1 or newer."
+    },
+    {
+      "name": "serde",
+      "from": "1.0.229",
+      "to": "1.0.230",
+      "advisories": [],
+      "reason": "1.0.229 is yanked."
+    },
+    {
+      "name": "serde_core",
+      "from": "1.0.229",
+      "to": "1.0.230",
+      "advisories": [],
+      "reason": "1.0.229 is yanked."
+    },
+    {
+      "name": "serde_derive",
+      "from": "1.0.229",
+      "to": "1.0.230",
+      "advisories": [],
+      "reason": "1.0.229 is yanked."
+    },
+    {
+      "name": "pin-project-lite",
+      "from": "0.2.17",
+      "to": "0.2.19",
+      "advisories": [],
+      "reason": "0.2.17 is yanked."
+    }
+  ],
+  "removed_packages": [
+    {
+      "name": "curve25519-dalek",
+      "version": "4.1.3",
+      "advisories": [
+        "RUSTSEC-2026-0620"
+      ],
+      "reason": "The 4.x series has no fixed release. ed25519-dalek 3.0.0 uses the 5.x series."
+    }
+  ],
+  "rustsec_exclusions": [],
+  "retired_classifications": [
+    {
+      "name": "block-buffer",
+      "version": "0.10.4",
+      "id": "GHSA-qwgh-2vcv-g2f7",
+      "reason": "The review period ended on 28 November 2026. OSV's record now carries the maintainer's range, 0.11.0 up to 0.12.1, and reports no finding for this version."
+    }
+  ],
+  "sdk_source_review": [
+    "src/jumbf_io.rs, src/asset_io.rs, src/asset_handlers/png_io.rs and src/asset_handlers/jpeg_io.rs are byte-identical in the c2pa 0.92.1 and 0.92.5 crates.",
+    "The c2pa feature table is identical in both versions. Default and network features remain disabled."
+  ],
+  "native": {
+    "from": {
+      "version": "3.5.10-dev",
+      "source_revision": "84dda7853c130429210b37bee9e5b62366ca8bce"
+    },
+    "to": {
+      "version": "3.5.10",
+      "release_tag": "openssl-3.5.10",
+      "source_revision": "938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
+      "source_sha256": "d02b6e969838d102887af8f3956e2710472dae2a070b4d943f5c76d1885a5672"
+    },
+    "commits_between": 65,
+    "advisories": [
+      "https://openssl-library.org/news/secadv/20261117.txt",
+      "https://openssl-library.org/news/secadv/20261124.txt",
+      "https://openssl-library.org/news/secadv/20261201.txt"
+    ],
+    "fixed_in_3_5_10": [
+      "CVE-2026-35190",
+      "CVE-2026-107493",
+      "CVE-2026-124709",
+      "CVE-2026-84786",
+      "CVE-2026-107494",
+      "CVE-2026-121482",
+      "CVE-2026-84785",
+      "CVE-2026-120666"
+    ],
+    "severity": "Low",
+    "not_affecting_3_5": [
+      "CVE-2026-120665",
+      "CVE-2026-120667",
+      "CVE-2026-123780"
+    ],
+    "runtime_reachability": "not established",
+    "build_guard": "openssl-sys reports version number 305000a0 for both the 3.5.10 release and the 3.5.10-dev build. The 0.3.6 guard required a final digit of f for a release and so refused 3.5.10. The guard now reads OPENSSL_VERSION_PRE_RELEASE from opensslv.h."
+  },
+  "validation": {
+    "host": "aarch64-apple-darwin with Rust 1.96.0 and the pinned OpenSSL 3.5.10 build",
+    "rust": "80 tests passed across all targets from a clean build",
+    "clippy": "all targets and features passed with warnings denied",
+    "python": "151 reference tests and 21 future registration tests passed",
+    "rustsec": "cargo-audit 0.22.0 found no vulnerabilities and two allowed unmaintained warnings",
+    "licences": "regenerated with cargo-about 0.8.4 and verified",
+    "package": "cargo package verified the 0.3.7 crate",
+    "guard": "a build against the 3.5.10-dev libraries was refused",
+    "left_to_ci": [
+      "Linux, Windows and Intel Mac builds",
+      "c2patool 0.27.12 fixture comparison",
+      "GPT-2 oracle with the updated runner lock"
+    ],
+    "python_runner": "runtime lock, advisory audit, CycloneDX inventory and SynthID bundle checks passed",
+    "inventories": "Rust and Python CycloneDX 1.5 inventories generated twice with identical bytes and validated"
+  },
+  "python_runner": {
+    "lock": "reference/synthid-runner-lock-v1.json",
+    "locked_package_count": 40,
+    "updated_package": {
+      "name": "filelock",
+      "from": "4.2.4",
+      "to": "4.3.3",
+      "wheel_sha256": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+      "advisory_count": 30,
+      "advisories": [
+        "CVE-2026-144333",
+        "CVE-2026-144334",
+        "CVE-2026-144335",
+        "CVE-2026-144336",
+        "CVE-2026-144338",
+        "CVE-2026-144339",
+        "CVE-2026-144340",
+        "CVE-2026-144342",
+        "CVE-2026-144349",
+        "CVE-2026-144350",
+        "CVE-2026-144351",
+        "CVE-2026-144352",
+        "CVE-2026-144353",
+        "CVE-2026-144381",
+        "CVE-2026-144382",
+        "CVE-2026-144383",
+        "CVE-2026-144384",
+        "CVE-2026-144385",
+        "CVE-2026-144386",
+        "CVE-2026-144387",
+        "CVE-2026-144388",
+        "CVE-2026-144389",
+        "CVE-2026-144391",
+        "CVE-2026-144392",
+        "CVE-2026-144393",
+        "CVE-2026-144394",
+        "CVE-2026-144395",
+        "CVE-2026-144403",
+        "CVE-2026-144404",
+        "CVE-2026-144405"
+      ],
+      "first_release_without_findings": "4.3.0",
+      "runtime_reachability": "not established"
+    },
+    "audit": "pip-audit 2.10.1 against OSV reports no findings for the 40 locked packages",
+    "exclusions": []
+  }
+}

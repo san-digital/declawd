@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -13,8 +13,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "2.7.0"
-BLOCK_BUFFER_REVIEW_BY = date(2026, 11, 28)
-BLOCK_BUFFER_CHECKSUM = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+UNMAINTAINED = {("RUSTSEC-2024-0370", "proc-macro-error"), ("RUSTSEC-2026-0543", "chrono")}
 
 
 def inventory(lock):
@@ -35,7 +34,7 @@ def inventory(lock):
 
 
 def review(report, lock):
-    expected, checksums = inventory(lock)
+    expected, _ = inventory(lock)
     results = report.get("results")
     if not isinstance(results, list) or len(results) != 1:
         raise ValueError("OSV must report exactly one Cargo.lock inventory")
@@ -61,15 +60,7 @@ def review(report, lock):
             if not isinstance(identifier, str) or not isinstance(aliases, list):
                 raise ValueError("OSV returned invalid advisory identifiers")
             decision = "blocked"
-            if (
-                key == ("crates.io", "block-buffer", "0.10.4")
-                and identifier == "GHSA-qwgh-2vcv-g2f7"
-                and not aliases
-                and datetime.now(timezone.utc).date() <= BLOCK_BUFFER_REVIEW_BY
-                and checksums.get(key) == BLOCK_BUFFER_CHECKSUM
-            ):
-                decision = "outside_upstream_affected_range_0.11.0_to_0.12.1"
-            elif identifier == "RUSTSEC-2024-0370" and key[1] == "proc-macro-error":
+            if (identifier, key[1]) in UNMAINTAINED:
                 affected = vulnerability.get("affected", [])
                 if affected and all(
                     item.get("database_specific", {}).get("informational") == "unmaintained"

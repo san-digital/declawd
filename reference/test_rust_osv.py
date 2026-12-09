@@ -85,34 +85,32 @@ class RustOsvTests(unittest.TestCase):
         self.entry("rsa")["vulnerabilities"] = [{"id": "RUSTSEC-2023-0071", "aliases": ["CVE-unknown"]}]
         self.assertEqual(self.review()[0]["decision"], "blocked")
 
-    def test_block_buffer_range_review_is_exact(self):
-        self.entry("block-buffer", "0.10.4")["vulnerabilities"] = [{"id": "GHSA-qwgh-2vcv-g2f7"}]
-        self.assertEqual(self.review()[0]["decision"], "outside_upstream_affected_range_0.11.0_to_0.12.1")
-        self.entry("block-buffer", "0.12.1")["vulnerabilities"] = [{"id": "GHSA-qwgh-2vcv-g2f7"}]
-        self.assertIn("blocked", [row["decision"] for row in self.review()])
-
-    def test_block_buffer_range_review_expires_independently(self):
-        self.entry("block-buffer", "0.10.4")["vulnerabilities"] = [{"id": "GHSA-qwgh-2vcv-g2f7"}]
-        with patch.object(POLICY, "BLOCK_BUFFER_REVIEW_BY", POLICY.date(2000, 1, 1)):
-            self.assertEqual(self.review()[0]["decision"], "blocked")
-
-    def test_block_buffer_checksum_changes_require_review(self):
-        self.entry("block-buffer", "0.10.4")["vulnerabilities"] = [{"id": "GHSA-qwgh-2vcv-g2f7"}]
-        self.lock.write_text(self.lock.read_text().replace(POLICY.BLOCK_BUFFER_CHECKSUM, "0" * 64))
-        self.assertEqual(self.review()[0]["decision"], "blocked")
+    def test_block_buffer_advisory_is_blocked_at_every_version(self):
+        for version in ["0.10.4", "0.12.1"]:
+            self.entry("block-buffer", version)["vulnerabilities"] = [{"id": "GHSA-qwgh-2vcv-g2f7"}]
+        self.assertEqual([row["decision"] for row in self.review()], ["blocked", "blocked"])
 
     def test_zip_regression_advisory_is_blocked(self):
         self.entry("zip")["vulnerabilities"] = [{"id": "GHSA-m665-v7pm-7grj"}]
         self.assertEqual(self.review()[0]["decision"], "blocked")
 
-    def test_only_the_recorded_unmaintained_notice_is_informational(self):
-        entry = self.entry("proc-macro-error")
-        entry["vulnerabilities"] = [{"id": "RUSTSEC-2024-0370", "affected": [
-            {"database_specific": {"informational": "unmaintained"}}
-        ]}]
-        self.assertEqual(self.review()[0]["decision"], "informational_unmaintained")
-        entry["vulnerabilities"][0]["affected"][0]["database_specific"].clear()
-        self.assertEqual(self.review()[0]["decision"], "blocked")
+    def test_only_the_recorded_unmaintained_notices_are_informational(self):
+        for name, identifier in [("proc-macro-error", "RUSTSEC-2024-0370"), ("chrono", "RUSTSEC-2026-0543")]:
+            with self.subTest(name=name):
+                entry = self.entry(name)
+                entry["vulnerabilities"] = [{"id": identifier, "affected": [
+                    {"database_specific": {"informational": "unmaintained"}}
+                ]}]
+                self.assertEqual(self.review()[0]["decision"], "informational_unmaintained")
+                entry["vulnerabilities"][0]["affected"][0]["database_specific"].clear()
+                self.assertEqual(self.review()[0]["decision"], "blocked")
+                del entry["vulnerabilities"]
+
+    def test_unmaintained_notice_on_another_package_is_blocked(self):
+        notice = {"affected": [{"database_specific": {"informational": "unmaintained"}}]}
+        self.entry("chrono")["vulnerabilities"] = [{"id": "RUSTSEC-2024-0370", **notice}]
+        self.entry("zip")["vulnerabilities"] = [{"id": "RUSTSEC-2026-0543", **notice}]
+        self.assertEqual([row["decision"] for row in self.review()], ["blocked", "blocked"])
 
     def test_git_dependency_requires_inventory_review(self):
         self.lock.write_text(self.lock.read_text().replace(

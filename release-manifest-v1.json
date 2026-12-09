@@ -1,6 +1,6 @@
 {
   "schema": "declawd.release-manifest/v1",
-  "release": "v0.3.6-source-contract",
+  "release": "v0.3.7-source-contract",
   "source_revision": null,
   "files": [
     {
@@ -226,12 +226,12 @@
     {
       "path": "reference/synthid-runner-linux-cpu.lock",
       "byte_length": 4037,
-      "sha256": "3038630eae8223cbdb0f3be77d2fbfe3ef11c1e41f46ef47c9795fb5efb993f4"
+      "sha256": "56fc8b332f19444df371959531175737e1c380411853b7dec58aaf0a66607d6a"
     },
     {
       "path": "reference/synthid-runner-lock-v1.json",
       "byte_length": 16741,
-      "sha256": "998d095345409362fe5870d895a5836d54ddc76e731082e07aa0cebcde2c6a1f"
+      "sha256": "e01d6c239e907a265d1e2ee8e95ef6c2d87ebcb34b06cb25ecc4e08783abd9d9"
     },
     {
       "path": "reference/synthid-runner-install-requirements.txt",
