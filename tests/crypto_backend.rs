@@ -3,74 +3,55 @@
 mod build_policy;
 
 #[test]
-fn accepts_patched_openssl_lts() {
-    assert!(build_policy::backend_is_supported(
-        Some("305000a0"),
-        None,
-        true
-    ));
-    for version in ["305000af", "305000bf"] {
+fn accepts_openssl_lts_releases_from_3_5_10() {
+    for version in ["305000a0", "305000b0", "305001f0"] {
         assert!(build_policy::backend_is_supported(
             Some(version),
             None,
-            false
+            Some("")
         ));
     }
 }
 
 #[test]
-fn rejects_old_unsupported_and_unverified_backends() {
+fn rejects_old_unsupported_and_development_backends() {
     for version in [
         None,
         Some("invalid"),
-        Some("3050009f"),
-        Some("3060003f"),
-        Some("4000000f"),
-        Some("305000a0"),
+        Some("30500090"),
+        Some("30600030"),
+        Some("40000000"),
     ] {
-        assert!(!build_policy::backend_is_supported(version, None, false));
+        assert!(!build_policy::backend_is_supported(version, None, Some("")));
+    }
+    for pre_release in [None, Some("-dev"), Some("-beta1")] {
+        assert!(!build_policy::backend_is_supported(
+            Some("305000a0"),
+            None,
+            pre_release
+        ));
     }
     assert!(!build_policy::backend_is_supported(
-        Some("305000af"),
+        Some("305000a0"),
         Some("true"),
-        true
+        Some("")
     ));
 }
 
 #[test]
-fn verifies_snapshot_source_target_and_library_bytes() {
-    use sha2::{Digest, Sha256};
-    let directory = tempfile::tempdir().unwrap();
-    let prefix = directory.path();
-    std::fs::create_dir(prefix.join("lib")).unwrap();
-    let mut receipt: serde_json::Value =
-        serde_json::from_str(include_str!("../native/openssl-lts.json")).unwrap();
-    receipt["target"] = "aarch64-apple-darwin".into();
-    for name in ["libcrypto.a", "libssl.a"] {
-        std::fs::write(prefix.join("lib").join(name), name.as_bytes()).unwrap();
-        receipt["libraries"][name] = hex::encode(Sha256::digest(name.as_bytes())).into();
+fn reads_the_pre_release_tag_from_the_version_header() {
+    let release = "/* Could be: #define OPENSSL_VERSION_PRE_RELEASE \"-alpha.1\" */\n# define OPENSSL_VERSION_PRE_RELEASE \"\"\n";
+    assert_eq!(build_policy::pre_release_tag(release), Some(""));
+    assert_eq!(
+        build_policy::pre_release_tag("#define OPENSSL_VERSION_PRE_RELEASE \"-dev\"\r\n"),
+        Some("-dev")
+    );
+    for header in [
+        "",
+        "# define _OPENSSL_VERSION_PRE_RELEASE 0x0L\n",
+        "# define OPENSSL_VERSION_PRE_RELEASE_STR \"\"\n",
+        "# define OPENSSL_VERSION_PRE_RELEASE\n",
+    ] {
+        assert_eq!(build_policy::pre_release_tag(header), None);
     }
-    let pin: serde_json::Value =
-        serde_json::from_str(include_str!("../native/openssl-lts.json")).unwrap();
-    std::fs::write(
-        prefix.join("openssl-build.json"),
-        serde_json::to_vec(&receipt).unwrap(),
-    )
-    .unwrap();
-    assert!(build_policy::snapshot_is_reviewed(
-        prefix,
-        "aarch64-apple-darwin",
-        &pin
-    ));
-    assert!(!build_policy::snapshot_is_reviewed(
-        prefix,
-        "x86_64-apple-darwin",
-        &pin
-    ));
-    std::fs::write(prefix.join("lib/libcrypto.a"), b"modified").unwrap();
-    assert!(!build_policy::snapshot_is_reviewed(
-        prefix,
-        "aarch64-apple-darwin",
-        &pin
-    ));
 }

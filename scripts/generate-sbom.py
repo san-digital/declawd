@@ -158,7 +158,7 @@ def validate(
     if any(item.get("name") in {"aws-lc-sys", "rsa"} for item in components):
         raise ValueError("SBOM contains a replaced crypto backend")
     if not any(
-        item.get("name") == "c2pa" and item.get("version") == "0.92.1"
+        item.get("name") == "c2pa" and item.get("version") == "0.92.5"
         for item in components
     ):
         raise ValueError("SBOM does not contain the exact c2pa dependency")

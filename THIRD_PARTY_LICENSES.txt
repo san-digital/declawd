@@ -49,7 +49,7 @@ Package inventory
 - byteorder 1.5.0 | Unlicense OR MIT | https://github.com/BurntSushi/byteorder
 - byteordered 0.6.0 | MIT OR Apache-2.0 | https://github.com/Enet4/byteordered
 - bytes 1.12.1 | MIT | https://github.com/tokio-rs/bytes
-- c2pa 0.92.1 | MIT OR Apache-2.0 | https://github.com/contentauth/c2pa-rs
+- c2pa 0.92.5 | MIT OR Apache-2.0 | https://github.com/contentauth/c2pa-rs
 - c2pa_cbor 0.78.2 | MIT OR Apache-2.0 | https://github.com/contentauth/c2pa-cbor
 - c2pa_raw_crypto 0.3.0 | MIT OR Apache-2.0 | https://github.com/contentauth/c2pa_raw_crypto
 - cc 1.4.4 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs
@@ -79,8 +79,7 @@ Package inventory
 - crunchy 0.2.4 | MIT | https://github.com/eira-fransham/crunchy
 - crypto-common 0.1.6 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits
 - crypto-common 0.2.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits
-- curve25519-dalek 4.1.3 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
-- curve25519-dalek 5.0.0 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
+- curve25519-dalek 5.1.0 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
 - curve25519-dalek-derive 0.1.1 | MIT OR Apache-2.0 | https://github.com/dalek-cryptography/curve25519-dalek
 - darling 0.23.0 | MIT | https://github.com/TedDriggs/darling
 - darling_core 0.23.0 | MIT | https://github.com/TedDriggs/darling
@@ -95,8 +94,8 @@ Package inventory
 - digest 0.10.7 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits
 - digest 0.11.3 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits
 - displaydoc 0.2.7 | MIT OR Apache-2.0 | https://github.com/yaahc/displaydoc
-- ed25519 2.2.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures/tree/master/ed25519
-- ed25519-dalek 2.2.0 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek
+- ed25519 3.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures
+- ed25519-dalek 3.0.0 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek
 - either 1.18.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/either
 - email_address 0.2.9 | MIT | https://github.com/johnstonskj/rust-email_address.git
 - equivalent 1.0.2 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/equivalent
@@ -104,7 +103,6 @@ Package inventory
 - extfmt 0.2.0 | Apache-2.0 | https://github.com/Gilnaa/extfmt
 - fancy-regex 0.19.0 | MIT | https://github.com/fancy-regex/fancy-regex
 - fastrand 2.5.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/fastrand
-- fiat-crypto 0.2.9 | MIT OR Apache-2.0 OR BSD-1-Clause | https://github.com/mit-plv/fiat-crypto
 - fiat-crypto 0.3.0 | MIT OR Apache-2.0 OR BSD-1-Clause | https://github.com/mit-plv/fiat-crypto
 - find-msvc-tools 0.1.11 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs
 - flate2 1.1.9 | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs
@@ -113,7 +111,7 @@ Package inventory
 - foldhash 0.2.0 | Zlib | https://github.com/orlp/foldhash
 - foreign-types 0.3.2 | MIT OR Apache-2.0 | https://github.com/sfackler/foreign-types
 - foreign-types-shared 0.1.1 | MIT OR Apache-2.0 | https://github.com/sfackler/foreign-types
-- form_urlencoded 1.2.2 | MIT OR Apache-2.0 | https://github.com/servo/rust-url
+- form_urlencoded 1.2.3 | MIT OR Apache-2.0 | https://github.com/servo/rust-url
 - fraction 0.17.0 | MIT OR Apache-2.0 | https://github.com/dnsl48/fraction.git
 - funty 2.0.0 | MIT | https://github.com/myrrlyn/funty
 - futures-core 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs
@@ -195,11 +193,12 @@ Package inventory
 - parsenic 0.2.1 | Apache-2.0 OR BSL-1.0 OR MIT | https://github.com/ardaku/parsenic
 - pct-str 2.0.0 | MIT OR Apache-2.0 | https://github.com/timothee-haudebourg/pct-str
 - pem 4.0.0 | MIT | https://github.com/jcreekmore/pem-rs.git
-- pem-rfc7468 0.7.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats/tree/master/pem-rfc7468
+- pem-rfc7468 1.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats
 - percent-encoding 2.3.2 | MIT OR Apache-2.0 | https://github.com/servo/rust-url/
-- pin-project-lite 0.2.17 | Apache-2.0 OR MIT | https://github.com/taiki-e/pin-project-lite
+- pin-project-lite 0.2.19 | Apache-2.0 OR MIT | https://github.com/taiki-e/pin-project-lite
 - pix 0.14.0 | MIT OR Apache-2.0 | https://github.com/DougLau/pix
 - pkcs8 0.10.2 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats/tree/master/pkcs8
+- pkcs8 0.11.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats
 - pkg-config 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/pkg-config-rs
 - png_pong 0.10.0 | Apache-2.0 OR Zlib | https://github.com/AldaronLau/png_pong
 - potential_utf 0.1.6 | Unicode-3.0 | https://github.com/unicode-org/icu4x
@@ -219,7 +218,6 @@ Package inventory
 - rand 0.10.3 | MIT OR Apache-2.0 | https://github.com/rust-random/rand
 - rand_chacha 0.9.0 | MIT OR Apache-2.0 | https://github.com/rust-random/rand
 - rand_core 0.10.1 | MIT OR Apache-2.0 | https://github.com/rust-random/rand_core
-- rand_core 0.6.4 | MIT OR Apache-2.0 | https://github.com/rust-random/rand
 - rand_core 0.9.5 | MIT OR Apache-2.0 | https://github.com/rust-random/rand
 - range-set 0.1.1 | Apache-2.0 | https://github.com/spearman/range-set
 - range-traits 0.3.2 | MIT OR Apache-2.0 | https://github.com/timothee-haudebourg/range-traits
@@ -243,13 +241,13 @@ Package inventory
 - rustversion 1.0.23 | MIT OR Apache-2.0 | https://github.com/dtolnay/rustversion
 - scopeguard 1.2.0 | MIT OR Apache-2.0 | https://github.com/bluss/scopeguard
 - semver 1.0.28 | MIT OR Apache-2.0 | https://github.com/dtolnay/semver
-- serde 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
+- serde 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
 - serde-transcode 1.1.1 | MIT OR Apache-2.0 | https://github.com/sfackler/serde-transcode
 - serde-wasm-bindgen 0.6.5 | MIT | https://github.com/RReverser/serde-wasm-bindgen
 - serde_bytes 0.11.19 | MIT OR Apache-2.0 | https://github.com/serde-rs/bytes
-- serde_core 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
-- serde_derive 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
-- serde_json 1.0.154 | MIT OR Apache-2.0 | https://github.com/serde-rs/json
+- serde_core 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
+- serde_derive 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde
+- serde_json 1.0.157 | MIT OR Apache-2.0 | https://github.com/serde-rs/json
 - serde_spanned 1.1.1 | MIT OR Apache-2.0 | https://github.com/toml-rs/toml
 - serde_with 3.22.0 | MIT OR Apache-2.0 | https://github.com/jonasbb/serde_with/
 - serde_with_macros 3.22.0 | MIT OR Apache-2.0 | https://github.com/jonasbb/serde_with/
@@ -257,13 +255,14 @@ Package inventory
 - sha2 0.10.9 | MIT OR Apache-2.0 | https://github.com/RustCrypto/hashes
 - sha2 0.11.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/hashes
 - shlex 2.0.1 | MIT OR Apache-2.0 | https://github.com/comex/rust-shlex
-- signature 2.2.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/traits/tree/master/signature
+- signature 3.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/traits
 - simd-adler32 0.3.10 | MIT | https://github.com/mcountryman/simd-adler32
 - slab 0.4.12 | MIT | https://github.com/tokio-rs/slab
 - smallvec 1.15.2 | MIT OR Apache-2.0 | https://github.com/servo/rust-smallvec
 - snafu 0.8.9 | MIT OR Apache-2.0 | https://github.com/shepmaster/snafu
 - snafu-derive 0.8.9 | MIT OR Apache-2.0 | https://github.com/shepmaster/snafu
 - spki 0.7.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats/tree/master/spki
+- spki 0.8.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats
 - stable_deref_trait 1.2.1 | MIT OR Apache-2.0 | https://github.com/storyyeller/stable_deref_trait
 - static-iref 3.0.0 | MIT OR Apache-2.0 | https://github.com/timothee-haudebourg/static-iref
 - static-regular-grammar 2.0.2 | MIT OR Apache-2.0 | https://github.com/timothee-haudebourg/static-regular-grammar
@@ -295,7 +294,7 @@ Package inventory
 - typenum 1.20.1 | MIT OR Apache-2.0 | https://github.com/paholg/typenum
 - unicode-general-category 1.1.0 | Apache-2.0 | https://github.com/yeslogic/unicode-general-category
 - unicode-ident 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/dtolnay/unicode-ident
-- url 2.5.8 | MIT OR Apache-2.0 | https://github.com/servo/rust-url
+- url 2.5.9 | MIT OR Apache-2.0 | https://github.com/servo/rust-url
 - utf8-decode 1.0.1 | MIT OR Apache-2.0 | https://github.com/timothee-haudebourg/utf8-decode
 - utf8_iter 1.0.4 | Apache-2.0 OR MIT | https://github.com/hsivonen/utf8_iter
 - utf8parse 0.2.2 | Apache-2.0 OR MIT | https://github.com/alacritty/vte
@@ -338,9 +337,10 @@ Package inventory
 - zerotrie 0.2.5 | Unicode-3.0 | https://github.com/unicode-org/icu4x
 - zerovec 0.11.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x
 - zerovec-derive 0.11.6 | Unicode-3.0 | https://github.com/unicode-org/icu4x
-- zip 9.5.1 | MIT | https://github.com/zip-rs/zip2
+- zip 9.9.0 | MIT | https://github.com/zip-rs/zip2
+- zlib-rs 0.6.9 | Zlib | https://github.com/trifectatechfoundation/zlib-rs
 - zmij 1.0.23 | MIT | https://github.com/dtolnay/zmij
-- OpenSSL 3.5.10-dev | Apache-2.0 | https://github.com/openssl/openssl/commit/84dda7853c130429210b37bee9e5b62366ca8bce
+- OpenSSL 3.5.10 | Apache-2.0 | https://github.com/openssl/openssl/commit/938b2b47eb2a7c2d12fd0f23aa14b560249883ca
 
 Licence texts
 -------------
@@ -6097,26 +6097,12 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ===============================================================================
-BSD 3-Clause "New" or "Revised" License (BSD-3-Clause; text SHA-256 865254261ae85800946b9f1e632fad3cd0ebc40815c052a66dd9e0782ab73df8)
+BSD 3-Clause "New" or "Revised" License (BSD-3-Clause; text SHA-256 75681f7a0b762fa3f0a44c5a88960bfdebfbe15a914c13d400e7f0baba63cc07)
 ===============================================================================
 
-Copyright (c) <year> <owner>.
-
-Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-===============================================================================
-BSD 3-Clause "New" or "Revised" License (BSD-3-Clause; text SHA-256 d2778eb7f5d0322fd866e3fe0a67000a2e4fddd9ace29b43069095d78272d7af)
-===============================================================================
-
-Copyright (c) 2017-2019 isis agora lovecruft. All rights reserved.
+Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
+Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) 2025-2026 The Beneficial AI Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -6146,11 +6132,26 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ===============================================================================
-BSD 3-Clause "New" or "Revised" License (BSD-3-Clause; text SHA-256 db7e563b03fa70fa9998fbcae9b432057b7430740a58672c9a8df17af6e078d7)
+BSD 3-Clause "New" or "Revised" License (BSD-3-Clause; text SHA-256 865254261ae85800946b9f1e632fad3cd0ebc40815c052a66dd9e0782ab73df8)
 ===============================================================================
 
-Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
-Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) <year> <owner>.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+===============================================================================
+BSD 3-Clause "New" or "Revised" License (BSD-3-Clause; text SHA-256 d2778eb7f5d0322fd866e3fe0a67000a2e4fddd9ace29b43069095d78272d7af)
+===============================================================================
+
+Copyright (c) 2017-2019 isis agora lovecruft. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -7336,6 +7337,30 @@ SPDX-License-Identifier: Unicode-3.0
 
 Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+===============================================================================
+zlib License (Zlib; text SHA-256 6ddf0fba55d4ce67cbbef082d1169e84680c7a34be31a00edef4c89e0c3cf580)
+===============================================================================
+
+(C) 2024 Trifecta Tech Foundation
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.
 
 ===============================================================================
 zlib License (Zlib; text SHA-256 b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744)

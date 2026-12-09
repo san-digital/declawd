@@ -6,13 +6,13 @@ The [website](https://declawd.com) explains the experiments and provides browser
 
 ## Install
 
-[Download 0.3.6 binaries](https://declawd.com/downloads) for Apple Silicon, Intel Mac, Linux or Windows, or install the [crate](https://crates.io/crates/declawd/0.3.6) with Rust 1.96 or newer and an explicit OpenSSL 3.5 LTS setup:
+[Download 0.3.7 binaries](https://declawd.com/downloads) for Apple Silicon, Intel Mac, Linux or Windows, or install the [crate](https://crates.io/crates/declawd/0.3.7) with Rust 1.96 or newer and an explicit OpenSSL 3.5 LTS setup:
 
 ```sh
-OPENSSL_NO_VENDOR=1 OPENSSL_DIR=/path/to/patched-openssl cargo install declawd --locked --version 0.3.6
+OPENSSL_NO_VENDOR=1 OPENSSL_DIR=/path/to/patched-openssl cargo install declawd --locked --version 0.3.7
 ```
 
-The binaries include static OpenSSL libraries. Cargo source builds require a C compiler and the pinned 3.5.10-dev build or a stable OpenSSL 3.5 release from 3.5.10 onwards. The [build guide](docs/DEVELOPMENT.md#openssl-setup) provides the pinned LTS source builder and Windows commands. Archives have SHA-256 checksums and GitHub build attestations. Mac and Windows binaries are unsigned by operating-system signing services. The [verification guide](docs/DEVELOPMENT.md#release-checks) explains what to check before running them.
+The binaries include static OpenSSL 3.5.10 libraries. Cargo source builds require a C compiler and an OpenSSL 3.5 release from 3.5.10 onwards. The [build guide](docs/DEVELOPMENT.md#openssl-setup) provides the pinned LTS source builder and Windows commands. Archives have SHA-256 checksums and GitHub build attestations. Mac and Windows binaries are unsigned by operating-system signing services. The [verification guide](docs/DEVELOPMENT.md#release-checks) explains what to check before running them.
 
 ## First checks
 
@@ -54,7 +54,7 @@ The [evidence guide](docs/EVIDENCE.md) links the plans, registrations, complete 
 
 Use the tools on content you own or are authorised to change. Findings must not support employment, education, disciplinary, legal, forensic or authorship decisions. Read [responsible use](ETHICS.md) before extending or applying the cleaner.
 
-The CLI makes no network requests. Current source uses `c2pa 0.92.1`, `ZIP 9.5.1` and OpenSSL 3.5 LTS through Rust OpenSSL, with no Rust RSA dependency or RSA advisory exclusion. Release 0.3.5 removed that dependency. Version 0.3.6 selects the pinned LTS build with the public November fixes. Earlier releases retain their original dependency locks. The [security policy](SECURITY.md) distinguishes current source from released artefacts and records the dependency guards.
+The CLI makes no network requests. Current source uses `c2pa 0.92.5`, `ZIP 9.9.0` and OpenSSL 3.5 LTS through Rust OpenSSL, with no Rust RSA dependency or RSA advisory exclusion. Release 0.3.5 removed that dependency and 0.3.6 selected OpenSSL LTS. Version 0.3.7 links the OpenSSL 3.5.10 release and updates the crates named in advisories published since 0.3.6. Earlier releases retain their original dependency locks. The [security policy](SECURITY.md) distinguishes current source from released artefacts and records the dependency guards.
 
 ## Licence
 
