@@ -1,0 +1,51 @@
+Cargo.lock
+  s_ef4ea4ea08c21b::t_a40d429f3928c7 422,424,462,515,518,520,764,769,771,776-778,837,916,989,991,993,999,1001,1003,1005,1007,1087,1133,1135,1994,1996,2009,2011,2026-2036,2515,2517,2555,2557,2564,2566,2575,2577,2671,2673,2675-2676,2727-2736,3053,3055,3457,3459,3463,3474-3479
+Cargo.toml
+  s_ef4ea4ea08c21b::t_430566324f8fea 3,58
+NOTICE
+  s_ef4ea4ea08c21b::t_c9373d0bcd2016 6
+README.md
+  s_ef4ea4ea08c21b::t_6dbcb41a94ec5d 9,12,15,57
+SECURITY.md
+  s_ef4ea4ea08c21b::t_1cb3b44f1f59ce 17,25-34,37,39,45,47,59,61,63
+THIRD_PARTY_LICENSES.txt
+  s_ef4ea4ea08c21b::t_6490d26c345b26 52,82,97-98,114,196,198,201,244,248-250,258,265,297,340-341,343,6100,6103-6105,6135,6138-6154,7341-7364
+build.rs
+  s_ef4ea4ea08c21b::t_0cfd4c8f514ca2 3-18,22,27-29,33,36-42,45-50
+docs/DEVELOPMENT.md
+  s_ef4ea4ea08c21b::t_f337709f3a7448 7,27,57,75,83-84,87,90-92,94
+docs/RELEASE-0.3.7.md
+  s_ef4ea4ea08c21b::t_2532c654651f3c 1-30
+native/openssl-lts.json
+  s_ef4ea4ea08c21b::t_6df8ab1a47eb68 4,6-10,12-17
+reference/test_rust_osv.py
+  s_ef4ea4ea08c21b::t_13b6cd7df43bb3 88-91,97-113
+release-manifest-v1.json
+  s_ef4ea4ea08c21b::t_9cc266a46a6a8f 3
+reports/security/december-update-2026-12-09.json
+  s_ef4ea4ea08c21b::t_70ca2bd0e0084c 1-179
+scripts/build-openssl-lts.py
+  s_ef4ea4ea08c21b::t_9d149f419f0c2b 54-56
+scripts/check-rust-osv.py
+  s_ef4ea4ea08c21b::t_af155f822782d6 4,16,37,63
+scripts/generate-sbom.py
+  s_ef4ea4ea08c21b::t_2e2032596ce531 161
+tests/crypto_backend.rs
+  s_ef4ea4ea08c21b::t_e5600f8525328c 6-7,11,17,21-23,25-32,35,37,42-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7a6386c6d63484e961571263ee255e5081e2baae",
+  "prompts": {},
+  "sessions": {
+    "s_ef4ea4ea08c21b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d171150c-6fd6-454c-9209-523fa6efc27d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
