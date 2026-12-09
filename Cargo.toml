@@ -70,7 +70,7 @@ thiserror = "2.0.14"
 libc = "0.2.189"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61.2", features = ["Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Storage_FileSystem"] }
 
 [dev-dependencies]
 assert_cmd = "2.0.17"
