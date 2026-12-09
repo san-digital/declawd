@@ -64,4 +64,4 @@ OSV's [GHSA-qwgh-2vcv-g2f7 record](https://osv.dev/vulnerability/GHSA-qwgh-2vcv-
 
 ## Python audit
 
-The active Python runner closure was updated on 29 October to certifi 2026.10.23, filelock 4.2.4 and setuptools 84.1.0, with verified wheel hashes. Its direct model libraries, profile, source oracle and trace fixtures are unchanged. Earlier release tags preserve their original dependency locks. The Python audit checks every package in the current 40-package closure and permits no vulnerability exclusions.
+The active Python runner closure was updated on 29 October to certifi 2026.10.23, filelock 4.2.4 and setuptools 84.1.0, with verified wheel hashes. On 9 December it moved to filelock 4.3.3, because 30 advisories name 4.2.4 and the 4.3 series fixes them all. Its direct model libraries, profile, source oracle and trace fixtures are unchanged. Earlier release tags preserve their original dependency locks. The Python audit checks every package in the current 40-package closure and permits no vulnerability exclusions.

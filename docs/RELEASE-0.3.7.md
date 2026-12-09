@@ -25,6 +25,10 @@ Source installs need an OpenSSL 3.5 release from 3.5.10 onwards. The 0.3.6 build
 
 The OSV check keeps two informational notices, for proc-macro-error and chrono, which the SDK still requires. Each names an unmaintained crate with no fixed release. The expired block-buffer classification is removed, since OSV's record no longer matches the locked version.
 
+## Runner
+
+The frozen Python runner lock for the SynthID lab moves filelock from 4.2.4 to 4.3.3. Thirty advisories name 4.2.4 and the 4.3 series fixes them all. The other 39 packages keep their versions and hashes, and the CLI binaries do not include this runner.
+
 ## Checks
 
 CI runs the Rust tests on Linux, macOS and Windows, compiles the Intel Mac target, verifies the crate package and inventories, and checks the full Rust and Python dependency locks. The c2patool comparison retains two signed fixtures and nine public or derived cases. The release workflow repeats validation and supplies checksums and GitHub provenance for all eight payloads.

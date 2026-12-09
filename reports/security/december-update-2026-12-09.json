@@ -28,7 +28,7 @@
       "decision": "informational_unmaintained"
     }
   ],
-  "scope": "Full-lock OSV scan after the December crate updates, the c2pa 0.92.5 SDK update and the OpenSSL 3.5.10 pin. Published 0.3.6 artefacts retain their original dependencies.",
+  "scope": "Full-lock OSV scan after the December crate updates, the c2pa 0.92.5 SDK update and the OpenSSL 3.5.10 pin, with the Python runner audit after the filelock update. Published 0.3.6 artefacts retain their original dependencies.",
   "updated_packages": [
     {
       "name": "serde_json",
@@ -172,8 +172,57 @@
     "guard": "a build against the 3.5.10-dev libraries was refused",
     "left_to_ci": [
       "Linux, Windows and Intel Mac builds",
-      "CycloneDX inventories",
-      "c2patool 0.27.12 fixture comparison"
-    ]
+      "c2patool 0.27.12 fixture comparison",
+      "GPT-2 oracle with the updated runner lock"
+    ],
+    "python_runner": "runtime lock, advisory audit, CycloneDX inventory and SynthID bundle checks passed",
+    "inventories": "Rust and Python CycloneDX 1.5 inventories generated twice with identical bytes and validated"
+  },
+  "python_runner": {
+    "lock": "reference/synthid-runner-lock-v1.json",
+    "locked_package_count": 40,
+    "updated_package": {
+      "name": "filelock",
+      "from": "4.2.4",
+      "to": "4.3.3",
+      "wheel_sha256": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+      "advisory_count": 30,
+      "advisories": [
+        "CVE-2026-144333",
+        "CVE-2026-144334",
+        "CVE-2026-144335",
+        "CVE-2026-144336",
+        "CVE-2026-144338",
+        "CVE-2026-144339",
+        "CVE-2026-144340",
+        "CVE-2026-144342",
+        "CVE-2026-144349",
+        "CVE-2026-144350",
+        "CVE-2026-144351",
+        "CVE-2026-144352",
+        "CVE-2026-144353",
+        "CVE-2026-144381",
+        "CVE-2026-144382",
+        "CVE-2026-144383",
+        "CVE-2026-144384",
+        "CVE-2026-144385",
+        "CVE-2026-144386",
+        "CVE-2026-144387",
+        "CVE-2026-144388",
+        "CVE-2026-144389",
+        "CVE-2026-144391",
+        "CVE-2026-144392",
+        "CVE-2026-144393",
+        "CVE-2026-144394",
+        "CVE-2026-144395",
+        "CVE-2026-144403",
+        "CVE-2026-144404",
+        "CVE-2026-144405"
+      ],
+      "first_release_without_findings": "4.3.0",
+      "runtime_reachability": "not established"
+    },
+    "audit": "pip-audit 2.10.1 against OSV reports no findings for the 40 locked packages",
+    "exclusions": []
   }
 }
