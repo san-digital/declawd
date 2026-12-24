@@ -169,7 +169,8 @@ fn main() -> ExitCode {
     match run(cli) {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
-            let _ = writeln!(io::stderr(), "declawd: {error}");
+            let message = escape_for_terminal(&error.to_string());
+            let _ = writeln!(io::stderr(), "declawd: {message}");
             ExitCode::from(error.exit_code() as u8)
         }
     }
@@ -422,6 +423,19 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
         println!("Warning: {warning}");
     }
     Ok(())
+}
+
+/// An error can repeat a file name or a JSON field name, and a terminal acts on some characters in those and hides others.
+fn escape_for_terminal(message: &str) -> String {
+    let mut shown = String::with_capacity(message.len());
+    for character in message.chars() {
+        if character.is_control() || declawd::unicode::is_registered_scalar(u32::from(character)) {
+            shown.extend(character.escape_unicode());
+        } else {
+            shown.push(character);
+        }
+    }
+    shown
 }
 
 fn escape_registered_controls(rendered: &mut String) {

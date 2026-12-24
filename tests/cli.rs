@@ -857,3 +857,33 @@ fn sarif_uri_requires_sarif_output() {
         .assert()
         .code(2);
 }
+
+#[test]
+fn errors_show_control_and_hidden_characters_as_escapes() {
+    let directory = tempdir().unwrap();
+    for (lab, trace) in [
+        ("synthid", "fixtures/synthid/trace-prepared-v1.json"),
+        ("textgrain", "fixtures/textgrain/trace-marked-v1.json"),
+    ] {
+        let input = directory.path().join(format!("{lab}.json"));
+        let text = fs::read_to_string(trace).unwrap();
+        let field = r#"{ "\u001b[2J\u202e\n\"é\"": 1,"#;
+        fs::write(&input, text.replacen('{', field, 1)).unwrap();
+        Command::cargo_bin("declawd")
+            .unwrap()
+            .args(["lab", lab, "score", input.to_str().unwrap()])
+            .assert()
+            .code(2)
+            .stdout("")
+            .stderr(predicate::str::starts_with(
+                "declawd: invalid trace JSON: unknown field `\\u{1b}[2J\\u{202e}\\u{a}\"é\"`, expected",
+            ));
+    }
+    let missing = directory.path().join("cafe\u{301}\u{202e}txt.png");
+    Command::cargo_bin("declawd")
+        .unwrap()
+        .args(["inspect", missing.to_str().unwrap()])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("cafe\u{301}\\u{202e}txt.png"));
+}
