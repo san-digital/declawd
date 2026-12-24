@@ -1,0 +1,37 @@
+{
+  "schema": "declawd.textgrain-published-values/v1",
+  "source": {
+    "software": "openai/textgrain",
+    "commit": "3894f49d0814425427524a20c833d1fb599e9974",
+    "file": "textgrain.py",
+    "file_sha256": "2db992830b124bd470770a0eefdd3069a2947c4560438b05025395cb6470ef29",
+    "licence": "Apache-2.0"
+  },
+  "key_hex": "454777585d65c26fa14d560b5123e4aa90edd303b96d4a8d4ad2457af3193383",
+  "column_zero_positions": [
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [10, 20, 30], "token": 15, "block": 14, "score_word": 874636452},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [10, 20, 30], "token": 16, "block": 27, "score_word": 2756128709},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [10, 20, 30], "token": 42, "block": 20, "score_word": 302804456},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [30, 20, 10], "token": 42, "block": 14, "score_word": 1532009218},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [10, 20, 30], "token": 1048575, "block": 23, "score_word": 3146083979},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [1048575, 255, 256], "token": 200165, "block": 3, "score_word": 548819428},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [0, 0, 0], "token": 0, "block": 2, "score_word": 889133602},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [1048576, 2147483668, 4294967295], "token": 42, "block": 30, "score_word": 2513606426},
+    {"test": "test_partition_and_replay", "window": 3, "blocks": 32, "context": [1048576, 2147483668, 4294967295], "token": 4294967295, "block": 15, "score_word": 3761778046},
+    {"test": "test_experimental_layout", "window": 2, "blocks": 64, "context": [10, 20], "token": 4, "block": 25, "score_word": 3862891891},
+    {"test": "test_large_sparse_partition", "window": 3, "blocks": 4294967296, "context": [10, 20, 30], "token": 42, "block": 736244404, "score_word": 3941615629}
+  ],
+  "score_words": [
+    {"test": "test_keyed_score_encoding", "window": 3, "blocks": 32, "context": [10, 20, 30], "block": 0, "column": 0, "score_word": 1256043086},
+    {"test": "test_keyed_score_encoding", "window": 3, "blocks": 32, "context": [10, 20, 30], "block": 15, "column": 0, "score_word": 663868527},
+    {"test": "test_keyed_score_encoding", "window": 3, "blocks": 32, "context": [10, 20, 30], "block": 16, "column": 0, "score_word": 4254546610},
+    {"test": "test_keyed_score_encoding", "window": 3, "blocks": 32, "context": [10, 20, 30], "block": 31, "column": 0, "score_word": 3780057243},
+    {"test": "test_keyed_score_encoding", "window": 3, "blocks": 32, "context": [10, 20, 30], "block": 0, "column": 1, "score_word": 272373453},
+    {"test": "test_keyed_score_encoding", "window": 3, "blocks": 32, "context": [10, 20, 30], "block": 31, "column": 63, "score_word": 657176571}
+  ],
+  "tail_probabilities": [
+    {"test": "test_gamma_tail", "scored_position_count": 1, "score_sum": 2.0, "published_as": "math.exp(-2)", "tail_probability": 0.1353352832366127},
+    {"test": "test_gamma_tail", "scored_position_count": 2, "score_sum": 2.0, "published_as": "3 * math.exp(-2)", "tail_probability": 0.4060058497098381},
+    {"test": "test_gamma_tail", "scored_position_count": 1000, "score_sum": 1000.0, "published_as": "0.4957947558197845", "tail_probability": 0.4957947558197845}
+  ]
+}

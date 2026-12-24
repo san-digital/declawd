@@ -1,0 +1,2 @@
+# CPython 3.12 wheels for Linux x86_64 and macOS arm64.
+blake3==1.0.12 --hash=sha256:eb6d54ee4e770d6e486cc5a1a3d9894c0789b19ea961c04956d6d3891e7bda7b --hash=sha256:6e260c7c2757b443df42696c7bf1ad70fa3ae0ea9b50bfbac068d6bb608942ff

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://declawd.com/contracts/declawd.textgrain-profile-v1.schema.json",
+  "title": "Declawd public textGrain teaching profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "purpose", "reference", "parameters", "hash", "scoring"],
+  "properties": {
+    "schema": {"const": "declawd.textgrain-profile/v1"},
+    "purpose": {"const": "teaching copy of a public reference, separate from any production detector"},
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["software", "commit", "file", "file_sha256", "licence", "transfer_limitation"],
+      "properties": {
+        "software": {"const": "openai/textgrain"},
+        "commit": {"const": "3894f49d0814425427524a20c833d1fb599e9974"},
+        "file": {"const": "textgrain.py"},
+        "file_sha256": {"const": "2db992830b124bd470770a0eefdd3069a2947c4560438b05025395cb6470ef29"},
+        "licence": {"const": "Apache-2.0"},
+        "transfer_limitation": {"const": "The key is the public one in the reference file's own tests, so text marked with another key scores like unmarked text. Nothing in the reference says that its default settings match OpenAI's products."}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_hex", "window", "blocks", "column"],
+      "properties": {
+        "key_hex": {"const": "454777585d65c26fa14d560b5123e4aa90edd303b96d4a8d4ad2457af3193383"},
+        "window": {"const": 3},
+        "blocks": {"const": 32},
+        "column": {"const": 0}
+      }
+    },
+    "hash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["function", "message", "partition_domain", "score_domain", "block", "score_word"],
+      "properties": {
+        "function": {"const": "BLAKE3 in keyed mode with extendable output"},
+        "message": {"const": "domain, then the window token IDs in output order as little-endian u32"},
+        "partition_domain": {"const": "tg/block/blake3/v1\u0000"},
+        "score_domain": {"const": "tg/table/blake3/v1\u0000"},
+        "block": {"const": "little-endian u32 at byte 4 * token_id of the partition stream, masked with blocks - 1"},
+        "score_word": {"const": "little-endian u32 at byte 4 * (blocks * column + block) of the score stream"}
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible_position", "uniform", "score", "sum", "tail_probability", "decimals"],
+      "properties": {
+        "eligible_position": {"const": "window output tokens stand before it and the same window has not occurred earlier in the output"},
+        "uniform": {"const": "u = (score_word + 0.5) / 2^32"},
+        "score": {"const": "-ln(1 - u)"},
+        "sum": {"const": "T = compensated binary64 sum of the scores in output order"},
+        "tail_probability": {"const": "exp(-T) * sum(T^j / j!, j = 0..n-1) for n scored positions"},
+        "decimals": {"const": "sum and mean with 6 decimal places, tail probability with 6 significant digits, rounded from binary64"}
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@ use tempfile::{Builder as TempBuilder, TempPath};
 use thiserror::Error;
 
 use crate::report::{Action, Artifact, Finding, Report};
-use crate::unicode::{TextSelectors, clean_text, inspect_text, selected_count};
+use crate::unicode::{TextSelectors, clean_text, inspect_text, selected_count, sequence_warnings};
 
 pub const TEXT_LIMIT: u64 = 10 * 1024 * 1024;
 pub const IMAGE_LIMIT: u64 = 100 * 1024 * 1024;
@@ -300,6 +300,7 @@ fn inspect_input(input: InputData, include_context: bool) -> Result<Report, Tool
         MediaKind::Text => {
             let text = std::str::from_utf8(&input.bytes).expect("UTF-8 validated while reading");
             report.findings = inspect_text(text, include_context).map_err(ToolError::Input)?;
+            report.warnings.extend(sequence_warnings(text));
             if text.starts_with('\u{feff}') {
                 report.warnings.push(
                     "A leading UTF-8 BOM is reported and preserved by class operations.".to_owned(),
@@ -354,6 +355,7 @@ pub fn clean_text_file(
     report.findings = clean.findings;
     report.requested_actions = clean.requested_actions;
     report.completed_actions = clean.completed_actions;
+    report.warnings.extend(sequence_warnings(text));
 
     if clean.changed || allow_empty {
         let output_bytes = clean.text.as_bytes();

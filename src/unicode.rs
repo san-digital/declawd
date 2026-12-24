@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::report::{Action, Context, Finding};
 
-pub const REGISTRY_SCHEMA: &str = "declawd.unicode-registry/v1";
+pub const REGISTRY_SCHEMA: &str = "declawd.unicode-registry/v2";
 pub const MAX_FINDINGS: usize = 10_000;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,6 +33,14 @@ pub struct PositionalRule {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegistrySequence {
+    pub class: String,
+    pub name: String,
+    pub code_points: Vec<String>,
+    pub source: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PositionModel {
     pub scalar_offset: String,
     pub line: String,
@@ -47,6 +55,7 @@ pub struct UnicodeRegistry {
     pub unicode_names_from: String,
     pub classes: Vec<RegistryClass>,
     pub positional_rules: Vec<PositionalRule>,
+    pub sequences: Vec<RegistrySequence>,
     pub position_model: PositionModel,
     pub entries: Vec<RegistryEntry>,
 }
@@ -55,13 +64,41 @@ struct RegistryIndex {
     document: UnicodeRegistry,
     by_scalar: HashMap<u32, usize>,
     selectable_classes: BTreeSet<String>,
+    sequences: Vec<Sequence>,
+}
+
+struct Sequence {
+    entry: RegistrySequence,
+    scalars: Vec<char>,
+}
+
+impl Sequence {
+    fn finding(
+        &self,
+        scalar_offset: usize,
+        (line, column): (usize, usize),
+        disposition: &str,
+    ) -> Finding {
+        Finding {
+            carrier: "unicode".to_owned(),
+            class: self.entry.class.clone(),
+            code_point: None,
+            name: Some(self.entry.name.clone()),
+            scalar_offset: Some(scalar_offset),
+            line: Some(line),
+            column: Some(column),
+            byte_length: Some(self.scalars.iter().map(|c| c.len_utf8() as u64).sum()),
+            disposition: disposition.to_owned(),
+            context: None,
+        }
+    }
 }
 
 fn index() -> &'static RegistryIndex {
     static INDEX: OnceLock<RegistryIndex> = OnceLock::new();
     INDEX.get_or_init(|| {
         let document: UnicodeRegistry =
-            serde_json::from_str(include_str!("../spec/unicode-registry-v1.json"))
+            serde_json::from_str(include_str!("../spec/unicode-registry-v2.json"))
                 .expect("the embedded Unicode registry must be valid JSON");
         assert_eq!(document.schema, REGISTRY_SCHEMA);
         let by_scalar = document
@@ -77,10 +114,28 @@ fn index() -> &'static RegistryIndex {
             .filter(|class| class.selectable)
             .map(|class| class.id.clone())
             .collect();
+        let sequences = document
+            .sequences
+            .iter()
+            .map(|entry| Sequence {
+                entry: entry.clone(),
+                scalars: entry
+                    .code_points
+                    .iter()
+                    .map(|value| {
+                        parse_code_point(value)
+                            .ok()
+                            .and_then(char::from_u32)
+                            .expect("registry sequences hold valid code points")
+                    })
+                    .collect(),
+            })
+            .collect();
         RegistryIndex {
             document,
             by_scalar,
             selectable_classes,
+            sequences,
         }
     })
 }
@@ -129,6 +184,41 @@ fn normative_class(scalar: u32, scalar_offset: usize) -> Option<&'static str> {
     registry_entry(scalar).map(|entry| entry.class.as_str())
 }
 
+/// Complete sequences from left to right, without overlap.
+fn sequence_matches(chars: &[char]) -> impl Iterator<Item = (usize, &'static Sequence)> {
+    let mut offset = 0usize;
+    std::iter::from_fn(move || {
+        while offset < chars.len() {
+            let start = offset;
+            let found = index()
+                .sequences
+                .iter()
+                .find(|sequence| chars[start..].starts_with(&sequence.scalars));
+            offset += found.map_or(1, |sequence| sequence.scalars.len());
+            if let Some(sequence) = found {
+                return Some((start, sequence));
+            }
+        }
+        None
+    })
+}
+
+/// The registry's warning for each sequence that the text holds complete.
+pub fn sequence_warnings(text: &str) -> Vec<String> {
+    let chars = text.chars().collect::<Vec<_>>();
+    let present = sequence_matches(&chars)
+        .map(|(_, sequence)| (&sequence.entry.class, &sequence.entry.name))
+        .collect::<BTreeMap<_, _>>();
+    registry()
+        .classes
+        .iter()
+        .filter_map(|class| {
+            let name = present.get(&class.id)?;
+            Some(format!("{name}: {}", class.warning))
+        })
+        .collect()
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct TextSelectors {
     pub remove: BTreeSet<u32>,
@@ -171,18 +261,15 @@ impl TextSelectors {
                     format_code_point(*scalar)
                 ));
             }
-            if let Some(entry) = registry_entry(*scalar)
-                && self.remove_classes.contains(&entry.class)
-            {
+            if let Some(class) = self.removing_class(*scalar) {
                 return Err(format!(
-                    "{} cannot be replaced while class {:?} is removed",
-                    entry.code_point, entry.class
+                    "{} cannot be replaced while class {class:?} is removed",
+                    format_code_point(*scalar)
                 ));
             }
-            let target_class = registry_entry(*target).map(|entry| entry.class.as_str());
             if self.remove.contains(target)
                 || self.replacements.contains_key(target)
-                || target_class.is_some_and(|class| self.remove_classes.contains(class))
+                || self.removing_class(*target).is_some()
             {
                 return Err(format!(
                     "replacement target {} is also selected for removal or replacement",
@@ -192,19 +279,48 @@ impl TextSelectors {
         }
         Ok(())
     }
+
+    /// The selected class that can remove this scalar, alone or inside a sequence.
+    fn removing_class(&self, scalar: u32) -> Option<&'static str> {
+        let own_class = registry_entry(scalar).map(|entry| entry.class.as_str());
+        let sequence_classes = index()
+            .sequences
+            .iter()
+            .filter(|sequence| sequence.scalars.iter().any(|c| *c as u32 == scalar))
+            .map(|sequence| sequence.entry.class.as_str());
+        own_class
+            .into_iter()
+            .chain(sequence_classes)
+            .find(|class| self.remove_classes.contains(*class))
+    }
+
+    fn removes_scalar(&self, scalar: u32, scalar_offset: usize) -> bool {
+        self.remove.contains(&scalar)
+            || normative_class(scalar, scalar_offset)
+                .is_some_and(|class| self.remove_classes.contains(class))
+    }
+
+    fn removes_sequence(&self, sequence: &Sequence) -> bool {
+        self.remove_classes.contains(&sequence.entry.class)
+    }
 }
 
+/// Counts the scalars that still match a selector, plus one for each complete sequence of a selected class.
 pub fn selected_count(text: &str, selectors: &TextSelectors) -> usize {
-    text.chars()
+    let chars = text.chars().collect::<Vec<_>>();
+    let scalars = chars
+        .iter()
         .enumerate()
         .filter(|(offset, character)| {
-            let scalar = *character as u32;
-            selectors.remove.contains(&scalar)
+            let scalar = **character as u32;
+            selectors.removes_scalar(scalar, *offset)
                 || selectors.replacements.contains_key(&scalar)
-                || normative_class(scalar, *offset)
-                    .is_some_and(|class| selectors.remove_classes.contains(class))
         })
-        .count()
+        .count();
+    let sequences = sequence_matches(&chars)
+        .filter(|(_, sequence)| selectors.removes_sequence(sequence))
+        .count();
+    scalars + sequences
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -216,18 +332,24 @@ pub struct TextCleanResult {
     pub completed_actions: Vec<Action>,
 }
 
-fn context(chars: &[char], offset: usize) -> Context {
-    let start = offset.saturating_sub(32);
-    let end = (offset + 33).min(chars.len());
+fn context(chars: &[char], start: usize, length: usize) -> Context {
+    let end = start + length;
     Context {
-        before: chars[start..offset].iter().collect(),
-        character: chars[offset].to_string(),
-        after: chars[offset + 1..end].iter().collect(),
+        before: chars[start.saturating_sub(32)..start].iter().collect(),
+        character: chars[start..end].iter().collect(),
+        after: chars[end..(end + 32).min(chars.len())].iter().collect(),
     }
+}
+
+fn input_over_limit() -> String {
+    format!(
+        "input contains more than {MAX_FINDINGS} supported Unicode findings; refusing an unbounded report"
+    )
 }
 
 pub fn inspect_text(text: &str, include_context: bool) -> Result<Vec<Finding>, String> {
     let chars = text.chars().collect::<Vec<_>>();
+    let mut sequences = sequence_matches(&chars).peekable();
     let mut findings = Vec::new();
     let mut line = 1usize;
     let mut column = 1usize;
@@ -237,6 +359,13 @@ pub fn inspect_text(text: &str, include_context: bool) -> Result<Vec<Finding>, S
         if previous_was_cr && character != '\n' {
             line += 1;
             column = 1;
+        }
+        if let Some((_, sequence)) = sequences.next_if(|(start, _)| *start == scalar_offset) {
+            findings.push(Finding {
+                context: include_context
+                    .then(|| context(&chars, scalar_offset, sequence.scalars.len())),
+                ..sequence.finding(scalar_offset, (line, column), "reported")
+            });
         }
         let scalar = character as u32;
         if let Some(class) = normative_class(scalar, scalar_offset) {
@@ -251,13 +380,11 @@ pub fn inspect_text(text: &str, include_context: bool) -> Result<Vec<Finding>, S
                 column: Some(column),
                 byte_length: None,
                 disposition: "reported".to_owned(),
-                context: include_context.then(|| context(&chars, scalar_offset)),
+                context: include_context.then(|| context(&chars, scalar_offset, 1)),
             });
-            if findings.len() > MAX_FINDINGS {
-                return Err(format!(
-                    "input contains more than {MAX_FINDINGS} supported Unicode findings; refusing an unbounded report"
-                ));
-            }
+        }
+        if findings.len() > MAX_FINDINGS {
+            return Err(input_over_limit());
         }
 
         match character {
@@ -309,18 +436,78 @@ fn scalar_positions(text: &str) -> Vec<(usize, usize)> {
     positions
 }
 
+/// The sequences an edit removes, keyed by the offset of their first scalar, and a flag for each scalar inside one.
+///
+/// A sequence that is complete in the input goes whole, whatever else is selected. Removals can also bring the parts of another one together, so the offsets of kept sequence scalars go on a stack and its top is compared after each push. Every offset is pushed and popped at most once.
+fn removed_sequences(
+    chars: &[char],
+    selectors: &TextSelectors,
+) -> (BTreeMap<usize, &'static Sequence>, Vec<bool>) {
+    let mut starts = BTreeMap::new();
+    let mut inside = vec![false; chars.len()];
+    let selected = index()
+        .sequences
+        .iter()
+        .filter(|sequence| selectors.removes_sequence(sequence))
+        .collect::<Vec<_>>();
+    if selected.is_empty() {
+        return (starts, inside);
+    }
+    let mut complete = sequence_matches(chars)
+        .filter(|(_, sequence)| selectors.removes_sequence(sequence))
+        .peekable();
+    let mut kept = Vec::new();
+    for (offset, character) in chars.iter().enumerate() {
+        if let Some((start, sequence)) = complete.next_if(|(start, _)| *start == offset) {
+            starts.insert(start, sequence);
+            inside[start..start + sequence.scalars.len()].fill(true);
+        }
+        if inside[offset] || selectors.removes_scalar(*character as u32, offset) {
+            continue;
+        }
+        if !selected
+            .iter()
+            .any(|sequence| sequence.scalars.contains(character))
+        {
+            kept.clear();
+            continue;
+        }
+        kept.push(offset);
+        let formed = selected.iter().find(|sequence| {
+            kept.len() >= sequence.scalars.len()
+                && kept
+                    .iter()
+                    .rev()
+                    .zip(sequence.scalars.iter().rev())
+                    .all(|(offset, scalar)| chars[*offset] == *scalar)
+        });
+        if let Some(sequence) = formed {
+            let members = kept.split_off(kept.len() - sequence.scalars.len());
+            starts.insert(members[0], sequence);
+            for member in members {
+                inside[member] = true;
+            }
+        }
+    }
+    (starts, inside)
+}
+
 pub fn clean_text(text: &str, selectors: &TextSelectors) -> Result<TextCleanResult, String> {
     selectors.validate()?;
-    let inspected = inspect_text(text, false)?;
-    let positions = inspected
+    let chars = text.chars().collect::<Vec<_>>();
+    // U+034F and sequences came with registry v2. This count leaves them out so that selectors from registry v1 accept the same inputs as before. The limit on the edit's own findings still covers them.
+    let registered = chars
         .iter()
-        .filter_map(|finding| {
-            finding
-                .scalar_offset
-                .map(|offset| (offset, finding.clone()))
-        })
-        .collect::<HashMap<_, _>>();
+        .enumerate()
+        .filter_map(|(offset, character)| normative_class(*character as u32, offset))
+        .filter(|class| *class != "grapheme-joiner")
+        .count();
+    if registered > MAX_FINDINGS {
+        return Err(input_over_limit());
+    }
     let all_positions = scalar_positions(text);
+    let (sequences, in_sequence) = removed_sequences(&chars, selectors);
+    let mut sequences = sequences.into_iter().peekable();
 
     let mut remove_matches = selectors
         .remove
@@ -340,13 +527,19 @@ pub fn clean_text(text: &str, selectors: &TextSelectors) -> Result<TextCleanResu
     let mut findings = Vec::new();
     let mut output = String::with_capacity(text.len());
 
-    for (scalar_offset, character) in text.chars().enumerate() {
+    for (scalar_offset, character) in chars.iter().copied().enumerate() {
+        if let Some((_, sequence)) = sequences.next_if(|(start, _)| *start == scalar_offset) {
+            *class_matches
+                .get_mut(&sequence.entry.class)
+                .expect("selector was initialised") += 1;
+            findings.push(sequence.finding(scalar_offset, all_positions[scalar_offset], "removed"));
+        }
         let scalar = character as u32;
         let class = normative_class(scalar, scalar_offset);
         let replacement = selectors.replacements.get(&scalar).copied();
         let remove_explicitly = selectors.remove.contains(&scalar);
         let remove_by_class = class.is_some_and(|id| selectors.remove_classes.contains(id));
-        let disposition = if remove_explicitly || remove_by_class {
+        let disposition = if remove_explicitly || remove_by_class || in_sequence[scalar_offset] {
             if remove_explicitly {
                 *remove_matches
                     .get_mut(&scalar)
@@ -370,23 +563,21 @@ pub fn clean_text(text: &str, selectors: &TextSelectors) -> Result<TextCleanResu
         };
 
         if disposition != "preserved" {
-            let mut finding = positions.get(&scalar_offset).cloned().unwrap_or(Finding {
+            findings.push(Finding {
                 carrier: "unicode".to_owned(),
-                class: "explicit-code-point".to_owned(),
+                class: class.unwrap_or("explicit-code-point").to_owned(),
                 code_point: Some(format_code_point(scalar)),
-                name: None,
+                name: registry_entry(scalar).map(|entry| entry.name.clone()),
                 scalar_offset: Some(scalar_offset),
                 line: Some(all_positions[scalar_offset].0),
                 column: Some(all_positions[scalar_offset].1),
                 byte_length: None,
-                disposition: String::new(),
+                disposition: disposition.to_owned(),
                 context: None,
             });
-            finding.disposition = disposition.to_owned();
-            findings.push(finding);
             if findings.len() > MAX_FINDINGS {
                 return Err(format!(
-                    "selection matches more than {MAX_FINDINGS} Unicode scalars; split the input or narrow the selectors"
+                    "selection gives more than {MAX_FINDINGS} Unicode findings; split the input or narrow the selectors"
                 ));
             }
         }

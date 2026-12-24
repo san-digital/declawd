@@ -5,6 +5,7 @@ use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
 use declawd::synthid::{ScoreReport, SynthIdError, score_trace_file};
+use declawd::textgrain::{self, TextGrainError};
 use declawd::unicode::parse_code_point;
 use declawd::{
     Report, TextSelectors, ToolError, clean_c2pa_file, clean_text_file, inspect_file,
@@ -16,7 +17,7 @@ use declawd::{
     name = "declawd",
     version,
     about = "Inspect known carriers and reproduce fixed public scoring for education",
-    long_about = "Inspect and selectively remove known Unicode and embedded C2PA carriers, or reproduce a fixed public SynthID-Text teaching score from token IDs.\n\nThis tool does not detect or certify removal of Claude's watermark. A finding or score is not evidence that AI was involved."
+    long_about = "Inspect and selectively remove known Unicode and embedded C2PA carriers, or reproduce fixed public SynthID-Text and textGrain teaching scores from token IDs.\n\nThis tool does not detect or certify removal of Claude's watermark. A finding or score is not evidence that AI was involved."
 )]
 struct Cli {
     #[command(subcommand)]
@@ -78,6 +79,8 @@ struct LabArgs {
 enum LabCommand {
     /// Reproduce the public SynthID-Text teaching profile.
     Synthid(SynthIdArgs),
+    /// Reproduce the public textGrain teaching profile. It cannot check text from ChatGPT.
+    Textgrain(TextGrainArgs),
 }
 
 #[derive(Debug, Args)]
@@ -94,6 +97,27 @@ enum SynthIdCommand {
 
 #[derive(Debug, Args)]
 struct SynthIdScoreArgs {
+    /// JSON token trace. Prose input is not accepted.
+    trace: PathBuf,
+    /// Emit the versioned JSON report rather than the human summary.
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(Debug, Args)]
+struct TextGrainArgs {
+    #[command(subcommand)]
+    command: TextGrainCommand,
+}
+
+#[derive(Debug, Subcommand)]
+enum TextGrainCommand {
+    /// Score a token-ID trace against the fixed public profile.
+    Score(TextGrainScoreArgs),
+}
+
+#[derive(Debug, Args)]
+struct TextGrainScoreArgs {
     /// JSON token trace. Prose input is not accepted.
     trace: PathBuf,
     /// Emit the versioned JSON report rather than the human summary.
@@ -141,11 +165,12 @@ struct CleanC2paArgs {
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = Cli::try_parse().unwrap_or_else(|error| exit_with_usage(error));
     match run(cli) {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
-            let _ = writeln!(io::stderr(), "declawd: {error}");
+            let message = escape_for_terminal(&error.to_string());
+            let _ = writeln!(io::stderr(), "declawd: {message}");
             ExitCode::from(error.exit_code() as u8)
         }
     }
@@ -200,6 +225,14 @@ fn run(cli: Cli) -> Result<u8, ToolError> {
                     Ok(0)
                 }
             },
+            LabCommand::Textgrain(args) => match args.command {
+                TextGrainCommand::Score(args) => {
+                    let report =
+                        textgrain::score_trace_file(&args.trace).map_err(map_textgrain_error)?;
+                    print_textgrain_report(&report, args.json)?;
+                    Ok(0)
+                }
+            },
         },
     }
 }
@@ -246,6 +279,51 @@ fn print_synthid_report(report: &ScoreReport, json: bool) -> Result<(), ToolErro
         println!("Weighted mean: insufficient data");
     }
     println!("Scope: educational public reference profile; not Anthropic's production watermark.");
+    println!("No detector threshold or authorship verdict is applied.");
+    Ok(())
+}
+
+fn map_textgrain_error(error: TextGrainError) -> ToolError {
+    match error {
+        TextGrainError::Input(message) => ToolError::Input(message),
+        TextGrainError::ExpectedMismatch(message) => ToolError::Verification(message),
+    }
+}
+
+fn print_textgrain_report(report: &textgrain::ScoreReport, json: bool) -> Result<(), ToolError> {
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(report).map_err(|error| {
+                ToolError::Verification(format!("cannot render textGrain JSON report: {error}"))
+            })?
+        );
+        return Ok(());
+    }
+    let score = &report.score;
+    println!(
+        "Profile: {} ({})",
+        report.profile.id, report.profile.file_sha256
+    );
+    println!("Status: {:?}", score.status);
+    println!("Tokens: {}", score.token_count);
+    println!("Candidate positions: {}", score.candidate_position_count);
+    println!("Repeated contexts: {}", score.repeated_context_count);
+    println!("Scored positions: {}", score.scored_position_count);
+    for (label, value) in [
+        ("Score sum", &score.score_sum),
+        ("Mean score", &score.mean_score),
+        ("Tail probability", &score.tail_probability),
+    ] {
+        println!(
+            "{label}: {}",
+            value.as_deref().unwrap_or("insufficient data")
+        );
+    }
+    println!("Scope: teaching profile with a public test key. It cannot check text from ChatGPT.");
+    println!(
+        "The mean score averages 1 without the mark. The tail probability averages over keys."
+    );
     println!("No detector threshold or authorship verdict is applied.");
     Ok(())
 }
@@ -324,11 +402,12 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
     }
     println!("Changed: {}", report.changed);
     for finding in &report.findings {
-        match (&finding.code_point, finding.scalar_offset) {
-            (Some(code_point), Some(offset)) => println!(
+        let label = finding.code_point.as_ref().or(finding.name.as_ref());
+        match (label, finding.scalar_offset) {
+            (Some(label), Some(offset)) => println!(
                 "- {} {} at scalar {} (line {}, column {}): {}",
                 finding.class,
-                code_point,
+                label,
                 offset,
                 finding.line.unwrap_or(0),
                 finding.column.unwrap_or(0),
@@ -344,6 +423,25 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
         println!("Warning: {warning}");
     }
     Ok(())
+}
+
+/// Clap repeats a rejected argument as it was given, so its message is taken from a second parse of the escaped arguments.
+fn exit_with_usage(error: clap::Error) -> ! {
+    let shown = std::env::args_os().map(|value| escape_for_terminal(&value.to_string_lossy()));
+    Cli::try_parse_from(shown).err().unwrap_or(error).exit()
+}
+
+/// An error can repeat a file name or a JSON field name, and a terminal acts on some characters in those and hides others.
+fn escape_for_terminal(message: &str) -> String {
+    let mut shown = String::with_capacity(message.len());
+    for character in message.chars() {
+        if character.is_control() || declawd::unicode::is_registered_scalar(u32::from(character)) {
+            shown.extend(character.escape_unicode());
+        } else {
+            shown.push(character);
+        }
+    }
+    shown
 }
 
 fn escape_registered_controls(rendered: &mut String) {

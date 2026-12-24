@@ -16,4 +16,8 @@ recorded in evidence/synthid/README.md.
 
 The six unmodified Adobe JPEG fixtures under fixtures/c2pa/public come from c2pa-org/public-testfiles at revision 22beccc075707475b038d8789d0136c009e43143. Those assets remain licensed under Creative Commons Attribution-ShareAlike 4.0 International. Their original paths, hashes, creator attribution and licence are recorded in fixtures/c2pa/public-fixture-manifest.json and fixtures/c2pa/public/README.md.
 
+The key and test rows in fixtures/textgrain/profile-v1.json and fixtures/textgrain/published-values-v1.json are quoted from textgrain.py in openai/textgrain at commit 3894f49d0814425427524a20c833d1fb599e9974, which is licensed under the Apache License, Version 2.0. The marked and unmarked traces beside them were drawn with that file.
+
+The rows in fixtures/textgrain/blake3-vectors-v1.json come from BLAKE3-team/BLAKE3 at commit 3d2992d47ca48a023da9f20dd458d1dadc3ab895, offered under CC0-1.0, Apache-2.0 or Apache-2.0 WITH LLVM-exception. This project uses them under Apache-2.0.
+
 Release binaries are built with static OpenSSL libraries from the pinned 3.5 LTS source recorded in native/openssl-lts.json. OpenSSL is licensed under Apache-2.0. Its complete licence is in native/OPENSSL-LICENSE.txt and the binary archives.

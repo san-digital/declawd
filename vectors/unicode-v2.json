@@ -1,0 +1,2403 @@
+{
+  "schema": "declawd.unicode-vectors/v2",
+  "registry_id": "declawd-unicode-v2",
+  "cases": [
+    {
+      "id": "windows-mark",
+      "text": "Hello\u200b\u034f\u2060\u200b world",
+      "expected_findings": [
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-adjacent-copies",
+      "text": "A\u200b\u034f\u2060\u200b\u200b\u034f\u2060\u200bB",
+      "expected_findings": [
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        },
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-seven-scalar-overlap",
+      "text": "\u200b\u034f\u2060\u200b\u034f\u2060\u200b",
+      "expected_findings": [
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-nested-copies",
+      "text": "A\u200b\u034f\u200b\u034f\u2060\u200b\u2060\u200bB",
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-incomplete",
+      "text": "A\u200b\u034f\u2060B\u034f\u2060\u200bC",
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-reordered",
+      "text": "A\u200b\u2060\u034f\u200bB",
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-interrupted",
+      "text": "A\u200b\u034fx\u2060\u200bB",
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6
+        }
+      ]
+    },
+    {
+      "id": "grapheme-joiner-hebrew-points",
+      "text": "\u05dc\u05b7\u034f\u05b4\u05dd",
+      "expected_findings": [
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "id": "grapheme-joiner-german-trema",
+      "text": "Nou\u034f\u0308y",
+      "expected_findings": [
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        }
+      ]
+    },
+    {
+      "id": "grapheme-joiner-slovak-ch",
+      "text": "viac\u034fhlasn\u00fd",
+      "expected_findings": [
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-after-bom",
+      "text": "\ufeff\u200b\u034f\u2060\u200bA",
+      "expected_findings": [
+        {
+          "code_point": "U+FEFF",
+          "name": "ZERO WIDTH NO-BREAK SPACE",
+          "class": "bom",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-beside-crlf",
+      "text": "\ud83d\ude00\u200b\u034f\u2060\u200b\r\n\u200b\u034f\u2060\u200bB",
+      "expected_findings": [
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5
+        },
+        {
+          "code_point": null,
+          "name": "Windows AI text mark",
+          "class": "windows-ai-text",
+          "scalar_offset": 7,
+          "line": 2,
+          "column": 1
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 2,
+          "column": 1
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 8,
+          "line": 2,
+          "column": 2
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 9,
+          "line": 2,
+          "column": 3
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 10,
+          "line": 2,
+          "column": 4
+        }
+      ]
+    },
+    {
+      "id": "windows-mark-split-by-crlf",
+      "text": "\u200b\u034f\r\n\u2060\u200b",
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER",
+          "class": "grapheme-joiner",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2
+        },
+        {
+          "code_point": "U+2060",
+          "name": "WORD JOINER",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 2,
+          "column": 1
+        },
+        {
+          "code_point": "U+200B",
+          "name": "ZERO WIDTH SPACE",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 2,
+          "column": 2
+        }
+      ]
+    }
+  ],
+  "transform_cases": [
+    {
+      "id": "only-zero-width",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "zero-width"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u034fBu\u034f\u0308C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 9,
+          "line": 1,
+          "column": 10,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 11,
+          "line": 1,
+          "column": 12,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 15,
+          "line": 1,
+          "column": 16,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-join-control",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "join-control"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+200C",
+          "class": "join-control",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-grapheme-joiner",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "grapheme-joiner"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u2060\u200bB\u200bu\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 13,
+          "line": 1,
+          "column": 14,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-bidi-control",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "bidi-control"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+200F",
+          "class": "bidi-control",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-tag-character",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "tag-character"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+E0020",
+          "class": "tag-character",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-variation-selector",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "variation-selector"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+FE0F",
+          "class": "variation-selector",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-windows-ai-text",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0fB\u200bu\u034f\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 9,
+          "line": 1,
+          "column": 10,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-u-200b",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [],
+        "remove": [
+          "U+200B"
+        ],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u034f\u2060Bu\u034f\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 9,
+          "line": 1,
+          "column": 10,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 11,
+          "line": 1,
+          "column": 12,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-u-034f",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [],
+        "remove": [
+          "U+034F"
+        ],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u2060\u200bB\u200bu\u0308\u2060C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 13,
+          "line": 1,
+          "column": 14,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-u-2060",
+      "text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u2060\u200bB\u200bu\u034f\u0308\u2060C",
+      "operations": {
+        "remove_classes": [],
+        "remove": [
+          "U+2060"
+        ],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\u200c\u200f\udb40\udc20\ufe0f\u200b\u034f\u200bB\u200bu\u034f\u0308C",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 15,
+          "line": 1,
+          "column": 16,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "only-replacement-of-a-member",
+      "text": "A\u200b\u034f\u2060\u200bB",
+      "operations": {
+        "remove_classes": [],
+        "remove": [],
+        "replace": [
+          "U+200B=U+0020"
+        ]
+      },
+      "expected_text": "A \u034f\u2060 B",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "replaced"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "replaced"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-adjacent-copies",
+      "text": "A\u200b\u034f\u2060\u200b\u200b\u034f\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "AB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-overlap-leaves-the-tail",
+      "text": "\u200b\u034f\u2060\u200b\u034f\u2060\u200b",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\u034f\u2060\u200b",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-overlap-tail-completes-an-earlier-scalar",
+      "text": "\u200b\u200b\u034f\u2060\u200b\u034f\u2060\u200b",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 0,
+          "line": 1,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-nested-copies",
+      "text": "A\u200b\u034f\u200b\u034f\u2060\u200b\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "AB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-nested-three-deep",
+      "text": "A\u200b\u034f\u200b\u034f\u200b\u034f\u2060\u200b\u2060\u200b\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "AB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 9,
+          "line": 1,
+          "column": 10,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 10,
+          "line": 1,
+          "column": 11,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 11,
+          "line": 1,
+          "column": 12,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 12,
+          "line": 1,
+          "column": 13,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-nested-after-the-third-scalar",
+      "text": "A\u200b\u034f\u2060\u200b\u034f\u2060\u200b\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "A\u034f\u2060\u200b\u200bB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-complete-copies-go-before-formed-ones",
+      "text": "\u200b\u034f\u200b\u034f\u2060\u200b\u2060\u200b\u034f\u2060\u200b",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\u200b\u034f\u2060",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 7,
+          "line": 1,
+          "column": 8,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 9,
+          "line": 1,
+          "column": 10,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 10,
+          "line": 1,
+          "column": 11,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-incomplete-or-reordered",
+      "text": "A\u200b\u034f\u2060B\u200b\u2060\u034f\u200bC",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "A\u200b\u034f\u2060B\u200b\u2060\u034f\u200bC",
+      "expected_changed": false,
+      "expected_findings": []
+    },
+    {
+      "id": "windows-ai-text-keeps-bom-and-crlf",
+      "text": "\ufeff\u200b\u034f\u2060\u200bA\r\n\u200b\u034f\u2060\u200b\r\nB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\ufeffA\r\n\r\nB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 8,
+          "line": 2,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 8,
+          "line": 2,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 9,
+          "line": 2,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 10,
+          "line": 2,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 11,
+          "line": 2,
+          "column": 4,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "windows-ai-text-keeps-hebrew-and-trema",
+      "text": "\u05dc\u05b7\u034f\u05b4\u05dd Nou\u034f\u0308y\u200b\u034f\u2060\u200b",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\u05dc\u05b7\u034f\u05b4\u05dd Nou\u034f\u0308y",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 12,
+          "line": 1,
+          "column": 13,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 12,
+          "line": 1,
+          "column": 13,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 13,
+          "line": 1,
+          "column": 14,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 14,
+          "line": 1,
+          "column": 15,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 15,
+          "line": 1,
+          "column": 16,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "zero-width-keeps-hebrew-and-trema",
+      "text": "\u05dc\u05b7\u034f\u05b4\u05dd Nou\u034f\u0308y",
+      "operations": {
+        "remove_classes": [
+          "zero-width"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\u05dc\u05b7\u034f\u05b4\u05dd Nou\u034f\u0308y",
+      "expected_changed": false,
+      "expected_findings": []
+    },
+    {
+      "id": "grapheme-joiner-hebrew-and-trema",
+      "text": "\u05dc\u05b7\u034f\u05b4\u05dd Nou\u034f\u0308y",
+      "operations": {
+        "remove_classes": [
+          "grapheme-joiner"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "\u05dc\u05b7\u05b4\u05dd Nou\u0308y",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 9,
+          "line": 1,
+          "column": 10,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-mark-and-exact-member",
+      "text": "A\u200b\u034f\u2060\u200bB\u200bC\u034fD\u2060E",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [
+          "U+200B"
+        ],
+        "replace": []
+      },
+      "expected_text": "ABC\u034fD\u2060E",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-mark-and-zero-width",
+      "text": "A\u200b\u034f\u2060\u200bB\u200bC\u034fD\u2060E",
+      "operations": {
+        "remove_classes": [
+          "zero-width",
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "ABC\u034fDE",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 10,
+          "line": 1,
+          "column": 11,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-mark-and-grapheme-joiner",
+      "text": "A\u200b\u034f\u2060\u200bB\u200bC\u034fD\u2060E",
+      "operations": {
+        "remove_classes": [
+          "grapheme-joiner",
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "AB\u200bCD\u2060E",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-member-classes-without-the-mark",
+      "text": "A\u200b\u034f\u2060\u200bB\u200bC\u034fD\u2060E",
+      "operations": {
+        "remove_classes": [
+          "zero-width",
+          "grapheme-joiner"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "ABCDE",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 1,
+          "column": 7,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 8,
+          "line": 1,
+          "column": 9,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 10,
+          "line": 1,
+          "column": 11,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-mark-and-replacement",
+      "text": "A\u202f\u200b\u034f\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": [
+          "U+202F=U+0020"
+        ]
+      },
+      "expected_text": "A B",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+202F",
+          "class": "explicit-code-point",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "replaced"
+        },
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-removed-scalar-joins-halves",
+      "text": "A\u200b\u034fX\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [
+          "U+0058"
+        ],
+        "replace": []
+      },
+      "expected_text": "AB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+0058",
+          "class": "explicit-code-point",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-removed-class-joins-halves",
+      "text": "A\u200b\u034f\u200d\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "join-control",
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": []
+      },
+      "expected_text": "AB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200D",
+          "class": "join-control",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 1,
+          "column": 6,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-removed-crlf-joins-halves",
+      "text": "A\u200b\u034f\r\n\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [
+          "U+000D",
+          "U+000A"
+        ],
+        "replace": []
+      },
+      "expected_text": "AB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": null,
+          "class": "windows-ai-text",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 1,
+          "line": 1,
+          "column": 2,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+034F",
+          "class": "grapheme-joiner",
+          "scalar_offset": 2,
+          "line": 1,
+          "column": 3,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+000D",
+          "class": "explicit-code-point",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+000A",
+          "class": "explicit-code-point",
+          "scalar_offset": 4,
+          "line": 1,
+          "column": 5,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+2060",
+          "class": "zero-width",
+          "scalar_offset": 5,
+          "line": 2,
+          "column": 1,
+          "disposition": "removed"
+        },
+        {
+          "code_point": "U+200B",
+          "class": "zero-width",
+          "scalar_offset": 6,
+          "line": 2,
+          "column": 2,
+          "disposition": "removed"
+        }
+      ]
+    },
+    {
+      "id": "union-replaced-scalar-keeps-halves-apart",
+      "text": "A\u200b\u034fX\u2060\u200bB",
+      "operations": {
+        "remove_classes": [
+          "windows-ai-text"
+        ],
+        "remove": [],
+        "replace": [
+          "U+0058=U+0059"
+        ]
+      },
+      "expected_text": "A\u200b\u034fY\u2060\u200bB",
+      "expected_changed": true,
+      "expected_findings": [
+        {
+          "code_point": "U+0058",
+          "class": "explicit-code-point",
+          "scalar_offset": 3,
+          "line": 1,
+          "column": 4,
+          "disposition": "replaced"
+        }
+      ]
+    }
+  ]
+}

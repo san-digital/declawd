@@ -6,7 +6,7 @@ The CLI makes no network requests and follows no remote C2PA references. It limi
 
 The final input file entry is opened with operating-system no-follow semantics, then checked on the same handle before reading. Symbolic links and Windows reparse points are refused. Parent-directory links remain subject to ordinary operating-system path resolution.
 
-SynthID traces use the same no-follow input boundary, are limited to 8 MiB and 100,000 non-negative i32 token IDs, and reject unknown JSON fields. The lab accepts token traces and uses no production keys or detector threshold.
+SynthID traces use the same no-follow input boundary, are limited to 8 MiB and 100,000 non-negative i32 token IDs, and reject unknown JSON fields. The lab accepts token traces and uses no production keys or detector threshold. textGrain traces have the same boundary and limits, and accept any u32 token ID.
 
 ## ZIP fix
 
@@ -54,7 +54,7 @@ Published release 0.3.4 retains its original Rust-crypto dependency and historic
 
 ## Native backend
 
-Releases 0.3.7 and 0.3.8 are built with the static libraries of the OpenSSL 3.5.10 release, pinned to the commit of the official `openssl-3.5.10` tag, `938b2b47eb2a7c2d12fd0f23aa14b560249883ca`. The source archive hash, advisory links and support date are recorded in [native/openssl-lts.json](native/openssl-lts.json). Each platform archive includes an `openssl-build.json` receipt with the target and static library hashes, plus OpenSSL's Apache-2.0 licence.
+Releases 0.3.7, 0.3.8 and 0.4.0 are built with the static libraries of the OpenSSL 3.5.10 release, pinned to the commit of the official `openssl-3.5.10` tag, `938b2b47eb2a7c2d12fd0f23aa14b560249883ca`. The source archive hash, advisory links and support date are recorded in [native/openssl-lts.json](native/openssl-lts.json). Each platform archive includes an `openssl-build.json` receipt with the target and static library hashes, plus OpenSSL's Apache-2.0 licence.
 
 OpenSSL 3.5 is [supported until 8 April 2030](https://openssl-library.org/source/). Release 0.3.6 was built with maintenance commit `84dda7853c130429210b37bee9e5b62366ca8bce`, which included the five fixes in the [10 November advisory](https://openssl-library.org/news/secadv/20261110.txt). The advisories of [17 November](https://openssl-library.org/news/secadv/20261117.txt), [24 November](https://openssl-library.org/news/secadv/20261124.txt) and [1 December](https://openssl-library.org/news/secadv/20261201.txt) name eight further Low severity issues in the 3.5 series, all fixed in 3.5.10. They concern TLS, QUIC, DANE, PEM, CRL and AES-SIV handling. The CLI makes no network requests, and those paths have not been shown to be reachable through Declawd.
 

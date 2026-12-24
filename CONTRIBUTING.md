@@ -10,7 +10,7 @@ Claims about a production watermark need reproducible ground truth from its prov
 
 ## Exact scoring
 
-SynthID trace and score changes must agree exactly in Rust, browser BigInt and Python. Keep token-only input, integer contract fields and the existing boundary: no prose input, model logits, detector threshold or authorship verdict.
+SynthID trace and score changes must agree exactly in Rust, browser BigInt and Python. Keep token-only input, integer contract fields and the existing boundary: no prose input, model logits, detector threshold or authorship verdict. textGrain reports have the same boundary and must be byte-identical in Rust and Python.
 
 ## Reports
 

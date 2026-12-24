@@ -2,6 +2,7 @@ pub mod artifact;
 pub mod report;
 pub mod sarif;
 pub mod synthid;
+pub mod textgrain;
 pub mod unicode;
 
 pub use artifact::{

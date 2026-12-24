@@ -84,6 +84,36 @@ fn inspect_and_clean_text_reports_match_the_contract() {
 }
 
 #[test]
+fn reports_with_a_sequence_match_the_contract() {
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.txt");
+    let output = directory.path().join("output.txt");
+    fs::write(
+        &input,
+        "a\u{200b}\u{34f}x\u{2060}\u{200b}\u{200b}\u{34f}\u{2060}\u{200b}",
+    )
+    .unwrap();
+
+    for include_context in [false, true] {
+        let inspect = serde_json::to_value(inspect_file(&input, include_context).unwrap()).unwrap();
+        assert_report_shape(&inspect);
+        assert_eq!(inspect["findings"][4]["class"], "windows-ai-text");
+        assert!(inspect["findings"][4].get("code_point").is_none());
+    }
+
+    let mut selectors = TextSelectors::default();
+    selectors.remove.insert(0x78);
+    selectors
+        .remove_classes
+        .insert("windows-ai-text".to_owned());
+    let clean =
+        serde_json::to_value(clean_text_file(&input, &output, &selectors, false).unwrap()).unwrap();
+    assert_report_shape(&clean);
+    assert_eq!(fs::read_to_string(&output).unwrap(), "a");
+    assert_eq!(clean["requested_actions"][1]["matches"], 2);
+}
+
+#[test]
 fn inspect_and_clean_c2pa_reports_match_the_contract() {
     let directory = tempdir().unwrap();
     let input = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/c2pa/signed.png");

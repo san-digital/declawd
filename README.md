@@ -1,15 +1,15 @@
 # Declawd
 
-Declawd is an educational toolkit for inspecting known content carriers and reproducing published watermark experiments. Its Rust CLI can inspect listed Unicode structures, apply exact text edits you select, remove embedded C2PA stores from PNG/JPEG files, and score token traces from a fixed public SynthID-Text reference.
+Declawd is an educational toolkit for inspecting known content carriers and reproducing published watermark experiments. Its Rust CLI can inspect listed Unicode structures, apply exact text edits you select, remove embedded C2PA stores from PNG/JPEG files, and score token traces from fixed public SynthID-Text and textGrain references.
 
 The [website](https://declawd.com) explains the experiments and provides browser tools. Its text checker uses the recorded `declawd-v2-r2` teaching profile. Declawd has no compatible production key, detector or decision rule for Claude, ChatGPT or Gemini. Its findings and scores do not establish authorship or whether someone used AI.
 
 ## Install
 
-[Download 0.3.8 binaries](https://declawd.com/downloads) for Apple Silicon, Intel Mac, Linux or Windows, or install the [crate](https://crates.io/crates/declawd/0.3.8) with Rust 1.96 or newer and an explicit OpenSSL 3.5 LTS setup:
+[Download 0.4.0 binaries](https://declawd.com/downloads) for Apple Silicon, Intel Mac, Linux or Windows, or install the [crate](https://crates.io/crates/declawd/0.4.0) with Rust 1.96 or newer and an explicit OpenSSL 3.5 LTS setup:
 
 ```sh
-OPENSSL_NO_VENDOR=1 OPENSSL_DIR=/path/to/patched-openssl cargo install declawd --locked --version 0.3.8
+OPENSSL_NO_VENDOR=1 OPENSSL_DIR=/path/to/patched-openssl cargo install declawd --locked --version 0.4.0
 ```
 
 The binaries are built with static OpenSSL 3.5.10 libraries. Cargo source builds require a C compiler and an OpenSSL 3.5 release from 3.5.10 onwards. The [build guide](docs/DEVELOPMENT.md#openssl-setup) provides the pinned LTS source builder and Windows commands. Archives have SHA-256 checksums and GitHub build attestations. Mac and Windows binaries are unsigned by operating-system signing services. The [verification guide](docs/DEVELOPMENT.md#release-checks) explains what to check before running them.
@@ -33,6 +33,7 @@ Unicode characters can carry meaning in ordinary writing. Review each edit in co
 | Inspect files, select edits, understand reports and exit codes | [CLI](docs/CLI.md) |
 | Use standard input, SARIF or the CI examples | [CLI integration](docs/CLI.md#integration) |
 | Score SynthID token traces or use optional model runners | [SynthID lab](docs/SYNTHID.md) |
+| Score textGrain token traces with OpenAI's public test key | [textGrain lab](docs/TEXTGRAIN.md) |
 | Find recorded results and reproduce them without a new draw | [Evidence](docs/EVIDENCE.md) |
 | Register future inputs and record one seed | [Future registration](docs/FUTURE-REGISTRATION.md) |
 | Build, contribute or verify a release | [Development](docs/DEVELOPMENT.md) |
@@ -54,7 +55,7 @@ The [evidence guide](docs/EVIDENCE.md) links the plans, registrations, complete 
 
 Use the tools on content you own or are authorised to change. Findings must not support employment, education, disciplinary, legal, forensic or authorship decisions. Read [responsible use](ETHICS.md) before extending or applying the cleaner.
 
-The CLI makes no network requests. Current source uses `c2pa 0.92.10`, `ZIP 9.9.0` and OpenSSL 3.5 LTS through Rust OpenSSL, with no Rust RSA dependency or RSA advisory exclusion. Release 0.3.5 removed that dependency and 0.3.6 selected OpenSSL LTS. Version 0.3.7 is built with the OpenSSL 3.5.10 release and updates the crates named in advisories published since 0.3.6. Version 0.3.8 keeps that OpenSSL release and updates C2PA and the optional Python runner. Earlier releases retain their original dependency locks. The [security policy](SECURITY.md) distinguishes current source from released artefacts and records the dependency guards.
+The CLI makes no network requests. Current source uses `c2pa 0.92.10`, `ZIP 9.9.0` and OpenSSL 3.5 LTS through Rust OpenSSL, with no Rust RSA dependency or RSA advisory exclusion. Release 0.3.5 removed that dependency and 0.3.6 selected OpenSSL LTS. Version 0.3.7 is built with the OpenSSL 3.5.10 release and updates the crates named in advisories published since 0.3.6. Version 0.3.8 keeps that OpenSSL release and updates C2PA and the optional Python runner. Version 0.4.0 keeps all of these and adds `blake3` for the textGrain lab. Earlier releases retain their original dependency locks. The [security policy](SECURITY.md) distinguishes current source from released artefacts and records the dependency guards.
 
 ## Licence
 

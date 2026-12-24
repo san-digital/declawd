@@ -1,6 +1,6 @@
 {
   "schema": "declawd.release-manifest/v1",
-  "release": "v0.3.8-source-contract",
+  "release": "v0.4.0-source-contract",
   "source_revision": null,
   "files": [
     {
@@ -174,6 +174,41 @@
       "sha256": "4ce7f8c890fe3e6877638d43720678213222a8fa91009f51cf200f99136fb30e"
     },
     {
+      "path": "fixtures/textgrain/blake3-vectors-v1.json",
+      "byte_length": 7094,
+      "sha256": "65d322689d146fcfc91615247c879be803f56c757610b6329cf9ec64d782d55d"
+    },
+    {
+      "path": "fixtures/textgrain/profile-v1.json",
+      "byte_length": 1751,
+      "sha256": "edbaf3195cc25ae75aa09589ac0bf95a632e869db11747f7de2db20697a1c441"
+    },
+    {
+      "path": "fixtures/textgrain/published-values-v1.json",
+      "byte_length": 3510,
+      "sha256": "036037ecc9376743f14ecfe99829eb9ac917c3d3d9d8f7c7b3251f73bf983ece"
+    },
+    {
+      "path": "fixtures/textgrain/trace-marked-v1.json",
+      "byte_length": 1716,
+      "sha256": "9182a78b0d44c5105e4ab284268b04d0911fed0bac0716c9482cb526ac0461a7"
+    },
+    {
+      "path": "fixtures/textgrain/trace-repeated-v1.json",
+      "byte_length": 952,
+      "sha256": "8562b0ed596e6f478b35eda20e83fb199a0346f85ea202c01e735bca06eb6e6f"
+    },
+    {
+      "path": "fixtures/textgrain/trace-short-v1.json",
+      "byte_length": 893,
+      "sha256": "2c6515f0fd75e1cb39923689c96edc1d626afea8d08259142ff071ed3d8dadc9"
+    },
+    {
+      "path": "fixtures/textgrain/trace-unmarked-v1.json",
+      "byte_length": 1737,
+      "sha256": "b20869eb1cb5e1d2c60af670e65f7396136fa0889885f21135850b5c4e2af77c"
+    },
+    {
       "path": "reports/calibration-report-v1.json",
       "byte_length": 937,
       "sha256": "702a3a98677ed98c2f41b020305e52d49771698610657a9b204057cc4be72d4a"
@@ -254,9 +289,24 @@
       "sha256": "338681a8dfa87fe58a06e19917e2393ddb08c2ed079ef06f2c17a535265c2f7f"
     },
     {
+      "path": "reference/textgrain-verifier-requirements.txt",
+      "byte_length": 229,
+      "sha256": "176937b44f86d14efc34e3f03fe011ee5bff4f59395b4ca5ec249c778f74733a"
+    },
+    {
+      "path": "reference/textgrain_reference.py",
+      "byte_length": 15489,
+      "sha256": "7ac9216327f4e562ecc9bfdec49c15b3479650da70ccafbee9f453894d176aaf"
+    },
+    {
       "path": "reference/verify_synthid_upstream.py",
       "byte_length": 7780,
       "sha256": "3b0d09309daa2a663db131c7916095956484c63bb1bb3e889ddd6baf41e9a738"
+    },
+    {
+      "path": "reference/verify_textgrain_upstream.py",
+      "byte_length": 4913,
+      "sha256": "73b5b0e274add68356aa4e473f906d9a2586f7c1ef793f8fdc99f40eba9c837b"
     },
     {
       "path": "spec/report-v1.schema.json",
@@ -289,9 +339,34 @@
       "sha256": "94970a26265124d9be6d491c8471bed02ac7253dc5628052eddae98178503cc8"
     },
     {
+      "path": "spec/textgrain-profile-v1.schema.json",
+      "byte_length": 3207,
+      "sha256": "8785bcc3f933990db07954b83a190efafb9410f7af0de2e48a6364889e9a077e"
+    },
+    {
+      "path": "spec/textgrain-score-v1.schema.json",
+      "byte_length": 3385,
+      "sha256": "6338bf730ebd9a5e32d80804d075ca48940f5f017c5684137f09d0044b8357ee"
+    },
+    {
+      "path": "spec/textgrain-trace-v1.schema.json",
+      "byte_length": 3846,
+      "sha256": "8b29ed6b3f67a1c6d724575a11ef183b46c605cd2fa83b90f06847a3ecb63e9d"
+    },
+    {
+      "path": "spec/textgrain-v1.md",
+      "byte_length": 7750,
+      "sha256": "8f232f0223ea1aa79d1357a5e872a28d991defe811880b0e6697d53db8823898"
+    },
+    {
       "path": "spec/unicode-registry-v1.json",
       "byte_length": 56852,
       "sha256": "0ebb640cf163805a5b47ff040fe1b569126522a027e4ee92fba105c132dc63d3"
+    },
+    {
+      "path": "spec/unicode-registry-v2.json",
+      "byte_length": 58096,
+      "sha256": "7a40a655c74519bae6320dba4b6c010ab1db6a790165fbe88583c3ab3df5e523"
     },
     {
       "path": "vectors/controlled-removal-v1.json",
@@ -322,6 +397,11 @@
       "path": "vectors/unicode-v1.json",
       "byte_length": 8164,
       "sha256": "543aa68bc703f0a7bf104791c401b6d16154c1dc1e2d3c51df32b457d40efb77"
+    },
+    {
+      "path": "vectors/unicode-v2.json",
+      "byte_length": 60804,
+      "sha256": "bb1e5e227a65fa1d3ff8b5f3e4fbe2c5f9cd2a1d37da3dc23a1b99d4c5bc5636"
     },
     {
       "path": "experiments/declawd-v2-attempt-1/README.md",

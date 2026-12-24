@@ -93,6 +93,8 @@ jobs:
           cp release-manifest-v1.json /tmp/release-manifest-v1.json
           python3 scripts/generate-release-manifest.py
           cmp release-manifest-v1.json /tmp/release-manifest-v1.json
+      - name: Compare the textGrain lab with OpenAI's pinned reference
+        run: ./scripts/check-textgrain-upstream.sh
       - name: Install the pinned GPT-2 oracle runtime
         run: |
           runner_environment="$RUNNER_TEMP/declawd-synthid-runtime"
