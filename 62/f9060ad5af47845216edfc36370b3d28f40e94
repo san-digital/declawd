@@ -1,0 +1,45 @@
+ETHICS.md
+  s_3d3887854e685c::t_b7e6ab33cefda5 7
+docs/CLI.md
+  s_3d3887854e685c::t_7c0c834c14c803 30,34,36,38-42,53-54,71
+examples/ci/pre-commit-hook.sh
+  s_3d3887854e685c::t_8bb706e6507014 13
+release-manifest-v1.json
+  s_3d3887854e685c::t_652ca0a589fa79 296-300,331-335
+scripts/generate-release-manifest.py
+  s_3d3887854e685c::t_beb99465b80625 94,101
+spec/unicode-registry-v2.json
+  s_3d3887854e685c::t_319c64c0d361c2 1-2408
+src/main.rs
+  s_3d3887854e685c::t_d18b4c292bb410 327-329,332
+src/sarif.rs
+  s_3d3887854e685c::t_564889e399023e 26,39-44,99-103,111,115,130
+src/unicode.rs
+  s_3d3887854e685c::t_ada3d2440b73a6 8,35-42,58,67-94,101,117-133,138,187-205,248,250-251,256,266-289,292,294-296,299-300,303-307,319-320,322-324,328-333,336,347-353,367,369-371,423-478,481-483,485-491,493-494,514-520,526,550,552,554,559,564
+tests/ci_examples.rs
+  s_3d3887854e685c::t_707a9cb42c05ae 90-116,165-220
+tests/cli.rs
+  s_3d3887854e685c::t_e8d0420361a4d9 9-10,360-513,711-760
+tests/report_schema.rs
+  s_3d3887854e685c::t_ae07e80df49ffc 86-115
+tests/unicode.rs
+  s_3d3887854e685c::t_b590e6756317e8 3,5-7,26,41,46,61-74,102-104,122,126,140,144,157,171-210,216-223,227,229-230,256-259,263-273,339-498
+vectors/unicode-v2.json
+  s_3d3887854e685c::t_3b214509fe5c58 1-2403
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62f9060ad5af47845216edfc36370b3d28f40e94",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
