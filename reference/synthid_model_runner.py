@@ -42,7 +42,7 @@ MODELS = {
     },
 }
 TORCH_VERSION = "2.13.0"
-TRANSFORMERS_VERSION = "5.15.0"
+TRANSFORMERS_VERSION = "5.25.1"
 SAFETENSORS_VERSION = "0.8.0"
 
 
@@ -166,6 +166,7 @@ def main() -> int:
         dtype=torch.float32 if device.type == "cpu" else torch.bfloat16,
         use_safetensors=True,
         trust_remote_code=False,
+        use_kernels=False,
     ).to(device)
     if type(model).__name__ != model_spec["class"]:
         raise ValueError(f"loaded unexpected model class {type(model).__name__}")

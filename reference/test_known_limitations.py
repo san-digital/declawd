@@ -26,6 +26,9 @@ class DocumentationPinTests(unittest.TestCase):
         self.assertIn(f"`c2pa {c2pa_version}`", readme)
         self.assertIn(f"`c2pa {c2pa_version}` selects", security)
 
+        ci_example = (ROOT / "examples/ci/github-actions.yml").read_text(encoding="utf-8")
+        self.assertIn(f"DECLAWD_VERSION: v{package_version}\n", ci_example)
+
         release_section = development.split("## Release checks", 1)[1]
         release_section = release_section.split("## Related work", 1)[0]
         documented_versions = set(re.findall(r"declawd-v(\d+\.\d+\.\d+)", release_section))

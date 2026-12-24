@@ -17,7 +17,7 @@ DIRECT = {
     "jaxlib": "0.11.0",
     "safetensors": "0.8.0",
     "torch": "2.13.0+cpu",
-    "transformers": "5.15.0",
+    "transformers": "5.25.1",
 }
 HOSTS = (
     "https://files.pythonhosted.org/",
@@ -44,8 +44,8 @@ def main() -> int:
     if document.get("direct") != sorted(DIRECT):
         raise ValueError("runtime lock direct roots are wrong")
     packages = document.get("packages")
-    if not isinstance(packages, list) or len(packages) != 40:
-        raise ValueError("runtime lock must contain the reviewed 40-package closure")
+    if not isinstance(packages, list) or len(packages) != 42:
+        raise ValueError("runtime lock must contain the reviewed 42-package closure")
     names = [package.get("name") for package in packages]
     if names != sorted(names) or len(names) != len(set(names)):
         raise ValueError("runtime package names must be sorted and unique")
@@ -86,7 +86,7 @@ def main() -> int:
     )
     if REQUIREMENTS.read_text(encoding="utf-8") != "\n".join(expected) + "\n":
         raise ValueError("hashed requirements differ from the reviewed runtime lock")
-    print("verified 40-package Python runtime closure and frozen source reference")
+    print("verified 42-package Python runtime closure and frozen source reference")
     return 0
 
 

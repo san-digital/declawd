@@ -15,13 +15,13 @@
   "supported_runtime": {
     "python": "3.12",
     "torch": "2.13.0+cpu",
-    "transformers": "5.15.0",
+    "transformers": "5.25.1",
     "safetensors": "0.8.0",
     "jax": "0.11.0",
     "jaxlib": "0.11.0",
     "lock": "reference/synthid-runner-lock-v1.json",
-    "locked_package_count": 40,
-    "model_loading": "allowlisted model classes, pinned revisions, safetensors only, trust_remote_code false",
+    "locked_package_count": 42,
+    "model_loading": "allowlisted model classes, pinned revisions, safetensors only, trust_remote_code false, use_kernels false",
     "deterministic_algorithms": true,
     "intra_op_threads": 1,
     "inter_op_threads": 1

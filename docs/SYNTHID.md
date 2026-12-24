@@ -32,7 +32,9 @@ The optional [runner](../reference/synthid_model_runner.py) produces token-only 
 
 GPT-2 is the ungated release oracle. Gemma needs separate licence acceptance, Hugging Face access and suitable hardware. Read the runner's help and [notices](../SYNTHID_THIRD_PARTY_NOTICES.md) before using either model.
 
-The complete Linux CPU runtime is the [hash-pinned 40-package lock](../reference/synthid-runner-linux-cpu.lock). Its model libraries are Torch 2.13.0, Transformers 5.15.0, safetensors 0.8.0 and JAX 0.11.0. Torch 2.4.0 is historical table provenance and is not installed by the active runtime. The DeepMind 0.2.1 source is checked out at its immutable commit for compatibility checks, separately from its obsolete dependency pins.
+Gemma traces can differ between release 0.3.8 and earlier ones. Transformers 5.18.0 and later run Gemma 2B IT with the tanh form of GELU it was trained with, where 5.15.0 used the exact form ([issue 49051](https://github.com/huggingface/transformers/issues/49051)). A trace names its model, revision and seed but no library versions, so keep a note of the release that made it.
+
+The complete Linux CPU runtime is the [hash-pinned 42-package lock](../reference/synthid-runner-linux-cpu.lock). Its model libraries are Torch 2.13.0, Transformers 5.25.1, safetensors 0.8.0 and JAX 0.11.0. Torch 2.4.0 is historical table provenance and is not installed by the active runtime. The specification keeps its original bytes and names Transformers 5.15.0, which the runner used up to release 0.3.7. The DeepMind 0.2.1 source is checked out at its immutable commit for compatibility checks, separately from its obsolete dependency pins.
 
 ## Reading results
 

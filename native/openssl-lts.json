@@ -7,12 +7,15 @@
   "source_revision": "938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
   "source_url": "https://codeload.github.com/openssl/openssl/tar.gz/938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
   "sha256": "d02b6e969838d102887af8f3956e2710472dae2a070b4d943f5c76d1885a5672",
-  "reviewed_on": "2026-12-09",
+  "reviewed_on": "2026-12-24",
   "lts_until": "2030-04-08",
   "advisories": [
     "https://openssl-library.org/news/secadv/20261110.txt",
     "https://openssl-library.org/news/secadv/20261117.txt",
     "https://openssl-library.org/news/secadv/20261124.txt",
     "https://openssl-library.org/news/secadv/20261201.txt"
+  ],
+  "open_advisories": [
+    "https://openssl-library.org/news/secadv/20261222.txt"
   ]
 }
