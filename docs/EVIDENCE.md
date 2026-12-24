@@ -15,6 +15,7 @@ The repository separates recorded experiments from current tool and workflow doc
 | [Window families](../experiments/window-family-v1/README.md) | Exact probabilities for all 4,096 weighted sequences in an independent finite null |
 | [TrustMark](../experiments/trustmark-v1/README.md) | Ten of twelve payloads recovered before and after C2PA removal, with both misses retained |
 | [SynthID](SYNTHID.md) | Integer-exact public-reference token scoring, with no detection decision |
+| [textGrain](TEXTGRAIN.md) | Token scoring with OpenAI's public test key, checked against its published rows, with no detection decision |
 
 The r2 and v3 human corpora were already public and examined in earlier work. Author splits separate calibration and evaluation, while overlapping prefixes and shared authors create dependent observations. Their measured rates describe these samples. The window-family probabilities concern a different, synthetic independent model. The TrustMark image set and matching model settings have their own scope.
 

@@ -125,7 +125,7 @@ pub struct ExpectedScore {
     pub weighted_score: Option<ExactScore>,
 }
 
-fn deserialize_required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+pub(crate) fn deserialize_required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
@@ -471,7 +471,7 @@ fn validate_fraction(score: &ExactScore, maximum: u64, name: &str) -> Result<(),
     Ok(())
 }
 
-fn is_lower_hex_sha256(value: &str) -> bool {
+pub(crate) fn is_lower_hex_sha256(value: &str) -> bool {
     value.len() == 64
         && value
             .bytes()
@@ -546,11 +546,11 @@ fn decimal_half_even(numerator: u64, denominator: u64, places: u32) -> String {
     format!("{integer}.{fraction:0width$}", width = places as usize)
 }
 
-fn sha256(bytes: &[u8]) -> String {
+pub(crate) fn sha256(bytes: &[u8]) -> String {
     hex::encode(Sha256::digest(bytes))
 }
 
-fn read_trace(path: &Path) -> Result<Vec<u8>, SynthIdError> {
+pub(crate) fn read_trace(path: &Path) -> Result<Vec<u8>, SynthIdError> {
     let file = open_no_follow(path)?;
     let metadata = file
         .metadata()

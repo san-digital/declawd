@@ -1,0 +1,26 @@
+{
+  "schema": "declawd.textgrain-trace/v1",
+  "trace_id": "short-v1",
+  "profile": {
+    "id": "declawd.textgrain-profile/v1",
+    "file_sha256": "edbaf3195cc25ae75aa09589ac0bf95a632e869db11747f7de2db20697a1c441"
+  },
+  "sequence_role": "generated_output_only",
+  "tokenizer": {
+    "model_id": "declawd/model-neutral-token-ids",
+    "revision": "v1"
+  },
+  "token_ids": [10, 20, 30],
+  "expected": {
+    "status": "insufficient_data",
+    "token_count": 3,
+    "candidate_position_count": 0,
+    "repeated_context_count": 0,
+    "scored_position_count": 0,
+    "blocks": {"count": 0, "byte_length": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "score_words": {"count": 0, "byte_length": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "score_sum": null,
+    "mean_score": null,
+    "tail_probability": null
+  }
+}

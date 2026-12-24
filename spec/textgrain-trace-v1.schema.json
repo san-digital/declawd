@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://declawd.com/contracts/declawd.textgrain-trace-v1.schema.json",
+  "title": "Declawd textGrain token trace",
+  "$defs": {
+    "word_digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "byte_length", "sha256"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 0, "maximum": 99997},
+        "byte_length": {"type": "integer", "minimum": 0, "maximum": 399988},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "score_sum": {"type": "string", "pattern": "^(?:0|[1-9][0-9]{0,6})\\.[0-9]{6}$"},
+    "mean_score": {"type": "string", "pattern": "^(?:0|[1-9][0-9]?)\\.[0-9]{6}$"},
+    "tail_probability": {"type": "string", "pattern": "^(?:[1-9]\\.[0-9]{5}e-[1-9][0-9]{0,5}|1\\.00000e0)$"},
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "insufficient_data"}}},
+          "then": {
+            "properties": {
+              "scored_position_count": {"const": 0},
+              "score_sum": {"type": "null"},
+              "mean_score": {"type": "null"},
+              "tail_probability": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "scored_position_count": {"type": "integer", "minimum": 1},
+              "score_sum": {"$ref": "#/$defs/score_sum"},
+              "mean_score": {"$ref": "#/$defs/mean_score"},
+              "tail_probability": {"$ref": "#/$defs/tail_probability"}
+            }
+          }
+        }
+      ],
+      "required": ["status", "token_count", "candidate_position_count", "repeated_context_count", "scored_position_count", "blocks", "score_words", "score_sum", "mean_score", "tail_probability"],
+      "properties": {
+        "status": {"enum": ["scored", "insufficient_data"]},
+        "token_count": {"type": "integer", "minimum": 0, "maximum": 100000},
+        "candidate_position_count": {"type": "integer", "minimum": 0, "maximum": 99997},
+        "repeated_context_count": {"type": "integer", "minimum": 0, "maximum": 99997},
+        "scored_position_count": {"type": "integer", "minimum": 0, "maximum": 99997},
+        "blocks": {"$ref": "#/$defs/word_digest"},
+        "score_words": {"$ref": "#/$defs/word_digest"},
+        "score_sum": {"oneOf": [{"$ref": "#/$defs/score_sum"}, {"type": "null"}]},
+        "mean_score": {"oneOf": [{"$ref": "#/$defs/mean_score"}, {"type": "null"}]},
+        "tail_probability": {"oneOf": [{"$ref": "#/$defs/tail_probability"}, {"type": "null"}]}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "trace_id", "profile", "sequence_role", "tokenizer", "token_ids"],
+  "properties": {
+    "schema": {"const": "declawd.textgrain-trace/v1"},
+    "trace_id": {"type": "string", "pattern": "^[a-z0-9-]{1,128}$"},
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "file_sha256"],
+      "properties": {
+        "id": {"const": "declawd.textgrain-profile/v1"},
+        "file_sha256": {"const": "edbaf3195cc25ae75aa09589ac0bf95a632e869db11747f7de2db20697a1c441"}
+      }
+    },
+    "sequence_role": {"const": "generated_output_only"},
+    "tokenizer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "revision"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1, "maxLength": 256},
+        "revision": {"type": "string", "minLength": 1, "maxLength": 256}
+      }
+    },
+    "token_ids": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+    },
+    "expected": {"$ref": "#/$defs/expected"}
+  }
+}

@@ -1,6 +1,6 @@
 # Declawd
 
-Declawd is an educational toolkit for inspecting known content carriers and reproducing published watermark experiments. Its Rust CLI can inspect listed Unicode structures, apply exact text edits you select, remove embedded C2PA stores from PNG/JPEG files, and score token traces from a fixed public SynthID-Text reference.
+Declawd is an educational toolkit for inspecting known content carriers and reproducing published watermark experiments. Its Rust CLI can inspect listed Unicode structures, apply exact text edits you select, remove embedded C2PA stores from PNG/JPEG files, and score token traces from fixed public SynthID-Text and textGrain references.
 
 The [website](https://declawd.com) explains the experiments and provides browser tools. Its text checker uses the recorded `declawd-v2-r2` teaching profile. Declawd has no compatible production key, detector or decision rule for Claude, ChatGPT or Gemini. Its findings and scores do not establish authorship or whether someone used AI.
 
@@ -33,6 +33,7 @@ Unicode characters can carry meaning in ordinary writing. Review each edit in co
 | Inspect files, select edits, understand reports and exit codes | [CLI](docs/CLI.md) |
 | Use standard input, SARIF or the CI examples | [CLI integration](docs/CLI.md#integration) |
 | Score SynthID token traces or use optional model runners | [SynthID lab](docs/SYNTHID.md) |
+| Score textGrain token traces with OpenAI's public test key | [textGrain lab](docs/TEXTGRAIN.md) |
 | Find recorded results and reproduce them without a new draw | [Evidence](docs/EVIDENCE.md) |
 | Register future inputs and record one seed | [Future registration](docs/FUTURE-REGISTRATION.md) |
 | Build, contribute or verify a release | [Development](docs/DEVELOPMENT.md) |

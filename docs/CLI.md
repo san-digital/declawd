@@ -9,9 +9,10 @@ declawd inspect <file|-> [--json|--sarif] [--sarif-uri <uri>] [--include-context
 declawd clean text <input> --output <output> [selectors] [--allow-empty] [--json]
 declawd clean c2pa <input.png|jpg> --output <output> [--allow-empty] [--json]
 declawd lab synthid score <trace.json> [--json]
+declawd lab textgrain score <trace.json> [--json]
 ```
 
-`inspect` reports listed Unicode structures in UTF-8 text or an embedded C2PA/JUMBF store in PNG/JPEG. It does not inspect word-choice watermarks or classify confusable letters. The [SynthID lab](SYNTHID.md) accepts token traces separately.
+`inspect` reports listed Unicode structures in UTF-8 text or an embedded C2PA/JUMBF store in PNG/JPEG. It does not inspect word-choice watermarks or classify confusable letters. The [SynthID lab](SYNTHID.md) and the [textGrain lab](TEXTGRAIN.md) accept token traces separately.
 
 ## Text edits
 
@@ -49,6 +50,7 @@ Removing and replacing the same scalar is an error. A replacement target also ca
 | Unicode findings or changed scalars | At most 10,000, with refusal instead of truncation |
 | PNG/JPEG | Detected by signature, at most 100 MiB |
 | SynthID trace | At most 8 MiB and 100,000 token IDs |
+| textGrain trace | At most 8 MiB and 100,000 token IDs |
 
 Removing the Windows AI text mark gives five findings a copy, as inspecting it does, so `--remove-class windows-ai-text` refuses a file with more than 2,000 copies. `clean text` also refuses a file with more than 10,000 registered characters, whatever you select. That count leaves out U+034F and the extra finding for a whole sequence, so cleaning can accept a file that `inspect` refuses.
 
@@ -76,6 +78,8 @@ With `--json`, `inspect` and `clean` follow [`declawd.report/v1`](../spec/report
 | `1` | Inspection found a supported carrier |
 | `2` | Usage or input failure |
 | `3` | Post-transform verification failure |
+
+A lab exits with 0 when it prints a result, even if the trace holds nothing to score, with 2 when it refuses the trace and with 3 when the result differs from the trace's `expected`.
 
 Use `--exit-zero` when an inspection finding should not stop a shell pipeline. An empty result covers only the channels the tool inspected.
 

@@ -43,7 +43,7 @@ python3 scripts/check-python-runtime-lock.py
 ./scripts/check-synthid-bundle.sh
 ```
 
-`check-third-party-licences.sh` needs cargo-about 0.8.4. The C2PA oracle needs c2patool 0.27.12. The [CI workflow](../.github/workflows/ci.yml) pins these tools and shows their installation steps. [Experiment reproduction](EVIDENCE.md#reproduce) and the [future-guard tests](FUTURE-REGISTRATION.md#checks) are separate from the root reference suite.
+`check-third-party-licences.sh` needs cargo-about 0.8.4. `./scripts/check-textgrain-upstream.sh` compares the textGrain lab with OpenAI's file and needs network access. The C2PA oracle needs c2patool 0.27.12. The [CI workflow](../.github/workflows/ci.yml) pins these tools and shows their installation steps. [Experiment reproduction](EVIDENCE.md#reproduce) and the [future-guard tests](FUTURE-REGISTRATION.md#checks) are separate from the root reference suite.
 
 ## Dependency audits
 
