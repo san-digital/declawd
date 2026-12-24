@@ -393,6 +393,41 @@ fn every_format_says_the_mark_is_not_evidence_of_ai() {
     }
 }
 
+/// An edit can break a mark without selecting its class, so the warning follows the input.
+#[test]
+fn a_complete_mark_in_the_input_brings_its_warning() {
+    let warning = "Warning: Windows AI text mark: Microsoft adds this sequence to show that text is AI-generated. The same characters can be copied into other text. A duty to mark generated text may apply, so check that before removing the sequence.\n";
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.txt");
+    for (text, times) in [
+        (format!("a{MARK}b{MARK}"), 1),
+        ("a\u{200b}\u{34f}b\u{2060}\u{200b}".to_owned(), 0),
+    ] {
+        fs::write(&input, text).unwrap();
+        let output = directory.path().join(format!("{times}.txt"));
+        let (input, output) = (input.to_str().unwrap(), output.to_str().unwrap());
+        for arguments in [
+            &["inspect", input, "--exit-zero"][..],
+            &[
+                "clean",
+                "text",
+                input,
+                "--output",
+                output,
+                "--remove-class",
+                "zero-width",
+            ],
+        ] {
+            Command::cargo_bin("declawd")
+                .unwrap()
+                .args(arguments)
+                .assert()
+                .success()
+                .stdout(predicate::str::contains(warning).count(times));
+        }
+    }
+}
+
 #[test]
 fn json_escapes_the_mark_in_opt_in_context() {
     let stdout = Command::cargo_bin("declawd")

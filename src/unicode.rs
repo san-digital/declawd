@@ -203,6 +203,22 @@ fn sequence_matches(chars: &[char]) -> impl Iterator<Item = (usize, &'static Seq
     })
 }
 
+/// The registry's warning for each sequence that the text holds complete.
+pub fn sequence_warnings(text: &str) -> Vec<String> {
+    let chars = text.chars().collect::<Vec<_>>();
+    let present = sequence_matches(&chars)
+        .map(|(_, sequence)| (&sequence.entry.class, &sequence.entry.name))
+        .collect::<BTreeMap<_, _>>();
+    registry()
+        .classes
+        .iter()
+        .filter_map(|class| {
+            let name = present.get(&class.id)?;
+            Some(format!("{name}: {}", class.warning))
+        })
+        .collect()
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct TextSelectors {
     pub remove: BTreeSet<u32>,
