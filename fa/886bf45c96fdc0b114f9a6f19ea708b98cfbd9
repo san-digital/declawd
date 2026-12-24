@@ -1,0 +1,36 @@
+docs/CLI.md
+  s_3d3887854e685c::t_b5021f896ece56 40
+spec/report-v1.md
+  s_3d3887854e685c::t_582bae08223821 13-15
+  s_f74dbb26d88677::t_f58e9ea90458d3 3,11
+tests/cli.rs
+  s_3d3887854e685c::t_7e278d147acec6 396-430
+src/artifact.rs
+  s_3d3887854e685c::t_0a9c6aef874a30 12,303,358
+src/unicode.rs
+  s_3d3887854e685c::t_7885cac01f6409 206-221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa886bf45c96fdc0b114f9a6f19ea708b98cfbd9",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "unknown"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    },
+    "s_f74dbb26d88677": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ff589-c5b7-7e92-a26d-b988d1db5fc0",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
