@@ -1,0 +1,45 @@
+NOTICE
+  s_3d3887854e685c::t_7d2e4e98815e1d 19
+README.md
+  s_3d3887854e685c::t_6b62b7daa25eb4 57
+SECURITY.md
+  s_3d3887854e685c::t_8c849441c6dde7 41-45,59,81-83,85,87
+SYNTHID_THIRD_PARTY_NOTICES.md
+  s_3d3887854e685c::t_8f9f0c989c13c4 12
+docs/DEVELOPMENT.md
+  s_3d3887854e685c::t_978a4c03381fa7 7
+docs/RELEASE-0.3.8.md
+  s_3d3887854e685c::t_02090b01f96aaf 3,18-20,28-36
+docs/SYNTHID.md
+  s_3d3887854e685c::t_b1fdd5bb2be225 35-36
+examples/ci/github-actions.yml
+  s_3d3887854e685c::t_82ad859775b80b 28-39
+native/openssl-lts.json
+  s_3d3887854e685c::t_a809a4dda2ad78 17-19
+reference/synthid-runner-linux-cpu.lock
+  s_3d3887854e685c::t_287bf427783c2f 10
+reference/synthid-runner-lock-v1.json
+  s_3d3887854e685c::t_a54fdc3400de8a 59-61
+reference/test_known_limitations.py
+  s_3d3887854e685c::t_a357b25c0d6bc3 29-31
+release-manifest-v1.json
+  s_3d3887854e685c::t_03d37bc82f5865 8-9,229,234
+reports/security/december-update-2026-12-24.json
+  s_3d3887854e685c::t_9943708618b4af 31,135-142,145-153,182-224,226-231,292
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d12706495ad203445defa00e9c8ef632729ad6c1",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
