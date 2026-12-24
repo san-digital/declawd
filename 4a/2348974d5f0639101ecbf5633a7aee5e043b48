@@ -1,77 +1,114 @@
 .github/workflows/ci.yml
   s_3d3887854e685c::t_68d4fa5f4b45e4 209-219
+  s_3d3887854e685c::t_9c0e0303143a75 209-219
 .github/workflows/release.yml
   s_3d3887854e685c::t_612d219d03a6e5 96-97
+  s_3d3887854e685c::t_319745b6133f12 96-97
 CONTRIBUTING.md
   s_3d3887854e685c::t_1f3ed05b9dba8d 13
+  s_3d3887854e685c::t_48f56e83fe44b4 13
 Cargo.lock
   s_3d3887854e685c::t_8c46abbaebaee5 133-138,304-316,710,712,860
+  s_3d3887854e685c::t_a7682893d2d7ba 133-138,304-316,710,712,860
 Cargo.toml
   s_3d3887854e685c::t_e402134501a79f 31,58
+  s_3d3887854e685c::t_f5d0ef5a901fb1 31,58
 ETHICS.md
   s_3d3887854e685c::t_c28b3c2b0c934a 13
+  s_3d3887854e685c::t_69552cf4da1161 13
 NOTICE
   s_3d3887854e685c::t_6a4c05245de51b 19-22
+  s_3d3887854e685c::t_07f01fb8b943ba 19-22
 README.md
   s_3d3887854e685c::t_512b7ef2d182e2 3,36
+  s_3d3887854e685c::t_be2a9bbf47a31c 3,36
 SECURITY.md
   s_3d3887854e685c::t_9d0e2a7cea798c 9
+  s_3d3887854e685c::t_9c70a2452c3f8d 9
 THIRD_PARTY_LICENSES.txt
   s_3d3887854e685c::t_f93eaed5a0dba7 23,40,75
+  s_3d3887854e685c::t_415582ea20a532 23,40,75
 docs/CLI.md
   s_3d3887854e685c::t_5aa30802b0dc70 12,15,53
+  s_3d3887854e685c::t_a666a54a816b14 12,15,53
 docs/DEVELOPMENT.md
   s_3d3887854e685c::t_fc2c80b5918319 46
+  s_3d3887854e685c::t_0574d541dbf609 46
 docs/EVIDENCE.md
   s_3d3887854e685c::t_4a57357b203e8b 18
+  s_3d3887854e685c::t_b622f9af7cbe9c 18
 docs/TEXTGRAIN.md
   s_3d3887854e685c::t_ec2381c9db1c7b 1-65
+  s_3d3887854e685c::t_fcae4ac66d97e0 1-65
 fixtures/textgrain/blake3-vectors-v1.json
   s_3d3887854e685c::t_02b7d63bf88ec4 1-28
+  s_3d3887854e685c::t_6e964687188e79 1-28
 fixtures/textgrain/profile-v1.json
   s_3d3887854e685c::t_aac062d16b86d1 1-34
+  s_3d3887854e685c::t_6251df6b52633d 1-34
 fixtures/textgrain/published-values-v1.json
   s_3d3887854e685c::t_a3253ca44c7e76 1-37
+  s_3d3887854e685c::t_ec1035e8d4b9c9 1-37
 fixtures/textgrain/trace-marked-v1.json
   s_3d3887854e685c::t_63b922e624f4c7 1-26
+  s_3d3887854e685c::t_46a35ed4668ef4 1-26
 fixtures/textgrain/trace-repeated-v1.json
   s_3d3887854e685c::t_6bb27e146c2edb 1-26
+  s_3d3887854e685c::t_02fd964aff9123 1-26
 fixtures/textgrain/trace-short-v1.json
   s_3d3887854e685c::t_c767d1bb3bd5ab 1-26
+  s_3d3887854e685c::t_2d70390e3d98f5 1-26
 fixtures/textgrain/trace-unmarked-v1.json
   s_3d3887854e685c::t_750164150fd2dc 1-26
+  s_3d3887854e685c::t_91c1df7f0292aa 1-26
 reference/test_textgrain.py
   s_3d3887854e685c::t_1fa98322ddfacb 1-210
+  s_3d3887854e685c::t_03aee6ac3a386d 1-210
 reference/textgrain-verifier-requirements.txt
   s_3d3887854e685c::t_cbb1c556e9880a 1-2
+  s_3d3887854e685c::t_16b10223d9504e 1-2
 reference/textgrain_reference.py
   s_3d3887854e685c::t_a3660977013eb9 1-396
+  s_3d3887854e685c::t_9a026b08741c14 1-396
 reference/verify_textgrain_upstream.py
   s_3d3887854e685c::t_5509044276b2da 1-116
+  s_3d3887854e685c::t_1debfe6a81de39 1-116
 release-manifest-v1.json
   s_3d3887854e685c::t_2dfab24cf2613a 176-210,291-300,306-310,341-360
+  s_3d3887854e685c::t_e18919d7bb35a1 176-210,291-300,306-310,341-360
 scripts/check-textgrain-upstream.sh
   s_3d3887854e685c::t_2abc124e553af6 1-24
+  s_3d3887854e685c::t_0d322f9069aaa5 1-24
 scripts/generate-release-manifest.py
   s_3d3887854e685c::t_f74aad56d61fb2 70-76,93-94,96,103-106
+  s_3d3887854e685c::t_77139b1120de24 70-76,93-94,96,103-106
 spec/textgrain-profile-v1.schema.json
   s_3d3887854e685c::t_6ae827f0365668 1-62
+  s_3d3887854e685c::t_3bf28af49cb87d 1-62
 spec/textgrain-score-v1.schema.json
   s_3d3887854e685c::t_3dcaf897076bf5 1-78
+  s_3d3887854e685c::t_14c8d926b632eb 1-78
 spec/textgrain-trace-v1.schema.json
   s_3d3887854e685c::t_d49fd2f2c131e7 1-90
+  s_3d3887854e685c::t_30c9f7197ea544 1-90
 spec/textgrain-v1.md
   s_3d3887854e685c::t_e9409c7772f1f7 1-91
+  s_3d3887854e685c::t_51e09f72c1d989 1-91
 src/lib.rs
   s_3d3887854e685c::t_20c2d12a19c616 5
+  s_3d3887854e685c::t_52ac407c428f08 5
 src/main.rs
   s_3d3887854e685c::t_7c13cbbd657b78 8,20,82-83,107-127,227-234,285-329
+  s_3d3887854e685c::t_540b11386e78b6 8,20,82-83,107-127,227-234,282-326
 src/synthid.rs
   s_3d3887854e685c::t_263190943e83bb 128,474,549,553
+  s_3d3887854e685c::t_7edfde8e88be51 128,474,549,553
 src/textgrain.rs
   s_3d3887854e685c::t_004ddb5aca2674 1-571
+  s_3d3887854e685c::t_0ddee12927fca8 1-571
 tests/textgrain.rs
   s_3d3887854e685c::t_290d95a77469cc 1-646
+  s_3d3887854e685c::t_e1076c835c7798 1-646
 ---
 {
   "schema_version": "authorship/3.0.0",
