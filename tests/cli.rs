@@ -867,7 +867,7 @@ fn errors_show_control_and_hidden_characters_as_escapes() {
     ] {
         let input = directory.path().join(format!("{lab}.json"));
         let text = fs::read_to_string(trace).unwrap();
-        let field = r#"{ "\u001b[2J\u202e\n\"é\"": 1,"#;
+        let field = r#"{ "\u001b[2J\u009b\u202e\n\"é\"": 1,"#;
         fs::write(&input, text.replacen('{', field, 1)).unwrap();
         Command::cargo_bin("declawd")
             .unwrap()
@@ -876,7 +876,7 @@ fn errors_show_control_and_hidden_characters_as_escapes() {
             .code(2)
             .stdout("")
             .stderr(predicate::str::starts_with(
-                "declawd: invalid trace JSON: unknown field `\\u{1b}[2J\\u{202e}\\u{a}\"é\"`, expected",
+                "declawd: invalid trace JSON: unknown field `\\u{1b}[2J\\u{9b}\\u{202e}\\u{a}\"é\"`, expected",
             ));
     }
     let missing = directory.path().join("cafe\u{301}\u{202e}txt.png");
@@ -886,4 +886,18 @@ fn errors_show_control_and_hidden_characters_as_escapes() {
         .assert()
         .code(2)
         .stderr(predicate::str::contains("cafe\u{301}\\u{202e}txt.png"));
+    for arguments in [
+        &["inspect", "a.txt", "b\u{1b}[2J\u{202e}\n\"é\".txt"][..],
+        &["b\u{1b}[2J\u{202e}\n\"é\".txt"],
+    ] {
+        Command::cargo_bin("declawd")
+            .unwrap()
+            .args(arguments)
+            .assert()
+            .code(2)
+            .stdout("")
+            .stderr(predicate::str::contains(
+                "'b\\u{1b}[2J\\u{202e}\\u{a}\"é\".txt'",
+            ));
+    }
 }

@@ -165,7 +165,7 @@ struct CleanC2paArgs {
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = Cli::try_parse().unwrap_or_else(|error| exit_with_usage(error));
     match run(cli) {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
@@ -423,6 +423,12 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
         println!("Warning: {warning}");
     }
     Ok(())
+}
+
+/// Clap repeats a rejected argument as it was given, so its message is taken from a second parse of the escaped arguments.
+fn exit_with_usage(error: clap::Error) -> ! {
+    let shown = std::env::args_os().map(|value| escape_for_terminal(&value.to_string_lossy()));
+    Cli::try_parse_from(shown).err().unwrap_or(error).exit()
 }
 
 /// An error can repeat a file name or a JSON field name, and a terminal acts on some characters in those and hides others.
