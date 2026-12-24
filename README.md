@@ -54,7 +54,7 @@ The [evidence guide](docs/EVIDENCE.md) links the plans, registrations, complete 
 
 Use the tools on content you own or are authorised to change. Findings must not support employment, education, disciplinary, legal, forensic or authorship decisions. Read [responsible use](ETHICS.md) before extending or applying the cleaner.
 
-The CLI makes no network requests. Current source uses `c2pa 0.92.10`, `ZIP 9.9.0` and OpenSSL 3.5 LTS through Rust OpenSSL, with no Rust RSA dependency or RSA advisory exclusion. Release 0.3.5 removed that dependency and 0.3.6 selected OpenSSL LTS. Version 0.3.7 links the OpenSSL 3.5.10 release and updates the crates named in advisories published since 0.3.6. Version 0.3.8 keeps that OpenSSL release and updates C2PA and the optional Python runner. Earlier releases retain their original dependency locks. The [security policy](SECURITY.md) distinguishes current source from released artefacts and records the dependency guards.
+The CLI makes no network requests. Current source uses `c2pa 0.92.10`, `ZIP 9.9.0` and OpenSSL 3.5 LTS through Rust OpenSSL, with no Rust RSA dependency or RSA advisory exclusion. Release 0.3.5 removed that dependency and 0.3.6 selected OpenSSL LTS. Version 0.3.7 is built with the OpenSSL 3.5.10 release and updates the crates named in advisories published since 0.3.6. Version 0.3.8 keeps that OpenSSL release and updates C2PA and the optional Python runner. Earlier releases retain their original dependency locks. The [security policy](SECURITY.md) distinguishes current source from released artefacts and records the dependency guards.
 
 ## Licence
 

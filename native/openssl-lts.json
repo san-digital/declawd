@@ -14,5 +14,8 @@
     "https://openssl-library.org/news/secadv/20261117.txt",
     "https://openssl-library.org/news/secadv/20261124.txt",
     "https://openssl-library.org/news/secadv/20261201.txt"
+  ],
+  "open_advisories": [
+    "https://openssl-library.org/news/secadv/20261222.txt"
   ]
 }

@@ -4,7 +4,7 @@ Use Rust 1.96 or newer, Python 3.12 and the committed dependency locks. Source b
 
 ## OpenSSL setup
 
-The builder verifies the source archive hash in `native/openssl-lts.json`, builds static libraries and writes `openssl-build.json`. It selects the commit of the official `openssl-3.5.10` release tag. Published binaries include these libraries.
+The builder verifies the source archive hash in `native/openssl-lts.json`, builds static libraries and writes `openssl-build.json`. It selects the commit of the official `openssl-3.5.10` release tag. Published binaries are built with these libraries.
 
 On macOS or Linux, with a C compiler, Make and Perl installed:
 
