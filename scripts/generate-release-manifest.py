@@ -91,12 +91,14 @@ FILES = (
     "spec/synthid-trace-v1.schema.json",
     "spec/synthid-v1.md",
     "spec/unicode-registry-v1.json",
+    "spec/unicode-registry-v2.json",
     "vectors/controlled-removal-v1.json",
     "vectors/controlled-removal-v2.json",
     "vectors/report-v1.json",
     "vectors/scoring-v1.json",
     "vectors/scoring-v2.json",
     "vectors/unicode-v1.json",
+    "vectors/unicode-v2.json",
 ) + tuple(f"{ARCHIVE_ROOT}/{name}" for name in ARCHIVE_FILES)
 
 

@@ -324,11 +324,12 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
     }
     println!("Changed: {}", report.changed);
     for finding in &report.findings {
-        match (&finding.code_point, finding.scalar_offset) {
-            (Some(code_point), Some(offset)) => println!(
+        let label = finding.code_point.as_ref().or(finding.name.as_ref());
+        match (label, finding.scalar_offset) {
+            (Some(label), Some(offset)) => println!(
                 "- {} {} at scalar {} (line {}, column {}): {}",
                 finding.class,
-                code_point,
+                label,
                 offset,
                 finding.line.unwrap_or(0),
                 finding.column.unwrap_or(0),

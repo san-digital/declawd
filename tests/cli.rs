@@ -6,6 +6,8 @@ use predicates::prelude::*;
 use serde_json::Value;
 use tempfile::tempdir;
 
+const MARK: &str = "\u{200b}\u{34f}\u{2060}\u{200b}";
+
 #[test]
 fn inspect_findings_exit_one_and_exit_zero_is_available() {
     let directory = tempdir().unwrap();
@@ -356,6 +358,160 @@ fn json_escapes_registered_controls_in_opt_in_context() {
 }
 
 #[test]
+fn a_windows_mark_is_one_line_before_its_four_scalars() {
+    Command::cargo_bin("declawd")
+        .unwrap()
+        .args(["inspect", "-"])
+        .write_stdin(format!("one\ntwo{MARK}"))
+        .assert()
+        .code(1)
+        .stdout(predicate::str::contains("Supported findings: 5\n"))
+        .stdout(predicate::str::contains(
+            "\
+- windows-ai-text Windows AI text mark at scalar 7 (line 2, column 4): reported
+- zero-width U+200B at scalar 7 (line 2, column 4): reported
+- grapheme-joiner U+034F at scalar 8 (line 2, column 5): reported
+- zero-width U+2060 at scalar 9 (line 2, column 6): reported
+- zero-width U+200B at scalar 10 (line 2, column 7): reported
+",
+        ));
+}
+
+#[test]
+fn every_format_says_the_mark_is_not_evidence_of_ai() {
+    for format in [&[][..], &["--json"], &["--sarif"]] {
+        Command::cargo_bin("declawd")
+            .unwrap()
+            .args(["inspect", "-"])
+            .args(format)
+            .write_stdin(MARK)
+            .assert()
+            .code(1)
+            .stdout(predicate::str::contains(
+                "A finding is not evidence that AI was involved.",
+            ));
+    }
+}
+
+#[test]
+fn json_escapes_the_mark_in_opt_in_context() {
+    let stdout = Command::cargo_bin("declawd")
+        .unwrap()
+        .args(["inspect", "-", "--json", "--include-context", "--exit-zero"])
+        .write_stdin(format!("a{MARK}b"))
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let rendered = String::from_utf8(stdout).unwrap();
+    assert!(rendered.is_ascii());
+    assert!(rendered.contains(r#""character": "\u200b\u034f\u2060\u200b""#));
+    let report: Value = serde_json::from_str(&rendered).unwrap();
+    assert_eq!(
+        report["findings"][0],
+        serde_json::json!({
+            "carrier": "unicode",
+            "class": "windows-ai-text",
+            "name": "Windows AI text mark",
+            "scalar_offset": 1,
+            "line": 1,
+            "column": 2,
+            "byte_length": 11,
+            "disposition": "reported",
+            "context": { "before": "a", "character": MARK, "after": "b" },
+        })
+    );
+    assert_eq!(report["findings"][2]["code_point"], "U+034F");
+    assert_eq!(report["findings"][2]["context"]["character"], "\u{34f}");
+}
+
+#[test]
+fn removing_the_mark_leaves_other_uses_of_its_scalars() {
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.txt");
+    let output = directory.path().join("output.txt");
+    let trema = "Nou\u{34f}\u{308}y";
+    fs::write(
+        &input,
+        format!("{MARK}{trema}\u{200b}\u{34f}{MARK}\u{2060}\u{200b}."),
+    )
+    .unwrap();
+    let stdout = Command::cargo_bin("declawd")
+        .unwrap()
+        .args([
+            "clean",
+            "text",
+            input.to_str().unwrap(),
+            "--output",
+            output.to_str().unwrap(),
+            "--remove-class",
+            "windows-ai-text",
+            "--json",
+        ])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    assert_eq!(fs::read_to_string(&output).unwrap(), format!("{trema}."));
+    let report: Value = serde_json::from_slice(&stdout).unwrap();
+    assert_eq!(
+        report["completed_actions"],
+        serde_json::json!([
+            { "action": "remove-class", "selector": "windows-ai-text", "matches": 3 },
+        ])
+    );
+    let findings = report["findings"].as_array().unwrap();
+    assert_eq!(findings.len(), 15);
+    assert_eq!(
+        findings[..2],
+        [
+            serde_json::json!({
+                "carrier": "unicode",
+                "class": "windows-ai-text",
+                "name": "Windows AI text mark",
+                "scalar_offset": 0,
+                "line": 1,
+                "column": 1,
+                "byte_length": 11,
+                "disposition": "removed",
+            }),
+            serde_json::json!({
+                "carrier": "unicode",
+                "class": "zero-width",
+                "code_point": "U+200B",
+                "name": "ZERO WIDTH SPACE",
+                "scalar_offset": 0,
+                "line": 1,
+                "column": 1,
+                "disposition": "removed",
+            }),
+        ]
+    );
+    assert_eq!(report["verification"]["supported_carriers_remaining"], 0);
+
+    Command::cargo_bin("declawd")
+        .unwrap()
+        .args([
+            "clean",
+            "text",
+            input.to_str().unwrap(),
+            "--output",
+            directory.path().join("refused.txt").to_str().unwrap(),
+            "--remove-class",
+            "windows-ai-text",
+            "--replace",
+            "U+034F=U+0020",
+        ])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains(
+            "U+034F cannot be replaced while class \"windows-ai-text\" is removed",
+        ));
+}
+
+#[test]
 fn standard_input_is_inspected_and_matches_the_same_bytes_from_a_file() {
     let directory = tempdir().unwrap();
     let input = directory.path().join("input.txt");
@@ -550,6 +706,56 @@ fn sarif_regions_use_code_points_and_exclude_a_leading_bom() {
         })
     );
     assert!(results.iter().all(|result| result["level"] == "none"));
+}
+
+#[test]
+fn sarif_gives_the_mark_its_own_rule_and_a_four_character_region() {
+    let assertion = Command::cargo_bin("declawd")
+        .unwrap()
+        .args(["inspect", "-", "--sarif", "--exit-zero"])
+        .write_stdin(format!("\u{feff}{MARK}\r\n\u{1f600}{MARK}"))
+        .assert()
+        .success();
+    let sarif: Value = serde_json::from_slice(&assertion.get_output().stdout).unwrap();
+    let run = &sarif["runs"][0];
+    let rules: Vec<&Value> = run["tool"]["driver"]["rules"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|rule| rule["id"] == "unicode/windows-ai-text")
+        .collect();
+    assert_eq!(rules.len(), 1);
+    assert!(
+        rules[0]["fullDescription"]["text"]
+            .as_str()
+            .unwrap()
+            .contains("A duty to mark generated text may apply")
+    );
+    let results: Vec<&Value> = run["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|result| result["ruleId"] == "unicode/windows-ai-text")
+        .collect();
+    assert_eq!(
+        results[0]["message"]["text"],
+        "Windows AI text mark (windows-ai-text) is present."
+    );
+    let regions: Vec<&Value> = results
+        .iter()
+        .map(|result| &result["locations"][0]["physicalLocation"]["region"])
+        .collect();
+    assert_eq!(
+        regions,
+        [
+            &serde_json::json!({
+                "startLine": 1, "startColumn": 1, "endColumn": 5, "charOffset": 0, "charLength": 4,
+            }),
+            &serde_json::json!({
+                "startLine": 2, "startColumn": 2, "endColumn": 6, "charOffset": 7, "charLength": 4,
+            }),
+        ]
+    );
 }
 
 #[test]

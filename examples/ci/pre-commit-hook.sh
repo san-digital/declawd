@@ -10,9 +10,7 @@
 # author is worse than the thing it is guarding against. When something is
 # found, you are shown where and the commit stops so you can decide.
 #
-# What it does not cover: confusable letters (a cleaning selector, not an
-# inspection finding), statistical token-choice watermarks, and any vendor's
-# mark. Passing this hook is not a statement about how the text was written.
+# What it does not cover: confusable letters (a cleaning selector, not an inspection finding), statistical token-choice watermarks, and any vendor's mark except the Windows AI text mark. Passing this hook is not a statement about how the text was written.
 set -euo pipefail
 
 if ! command -v declawd > /dev/null 2>&1; then

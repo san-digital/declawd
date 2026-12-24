@@ -1,6 +1,6 @@
 # `declawd.report/v1`
 
-Every JSON command result uses the schema identifier `declawd.report/v1`.
+With `--json`, `inspect` and `clean` give a report with the schema identifier `declawd.report/v1`. The labs have score schemas of their own.
 The machine-readable contract is [`report-v1.schema.json`](report-v1.schema.json),
 and a normative instance is published in `vectors/report-v1.json`.
 Core CLI operations are `inspect`, `clean-text` and `clean-c2pa`. Other

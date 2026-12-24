@@ -88,6 +88,33 @@ fn hook_identifies_input_failures_separately_from_carriers() {
 }
 
 #[test]
+fn hook_names_the_windows_mark_and_so_does_its_header() {
+    let directory = tempdir().unwrap();
+    git(directory.path(), &["init", "-q"]);
+    fs::write(
+        directory.path().join("story.md"),
+        "Hello\u{200b}\u{34f}\u{2060}\u{200b} world",
+    )
+    .unwrap();
+    git(directory.path(), &["add", "story.md"]);
+    let hook = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/ci/pre-commit-hook.sh");
+    let result = command("bash", directory.path())
+        .arg(&hook)
+        .output()
+        .unwrap();
+    assert_eq!(result.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&result.stdout).contains(
+        "- windows-ai-text Windows AI text mark at scalar 5 (line 1, column 6): reported\n"
+    ));
+
+    // The header says the hook covers no vendor's mark apart from the ones it names, so a sequence added to the registry has to be named there too.
+    let header = fs::read_to_string(hook).unwrap();
+    for sequence in &declawd::registry().sequences {
+        assert!(header.contains(&sequence.name), "{}", sequence.name);
+    }
+}
+
+#[test]
 fn ci_helper_combines_artifact_locations_and_preserves_notifications() {
     let directory = tempdir().unwrap();
     git(directory.path(), &["init", "-q"]);
@@ -133,6 +160,62 @@ fn ci_helper_combines_artifact_locations_and_preserves_notifications() {
                 .unwrap()
                 .contains("leading UTF-8 BOM"))
     );
+}
+
+#[test]
+fn ci_helper_keeps_the_rule_and_region_of_a_sequence() {
+    let directory = tempdir().unwrap();
+    git(directory.path(), &["init", "-q"]);
+    git(
+        directory.path(),
+        &["commit", "--allow-empty", "-qm", "baseline"],
+    );
+    for (file, text) in [
+        ("a.txt", "a\u{200b}"),
+        ("b.txt", "a\u{200b}\u{34f}\u{2060}\u{200b}"),
+        ("c.md", "\u{200b}\u{34f}\u{2060}\u{200b}"),
+    ] {
+        fs::write(directory.path().join(file), text).unwrap();
+    }
+    git(directory.path(), &["add", "."]);
+    git(directory.path(), &["commit", "-qm", "text"]);
+    let helper = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/ci/inspect-changed.py");
+    let result = command("python3", directory.path())
+        .arg(helper)
+        .args(["--base-ref", "HEAD~1", "--output", "out.sarif"])
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let sarif: Value =
+        serde_json::from_slice(&fs::read(directory.path().join("out.sarif")).unwrap()).unwrap();
+    let run = &sarif["runs"][0];
+    let rules = run["tool"]["driver"]["rules"].as_array().unwrap();
+    let results = run["results"].as_array().unwrap();
+    for result in results {
+        let known = rules
+            .iter()
+            .filter(|rule| rule["id"] == result["ruleId"])
+            .count();
+        assert_eq!(known, 1, "{}", result["ruleId"]);
+    }
+    let marks = results
+        .iter()
+        .filter(|result| result["ruleId"] == "unicode/windows-ai-text")
+        .map(|result| {
+            let location = &result["locations"][0]["physicalLocation"];
+            (
+                location["artifactLocation"]["uri"].as_str().unwrap(),
+                location["artifactLocation"]["index"].as_u64().unwrap(),
+                location["region"]["startColumn"].as_u64().unwrap(),
+                location["region"]["charLength"].as_u64().unwrap(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(marks, [("./b.txt", 1, 2, 4), ("./c.md", 2, 1, 4)]);
 }
 
 #[test]

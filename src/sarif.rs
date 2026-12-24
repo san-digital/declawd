@@ -23,6 +23,7 @@ use std::fmt::Write;
 use std::path::Path;
 
 use crate::report::{Finding, Report};
+use crate::unicode::registry;
 
 const SARIF_VERSION: &str = "2.1.0";
 const SARIF_SCHEMA: &str = "https://json.schemastore.org/sarif-2.1.0.json";
@@ -35,6 +36,12 @@ fn rule_id(finding: &Finding) -> String {
 fn rule_description(carrier: &str, class: &str) -> String {
     match (carrier, class) {
         ("embedded-c2pa", _) => "An embedded C2PA/JUMBF store is present in this file.".to_owned(),
+        (_, "windows-ai-text") => {
+            "Microsoft adds this four-character sequence to show that text is AI-generated. \
+             The same characters can be copied into other text. A duty to mark generated text \
+             may apply, so check that before removing them."
+                .to_owned()
+        }
         (_, class) => format!(
             "A registered {class} Unicode carrier is present in this text. \
              Its presence is not evidence that a model wrote the text."
@@ -89,6 +96,11 @@ fn region(finding: &Finding, leading_bom: bool) -> Option<Value> {
     if leading_bom && finding.scalar_offset == Some(0) {
         return None;
     }
+    let length = registry()
+        .sequences
+        .iter()
+        .find(|sequence| sequence.class == finding.class)
+        .map_or(1, |sequence| sequence.code_points.len());
     let mut region = json!({});
     if let Some(line) = finding.line {
         region["startLine"] = json!(line);
@@ -96,11 +108,11 @@ fn region(finding: &Finding, leading_bom: bool) -> Option<Value> {
     if let Some(column) = finding.column {
         let column = column - usize::from(leading_bom && finding.line == Some(1));
         region["startColumn"] = json!(column);
-        region["endColumn"] = json!(column + 1);
+        region["endColumn"] = json!(column + length);
     }
     if let Some(offset) = finding.scalar_offset {
         region["charOffset"] = json!(offset - usize::from(leading_bom));
-        region["charLength"] = json!(1);
+        region["charLength"] = json!(length);
     }
     // A C2PA store length does not identify its position in the container.
     // Without a byte offset there is no valid binary region to report.
@@ -115,6 +127,7 @@ fn message(finding: &Finding) -> String {
         (Some(code_point), Some(name)) => {
             format!("{code_point} {name} ({}) is present.", finding.class)
         }
+        (None, Some(name)) => format!("{name} ({}) is present.", finding.class),
         _ => format!(
             "A {} {} carrier is present.",
             finding.carrier, finding.class

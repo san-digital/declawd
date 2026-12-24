@@ -294,6 +294,11 @@
       "sha256": "0ebb640cf163805a5b47ff040fe1b569126522a027e4ee92fba105c132dc63d3"
     },
     {
+      "path": "spec/unicode-registry-v2.json",
+      "byte_length": 58096,
+      "sha256": "7a40a655c74519bae6320dba4b6c010ab1db6a790165fbe88583c3ab3df5e523"
+    },
+    {
       "path": "vectors/controlled-removal-v1.json",
       "byte_length": 7455,
       "sha256": "5b3c2bd2d477479a73c182b30a2db228a4a7b6a3e435eff28679d5d085dbfc73"
@@ -322,6 +327,11 @@
       "path": "vectors/unicode-v1.json",
       "byte_length": 8164,
       "sha256": "543aa68bc703f0a7bf104791c401b6d16154c1dc1e2d3c51df32b457d40efb77"
+    },
+    {
+      "path": "vectors/unicode-v2.json",
+      "byte_length": 60804,
+      "sha256": "bb1e5e227a65fa1d3ff8b5f3e4fbe2c5f9cd2a1d37da3dc23a1b99d4c5bc5636"
     },
     {
       "path": "experiments/declawd-v2-attempt-1/README.md",

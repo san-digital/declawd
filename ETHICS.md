@@ -4,7 +4,7 @@ Declawd is an educational inspection and carrier-cleaning project. Use it on con
 
 ## Decisions
 
-Findings and scores must not support claims that text is human-written, that someone used AI or that a production watermark was present or removed. Do not use them for employment, education, disciplinary, legal, forensic or authorship decisions.
+Findings and scores must not support claims that text is human-written, that someone used AI or that a production watermark was present or removed. The last of these has one exception, for presence only: a `windows-ai-text` finding shows that the sequence Microsoft publishes is in the text. Anyone can copy that sequence into other text, so the finding does not show that someone used AI or who wrote the text. Do not use findings or scores for employment, education, disciplinary, legal, forensic or authorship decisions.
 
 The CLI's scope is its listed registry, selected text edits and embedded PNG/JPEG C2PA stores. It supplies no automated rewriting, synonym selection, broad Unicode normalisation, in-place mutation or recursive bulk cleaning.
 
