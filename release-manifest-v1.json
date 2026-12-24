@@ -1,12 +1,12 @@
 {
   "schema": "declawd.release-manifest/v1",
-  "release": "v0.3.7-source-contract",
+  "release": "v0.3.8-source-contract",
   "source_revision": null,
   "files": [
     {
       "path": "SYNTHID_THIRD_PARTY_NOTICES.md",
-      "byte_length": 1372,
-      "sha256": "d54bc66ff5350578df47065970d4178be3efd15fa74e2ba9b0bd13fba1adc665"
+      "byte_length": 1362,
+      "sha256": "e0b6554a23e86c2db40b18123d3d1a15bd12cf00ee8bf31b910a903647de08c9"
     },
     {
       "path": "docs/PLAN-V2.md",
@@ -110,8 +110,8 @@
     },
     {
       "path": "fixtures/synthid/environment-v1.json",
-      "byte_length": 1371,
-      "sha256": "6307a0fec86a34b23db617ef052f9164fe69b4961cdf97783903fdd50fa8822a"
+      "byte_length": 1390,
+      "sha256": "8ee0377577fa4caaf9400dd81ac049228d88d03678d1d4bd019ad9fd4fee283f"
     },
     {
       "path": "fixtures/synthid/gemma-2b-it-input-v1.json",
@@ -225,28 +225,28 @@
     },
     {
       "path": "reference/synthid-runner-linux-cpu.lock",
-      "byte_length": 4037,
-      "sha256": "56fc8b332f19444df371959531175737e1c380411853b7dec58aaf0a66607d6a"
+      "byte_length": 4228,
+      "sha256": "7d61c1a8ae258557ecd7ef4257bd579cada8c9486766f189bd44ffcc0ab97bd7"
     },
     {
       "path": "reference/synthid-runner-lock-v1.json",
-      "byte_length": 16741,
-      "sha256": "e01d6c239e907a265d1e2ee8e95ef6c2d87ebcb34b06cb25ecc4e08783abd9d9"
+      "byte_length": 17642,
+      "sha256": "7747cf423dc36a5ec7bea17c9009ef024a504507bc02c39497bb8a6d92110ef5"
     },
     {
       "path": "reference/synthid-runner-install-requirements.txt",
       "byte_length": 172,
-      "sha256": "4d681006b02039a2b2a69e4636b1b45ca4b84a90f0e0b36eea8ed1e141666c59"
+      "sha256": "5a3e5557d73e1aa56d360bab8b290f84ba3af171b47e18abb7cb9879baab926f"
     },
     {
       "path": "reference/synthid-runner-requirements.txt",
       "byte_length": 247,
-      "sha256": "4800d31cd470752c6a254f49b0ccaf4936068b3af7cfccffb94bfd695289bb0c"
+      "sha256": "8b746d743e012073c724bf6241d7f37515bb741a6707034b8ba52a81ef731fde"
     },
     {
       "path": "reference/synthid_model_runner.py",
-      "byte_length": 7638,
-      "sha256": "72fa8cdf688161a6530994c740f4cc6bc3c7f3a8443cf12209ede8112176b4a8"
+      "byte_length": 7665,
+      "sha256": "f065438e80cd9f228036819d32cf597111956a2a3752aac6a1f72bb3f869dca8"
     },
     {
       "path": "reference/synthid_reference.py",
@@ -256,7 +256,7 @@
     {
       "path": "reference/verify_synthid_upstream.py",
       "byte_length": 7780,
-      "sha256": "7646a2a06b3abb16a7da5c5d1b1ccd3d8a9f167e0ec48d1a0b6f8c744c2ec35f"
+      "sha256": "3b0d09309daa2a663db131c7916095956484c63bb1bb3e889ddd6baf41e9a738"
     },
     {
       "path": "spec/report-v1.schema.json",

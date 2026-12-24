@@ -70,7 +70,7 @@ def main() -> int:
     if any(item.get("vulns") for item in dependencies):
         raise RuntimeError("pip-audit returned vulnerabilities with a successful status")
     print(
-        "verified OSV advisory status for all 40 locked Python packages "
+        "verified OSV advisory status for all 42 locked Python packages "
         "(torch local version audited as 2.13.0)"
     )
     return 0

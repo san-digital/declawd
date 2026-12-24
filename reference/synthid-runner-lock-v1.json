@@ -47,14 +47,6 @@
       ]
     },
     {
-      "name": "certifi",
-      "version": "2026.10.23",
-      "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
-      "url": "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl",
-      "licence": "MPL-2.0",
-      "dependencies": []
-    },
-    {
       "name": "click",
       "version": "8.4.2",
       "sha256": "e6f9f66136c816745b9d65817da91d61d957fb16e02e4dcd0552553c5a197b76",
@@ -95,41 +87,42 @@
       "dependencies": []
     },
     {
-      "name": "httpcore",
-      "version": "1.0.9",
-      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
-      "url": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+      "name": "httpcore2",
+      "version": "2.18.2",
+      "sha256": "cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9",
+      "url": "https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl",
       "licence": "BSD-3-Clause",
       "dependencies": [
-        "certifi",
-        "h11"
+        "h11",
+        "truststore"
       ]
     },
     {
-      "name": "httpx",
-      "version": "0.28.1",
-      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
-      "url": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl",
+      "name": "httpx2",
+      "version": "2.18.2",
+      "sha256": "fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9",
+      "url": "https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl",
       "licence": "BSD-3-Clause",
       "dependencies": [
         "anyio",
-        "certifi",
-        "httpcore",
-        "idna"
+        "httpcore2",
+        "idna",
+        "truststore",
+        "typing-extensions"
       ]
     },
     {
       "name": "huggingface-hub",
-      "version": "1.27.0",
-      "sha256": "7df6827c2f956c60fbaa64646e979e566db76f619dd0a9729dfb8c5a3eb4f68d",
-      "url": "https://files.pythonhosted.org/packages/de/d8/95b735e183957c1f26d94c52977f09d466d55119cbbc1558ea4975e4c216/huggingface_hub-1.27.0-py3-none-any.whl",
+      "version": "2.5.0",
+      "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+      "url": "https://files.pythonhosted.org/packages/2f/fa/918231dbefebfee731685a29f7677c7105bf59901532c416aa333a91959f/huggingface_hub-2.5.0-py3-none-any.whl",
       "licence": "Apache-2.0",
       "dependencies": [
         "click",
         "filelock",
         "fsspec",
         "hf-xet",
-        "httpx",
+        "httpx2",
         "packaging",
         "pyyaml",
         "tqdm",
@@ -186,6 +179,19 @@
       "licence": "BSD-3-Clause",
       "dependencies": [
         "markupsafe"
+      ]
+    },
+    {
+      "name": "kernels",
+      "version": "0.19.3",
+      "sha256": "93e947f89d41afb366e51578def8bc992ee8acb053e47ca4dd7199656037b40e",
+      "url": "https://files.pythonhosted.org/packages/ab/de/508de106e3c502b854a7150c1cbd4be201ee0f4fdf5a03cfa716256dd3a3/kernels-0.19.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "licence": "Apache-2.0",
+      "dependencies": [
+        "huggingface-hub",
+        "packaging",
+        "pyyaml",
+        "tomlkit"
       ]
     },
     {
@@ -345,13 +351,21 @@
     },
     {
       "name": "tokenizers",
-      "version": "0.22.2",
-      "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
-      "url": "https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "0.23.3",
+      "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87",
+      "url": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
       "licence": "Apache-2.0",
       "dependencies": [
         "huggingface-hub"
       ]
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+      "url": "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",
+      "licence": "MIT",
+      "dependencies": []
     },
     {
       "name": "torch",
@@ -379,12 +393,13 @@
     },
     {
       "name": "transformers",
-      "version": "5.15.0",
-      "sha256": "d7f007736f67749ae9490c4f8cb5d30b452ae2d68c8675e50ba8d63ea7feb107",
-      "url": "https://files.pythonhosted.org/packages/d8/43/81355710a4c84e9420e11a86d41a5364deb561f2ef36dfdf254a07371bbb/transformers-5.15.0-py3-none-any.whl",
+      "version": "5.25.1",
+      "sha256": "9fa2d4745d7adc0162afcd0a9b520dd8eed3b1e354c44e820c637abc1c0d821c",
+      "url": "https://files.pythonhosted.org/packages/08/ba/0d36a4c552415561d8e3eb6bb33152e05919a199e14514bcadbca06167fc/transformers-5.25.1-py3-none-any.whl",
       "licence": "Apache-2.0",
       "dependencies": [
         "huggingface-hub",
+        "kernels",
         "numpy",
         "packaging",
         "pyyaml",
@@ -394,6 +409,14 @@
         "tqdm",
         "typer"
       ]
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "licence": "MIT",
+      "dependencies": []
     },
     {
       "name": "typer",

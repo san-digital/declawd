@@ -14,7 +14,7 @@ The 0.3.3 release uses c2pa 0.91.8, ZIP 9.2.2 and typed-path 0.13.0, with Rust 1
 
 `scripts/check-security-advisories.sh` rejects every ZIP version below 9.0.5, prerelease versions and a missing ZIP dependency before invoking the audit. It checks all ZIP entries, including additional versions. This check covers the GitHub advisory while it is absent from the RustSec database. The dependency version is patched even though the CLI's PNG/JPEG operations use neither ZIP reader and provide no archive approval or extraction service.
 
-Current source selects c2pa 0.92.5, ZIP 9.9.0 and c2pa_raw_crypto 0.3.0. Version 0.92.5 is a non-yanked crates.io release with a stable semantic version, while its GitHub release is labelled pre-release. Its `jumbf_io` module and PNG and JPEG handlers are byte-identical to 0.92.1, which tightened incomplete APP11 handling. The PNG/JPEG preservation tests are retained. The SDK pin, software inventories and dependency notices use the locked versions. The ZIP guard retains 9.0.5 as its patched minimum.
+Current source selects c2pa 0.92.10, ZIP 9.9.0 and c2pa_raw_crypto 0.3.0. Version 0.92.10 is a non-yanked crates.io release with a stable semantic version, while its GitHub release is labelled pre-release. Its `jumbf_io` module and PNG and JPEG handlers are byte-identical to 0.92.1, which tightened incomplete APP11 handling. The PNG/JPEG preservation tests are retained. The SDK pin, software inventories and dependency notices use the locked versions. The ZIP guard retains 9.0.5 as its patched minimum.
 
 The OpenSSL backend also removes `crypto-bigint` from the current lock. The preceding SDK update had selected 0.7.10, above the patched minimum 0.7.6 for [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html), and removed its exception.
 
@@ -32,9 +32,17 @@ The affected APIs have not been shown to be reachable through Declawd. The 0.3.6
 
 The update also replaces four yanked releases: `serde`, `serde_core` and `serde_derive` 1.0.229, and `pin-project-lite 0.2.17`.
 
+## C2PA bulletins
+
+Reviewed on 24 December 2026. Adobe's [APSB26-184](https://www.adobe.com/trust/security/products/content-credentials-sdk/apsb26-184.html) of 10 November names 13 CVEs in c2pa 0.91.10 and earlier, fixed in 0.91.11. Every Declawd release before 0.3.4 uses a version in that range, so update from any of them. Releases from 0.3.4 onwards use c2pa 0.92.1 or later.
+
+[APSB26-163](https://www.adobe.com/trust/security/products/content-credentials-sdk/apsb26-163.html) of 13 October names 32 CVEs, fixed in 0.91.1. Adobe lists 0.90.15 and earlier as affected, which covers Declawd 0.1.0 to 0.2.2. NVD counts every version below 0.91.1, which also covers 0.3.0 and 0.3.1.
+
+The CVE descriptions name no function or file format, and the affected code has not been shown to be reachable through Declawd. OSV and the GitHub Advisory Database list neither bulletin against the c2pa crate, so the lock checks do not report them.
+
 ## RSA removal
 
-`c2pa 0.92.5` selects its OpenSSL API backend, with Rust OpenSSL configured to use OpenSSL 3.5 LTS. It contains no `rsa` crate. [RUSTSEC-2023-0071](https://rustsec.org/advisories/RUSTSEC-2023-0071.html) identifies RSA 0.10.0 as patched, but the published C2PA Rust-crypto backend still requires 0.9.10. Selecting this backend removes that dependency without changing the CLI's PNG/JPEG inspection and removal operations.
+`c2pa 0.92.10` selects its OpenSSL API backend, with Rust OpenSSL configured to use OpenSSL 3.5 LTS. It contains no `rsa` crate. [RUSTSEC-2023-0071](https://rustsec.org/advisories/RUSTSEC-2023-0071.html) identifies RSA 0.10.0 as patched, but the Rust-crypto backend that c2pa 0.92.10 offers still requires 0.9.10. Selecting the OpenSSL backend removes that dependency without changing the CLI's PNG/JPEG inspection and removal operations.
 
 Version 0.3.5 removed the Rust RSA dependency using AWS-LC. Version 0.3.6 selects OpenSSL LTS and retains that removal. A build check accepts OpenSSL 3.5 releases from 3.5.10 onwards. It rejects development builds, older versions, other series and AWS-LC. OpenSSL 3 gives a release and its development builds the same version number, so the check reads the pre-release tag from `opensslv.h`. The RustSec audit and GitHub dependency review have no RSA exclusions. The OSV reviewer blocks the advisory and every alias. The dependency guard rejects any reintroduced RSA version below 0.10.0, including prereleases, before invoking the audit.
 
@@ -42,9 +50,11 @@ Published release 0.3.4 retains its original Rust-crypto dependency and historic
 
 ## Native backend
 
-Release 0.3.7 statically links the OpenSSL 3.5.10 release, pinned to the commit of the official `openssl-3.5.10` tag, `938b2b47eb2a7c2d12fd0f23aa14b560249883ca`. The source archive hash, advisory links and support date are recorded in [native/openssl-lts.json](native/openssl-lts.json). Each platform archive includes an `openssl-build.json` receipt with the target and static library hashes, plus OpenSSL's Apache-2.0 licence.
+Releases 0.3.7 and 0.3.8 are built with the static libraries of the OpenSSL 3.5.10 release, pinned to the commit of the official `openssl-3.5.10` tag, `938b2b47eb2a7c2d12fd0f23aa14b560249883ca`. The source archive hash, advisory links and support date are recorded in [native/openssl-lts.json](native/openssl-lts.json). Each platform archive includes an `openssl-build.json` receipt with the target and static library hashes, plus OpenSSL's Apache-2.0 licence.
 
 OpenSSL 3.5 is [supported until 8 April 2030](https://openssl-library.org/source/). Release 0.3.6 linked maintenance commit `84dda7853c130429210b37bee9e5b62366ca8bce`, which included the five fixes in the [10 November advisory](https://openssl-library.org/news/secadv/20261110.txt). The advisories of [17 November](https://openssl-library.org/news/secadv/20261117.txt), [24 November](https://openssl-library.org/news/secadv/20261124.txt) and [1 December](https://openssl-library.org/news/secadv/20261201.txt) name eight further Low severity issues in the 3.5 series, all fixed in 3.5.10. They concern TLS, QUIC, DANE, PEM, CRL and AES-SIV handling. The CLI makes no network requests, and those paths have not been shown to be reachable through Declawd.
+
+Reviewed on 24 December 2026. OpenSSL 3.5.10 is the newest 3.5 release. The [22 December advisory](https://openssl-library.org/news/secadv/20261222.txt) names two Low severity issues that affect it, with the fixed 3.5.11 release scheduled for 26 January 2027. CVE-2026-95690 concerns memory use while a DTLS endpoint reassembles handshake messages, and CVE-2026-120664 concerns the cost of RFC 3779 path validation when an application's verify callback accepts errors. The CLI opens no DTLS connection and verifies no certificate chain. Its two C2PA calls read or remove an embedded store. The third issue in that advisory affects only the 4.0 and 4.1 series.
 
 C2PA enables the vendored feature, leaving the openssl-src 300.6.1+3.6.3 Rust build helper in Cargo.lock. Source builds must set `OPENSSL_NO_VENDOR=1` to bypass it and select a patched OpenSSL installation. The release builder also sets `OPENSSL_STATIC=1`. The unused native 3.6 source is neither compiled nor linked. The inventory lists the selected native C source separately from that Rust helper. Cargo users are responsible for the provenance and updates of their selected LTS installation.
 
@@ -60,8 +70,12 @@ OSV's [GHSA-qwgh-2vcv-g2f7 record](https://osv.dev/vulnerability/GHSA-qwgh-2vcv-
 
 `RUSTSEC-2024-0370` is retained as an informational notice that `proc-macro-error 1.0.4` is unmaintained. The SDK selects it through the `static-regular-grammar 2.0.2` procedural macro used by `iref-core 3.2.2`, both directly through `iref 3.2.2` and through `static-iref 3.0.0`. It executes during compilation. The selected SDK still requires this dependency path.
 
-`RUSTSEC-2026-0543` is retained on the same terms for `chrono 0.4.45`, which c2pa 0.92.5 and rasn 0.28.14 require. The advisory names no vulnerability and no fixed release. Neither notice adds a vulnerability exception. A changed classification or another advisory against either package stops the check.
+`RUSTSEC-2026-0543` is retained on the same terms for `chrono 0.4.45`, which c2pa 0.92.10 and rasn 0.28.14 require. The advisory names no vulnerability and no fixed release. Neither notice adds a vulnerability exception. A changed classification or another advisory against either package stops the check.
 
 ## Python audit
 
-The active Python runner closure was updated on 29 October to certifi 2026.10.23, filelock 4.2.4 and setuptools 84.1.0, with verified wheel hashes. On 9 December it moved to filelock 4.3.3, because 30 advisories name 4.2.4 and the 4.3 series fixes them all. Its direct model libraries, profile, source oracle and trace fixtures are unchanged. Earlier release tags preserve their original dependency locks. The Python audit checks every package in the current 40-package closure and permits no vulnerability exclusions.
+The active Python runner closure was updated on 29 October to certifi 2026.10.23, filelock 4.2.4 and setuptools 84.1.0, with verified wheel hashes. On 9 December it moved to filelock 4.3.3, because 30 advisories name 4.2.4 and the 4.3 series fixes them all. On 24 December it moved to transformers 5.25.1, because [CVE-2026-145808](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6) covers every release before 5.25.0. That advisory concerns the `transformers serve` command, which the runner does not start.
+
+The new release requires the kernels package and huggingface-hub 2. The closure gains kernels 0.19.3, tomlkit 0.15.3, httpx2 2.18.2, httpcore2 2.18.2 and truststore 0.10.5, and loses certifi, httpcore and httpx. huggingface-hub moves to 2.5.0 and tokenizers to 0.23.3. Two advisories published on 24 December, [GHSA-wwwj-544w-g5v6](https://github.com/pydantic/httpx2/security/advisories/GHSA-wwwj-544w-g5v6) and [GHSA-h5wf-h55x-73m2](https://github.com/pydantic/httpx2/security/advisories/GHSA-h5wf-h55x-73m2), name httpx2 2.18.1 and earlier, and OSV did not list them at the time of review. The new transformers release uses the kernels package by default, which can replace model layers with code from the Hugging Face Hub. The runner passes `use_kernels=False` to turn that off.
+
+The other direct model libraries, the profile, the source oracle and the trace fixtures are unchanged. Earlier release tags preserve their original dependency locks. The Python audit checks every package in the current 42-package closure and permits no vulnerability exclusions.

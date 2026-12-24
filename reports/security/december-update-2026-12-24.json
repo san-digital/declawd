@@ -1,0 +1,246 @@
+{
+  "schema": "declawd.rust-osv-review/v1",
+  "observed_at": "2026-12-24T16:18:47.465877+00:00",
+  "scanner_version": "2.7.0",
+  "cargo_lock_sha256": "2bfd542b8d6ef7e296f8aca75198dcc5e950d5473fe532e3b74297a7c53b5560",
+  "audited_packages": 359,
+  "findings": [
+    {
+      "package": {
+        "name": "chrono",
+        "version": "0.4.45",
+        "ecosystem": "crates.io",
+        "purl": "pkg:cargo/chrono@0.4.45"
+      },
+      "id": "RUSTSEC-2026-0543",
+      "aliases": [],
+      "decision": "informational_unmaintained"
+    },
+    {
+      "package": {
+        "name": "proc-macro-error",
+        "version": "1.0.4",
+        "ecosystem": "crates.io",
+        "purl": "pkg:cargo/proc-macro-error@1.0.4"
+      },
+      "id": "RUSTSEC-2024-0370",
+      "aliases": [],
+      "decision": "informational_unmaintained"
+    }
+  ],
+  "scope": "Full-lock OSV scan after the c2pa 0.92.10, clap, crc32fast and jsonschema updates, with the Python runner audit after the transformers update. Published 0.3.7 artefacts retain their original dependencies.",
+  "updated_packages": [
+    {
+      "name": "c2pa",
+      "from": "0.92.5",
+      "to": "0.92.10",
+      "advisories": []
+    },
+    {
+      "name": "clap",
+      "from": "4.6.7",
+      "to": "4.6.10",
+      "advisories": []
+    },
+    {
+      "name": "clap_builder",
+      "from": "4.6.7",
+      "to": "4.6.10",
+      "advisories": []
+    },
+    {
+      "name": "clap_derive",
+      "from": "4.6.7",
+      "to": "4.6.9",
+      "advisories": []
+    },
+    {
+      "name": "syn",
+      "from": "3.0.3",
+      "to": "3.0.10",
+      "advisories": [],
+      "reason": "clap_derive 4.6.9 requires it. Compile time only."
+    },
+    {
+      "name": "crc32fast",
+      "from": "1.5.5",
+      "to": "1.5.6",
+      "advisories": []
+    },
+    {
+      "name": "jsonschema",
+      "from": "0.60.2",
+      "to": "0.61.2",
+      "advisories": [],
+      "reason": "Tests only. Releases from 0.62.0 need regex 1.13.2, which would change the regex crates in the shipped binary."
+    },
+    {
+      "name": "jsonschema-regex",
+      "from": "0.60.2",
+      "to": "0.61.2",
+      "advisories": [],
+      "reason": "Tests only."
+    },
+    {
+      "name": "jsonschema-value",
+      "from": "0.60.2",
+      "to": "0.61.2",
+      "advisories": [],
+      "reason": "Tests only."
+    },
+    {
+      "name": "referencing",
+      "from": "0.60.2",
+      "to": "0.61.2",
+      "advisories": [],
+      "reason": "Tests only."
+    },
+    {
+      "name": "fancy-regex",
+      "from": "0.19.0",
+      "to": "0.20.2",
+      "advisories": [],
+      "reason": "Tests only."
+    }
+  ],
+  "held_packages": [
+    {
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "offered": "0.101.0",
+      "reason": "The two constants the CLI uses are the same in both. errno and tempfile still require a version below 0.62, so the update would add a second copy of windows-sys and windows-link."
+    }
+  ],
+  "rustsec_exclusions": [],
+  "sdk_source_review": [
+    "src/jumbf_io.rs, src/asset_io.rs, src/asset_handlers/png_io.rs and src/asset_handlers/jpeg_io.rs are byte-identical in the c2pa 0.92.5 and 0.92.10 crates.",
+    "The feature table differs in one place. The pdf feature, which Declawd leaves off, gained an optional flate2 dependency in 0.92.7. Default and network features remain disabled."
+  ],
+  "sdk_bulletins": [
+    {
+      "id": "APSB26-184",
+      "published": "2026-11-10",
+      "cve_count": 13,
+      "affected": "c2pa 0.91.10 and earlier",
+      "fixed": "0.91.11",
+      "declawd_releases_in_range": "0.1.0 to 0.3.3"
+    },
+    {
+      "id": "APSB26-163",
+      "published": "2026-10-13",
+      "cve_count": 32,
+      "affected": "c2pa 0.90.15 and earlier in Adobe's records, every version below 0.91.1 in NVD's",
+      "fixed": "0.91.1",
+      "declawd_releases_in_range": "0.1.0 to 0.2.2 in Adobe's records, 0.1.0 to 0.3.1 in NVD's"
+    }
+  ],
+  "sdk_bulletin_reachability": "not established",
+  "native": {
+    "version": "3.5.10",
+    "change": "none since 0.3.7",
+    "advisory": "https://openssl-library.org/news/secadv/20261222.txt",
+    "affecting_3_5_10": [
+      "CVE-2026-95690",
+      "CVE-2026-120664"
+    ],
+    "severity": "Low",
+    "not_affecting_3_5": [
+      "CVE-2026-121481"
+    ],
+    "fixed_release": "3.5.11, scheduled for 2027-01-26",
+    "runtime_reachability": "The CLI opens no DTLS connection and verifies no certificate chain."
+  },
+  "python_runner": {
+    "lock": "reference/synthid-runner-lock-v1.json",
+    "locked_package_count": 42,
+    "advisory": {
+      "id": "CVE-2026-145808",
+      "aliases": [
+        "GHSA-p9cj-vqc4-6qf6"
+      ],
+      "package": "transformers",
+      "fixed": "5.25.0",
+      "runtime_reachability": "The advisory concerns the transformers serve command, which the runner does not start."
+    },
+    "updated_packages": [
+      {
+        "name": "huggingface-hub",
+        "from": "1.27.0",
+        "to": "2.5.0",
+        "wheel_sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8"
+      },
+      {
+        "name": "tokenizers",
+        "from": "0.22.2",
+        "to": "0.23.3",
+        "wheel_sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"
+      },
+      {
+        "name": "transformers",
+        "from": "5.15.0",
+        "to": "5.25.1",
+        "wheel_sha256": "9fa2d4745d7adc0162afcd0a9b520dd8eed3b1e354c44e820c637abc1c0d821c"
+      }
+    ],
+    "added_packages": [
+      {
+        "name": "httpcore2",
+        "version": "2.18.2",
+        "wheel_sha256": "cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9"
+      },
+      {
+        "name": "httpx2",
+        "version": "2.18.2",
+        "wheel_sha256": "fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9"
+      },
+      {
+        "name": "kernels",
+        "version": "0.19.3",
+        "wheel_sha256": "93e947f89d41afb366e51578def8bc992ee8acb053e47ca4dd7199656037b40e"
+      },
+      {
+        "name": "tomlkit",
+        "version": "0.15.3",
+        "wheel_sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5",
+        "wheel_sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+      }
+    ],
+    "removed_packages": [
+      {
+        "name": "certifi",
+        "version": "2026.10.23"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1"
+      }
+    ],
+    "unchanged_packages": 34,
+    "audit": "pip-audit 2.10.1 against OSV reports no findings for the 42 locked packages",
+    "exclusions": []
+  },
+  "validation": {
+    "host": "aarch64-apple-darwin with Rust 1.96.0 and the pinned OpenSSL 3.5.10 build",
+    "rust": "80 tests passed across all targets",
+    "clippy": "all targets and features passed with warnings denied",
+    "python": "151 reference tests and 21 future registration tests passed",
+    "rustsec": "cargo-audit 0.22.0 found no vulnerabilities and two allowed unmaintained warnings",
+    "licences": "regenerated with cargo-about 0.8.4 and verified",
+    "package": "cargo package verified the 0.3.8 crate",
+    "c2patool": "c2patool 0.27.12 matched two signed fixtures and nine public or derived cases",
+    "python_runner": "runtime lock, advisory audit, CycloneDX inventory and SynthID bundle checks passed",
+    "inventories": "Rust and Python CycloneDX 1.5 inventories generated twice with identical bytes and validated",
+    "left_to_ci": [
+      "Linux, Windows and Intel Mac builds",
+      "GPT-2 oracle with the updated runner lock"
+    ]
+  }
+}

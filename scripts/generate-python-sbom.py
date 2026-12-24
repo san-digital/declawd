@@ -26,7 +26,7 @@ EXPECTED_DIRECT = {
     "jaxlib": "0.11.0",
     "safetensors": "0.8.0",
     "torch": "2.13.0+cpu",
-    "transformers": "5.15.0",
+    "transformers": "5.25.1",
 }
 
 
