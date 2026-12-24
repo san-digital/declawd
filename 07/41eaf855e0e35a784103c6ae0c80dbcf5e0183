@@ -1,0 +1,23 @@
+SECURITY.md
+  s_3d3887854e685c::t_1c5e04e62aa62d 45,85
+docs/RELEASE-0.3.8.md
+  s_3d3887854e685c::t_cb73f7740fc664 30-31
+reports/security/december-update-2026-12-24.json
+  s_3d3887854e685c::t_8d418a6f1186c8 3,150-151,153-154,223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0741eaf855e0e35a784103c6ae0c80dbcf5e0183",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "unknown"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
