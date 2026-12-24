@@ -1,6 +1,6 @@
 {
   "schema": "declawd.rust-osv-review/v1",
-  "observed_at": "2026-12-24T16:18:47.465877+00:00",
+  "observed_at": "2026-12-24T17:03:42.292305+00:00",
   "scanner_version": "2.7.0",
   "cargo_lock_sha256": "2bfd542b8d6ef7e296f8aca75198dcc5e950d5473fe532e3b74297a7c53b5560",
   "audited_packages": 359,
@@ -147,9 +147,11 @@
     "version": "0.27.12",
     "bulletins": [
       "APSB26-184",
-      "APSB26-163"
+      "APSB26-163",
+      "APSB26-147"
     ],
-    "use": "CI, the release workflow and contributors run it on the committed fixtures and on files Declawd writes from them. It is not part of any release."
+    "ranges": "Adobe's October and November ranges include 0.27.12. Adobe's September range stops at 0.26.70, and NVD's covers every version below 0.27.17 for CVE-2026-76194 and CVE-2026-89277.",
+    "use": "CI, the release workflow and contributors run it on the committed fixtures and on files Declawd writes from them. The TrustMark replay in experiments/trustmark-v1 also signs and reads the images it generates with it. It is not part of any release."
   },
   "sdk_bulletin_reachability": "not established",
   "native": {
@@ -218,7 +220,7 @@
         "affected": ">= 4.5.0, <= 4.16.0",
         "fixed": null,
         "locked": "4.14.2",
-        "runtime_reachability": "It concerns a command passed to run_process or open_process as a single path object. The runner does not import AnyIO, and in its dependencies the two functions appear only in the Hub client's MCP command line tool, which the runner does not start."
+        "runtime_reachability": "It concerns a command passed to run_process or open_process as a single path object. The Hub client's HTTP library imports AnyIO when the runner downloads a model, but nothing on that path calls either function. Outside AnyIO itself, the locked packages mention them only in the Hub client's MCP command line tool, which the runner does not start."
       }
     ],
     "project_advisories_scope": "Published by the projects on GitHub and absent from OSV on 2026-12-24. The review read them for all 42 locked packages.",

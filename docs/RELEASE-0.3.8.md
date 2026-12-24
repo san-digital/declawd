@@ -27,6 +27,8 @@ The four platform binaries are built with OpenSSL 3.5.10 from the same pinned so
 
 The frozen Python runner for the SynthID lab moves from transformers 5.15.0 to 5.25.1. CVE-2026-145808 covers every release before 5.25.0 and concerns the `transformers serve` command, which the runner does not start. The lock also moves filelock from 4.3.3 to 4.4.2, which fixes two Low severity advisories.
 
+The locked AnyIO 4.14.2 is named in [GHSA-g36m-r6gw-cj73](https://github.com/agronholm/anyio/security/advisories/GHSA-g36m-r6gw-cj73), a High severity advisory with no fixed release. The runner calls neither of the functions it concerns, and the [security policy](../SECURITY.md#python-audit) has the details.
+
 The lock grows from 40 packages to 42, because the new transformers release requires the kernels package, which brings in tomlkit. It also requires huggingface-hub 2, which replaces httpx, httpcore and certifi with httpx2, httpcore2 and truststore. Thirty-three packages keep their versions and hashes. The runner passes `use_kernels=False`, so transformers does not replace model layers with code from the Hugging Face Hub.
 
 The committed GPT-2 trace is unchanged. Gemma traces can differ from those made with earlier releases, because transformers 5.18.0 and later run Gemma 2B IT with the tanh form of GELU, where 5.15.0 used the exact form. The CLI binaries do not include this runner.
