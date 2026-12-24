@@ -1,0 +1,71 @@
+.github/workflows/ci.yml
+  s_3d3887854e685c::t_41e76dcffa626c 47,144,148,161
+.github/workflows/release.yml
+  s_3d3887854e685c::t_8040780f0c40e1 56,62,75,198,254
+Cargo.lock
+  s_3d3887854e685c::t_39e2b362f88c9b 206,422,424,610,612,620,622,632,634,639,734,736,837,978,1052,1054,1605,1607,1633,1635,1642,1644,2385,2390,2392,2570,2831,2833,2913,3452
+Cargo.toml
+  s_3d3887854e685c::t_743ad5e58002d2 3,58,78
+NOTICE
+  s_3d3887854e685c::t_62f2916ec83754 6
+README.md
+  s_3d3887854e685c::t_108f60e4eba98f 9,12,15,57
+SECURITY.md
+  s_3d3887854e685c::t_94e40c94c1aad7 17,35-42,45,53,57-58,73,77-81
+SYNTHID_THIRD_PARTY_NOTICES.md
+  s_3d3887854e685c::t_48594e6c628aca 3,5-7,9,12,14
+THIRD_PARTY_LICENSES.txt
+  s_3d3887854e685c::t_ad6d07c50389f0 52,64-66,78,104,155-157,233,275
+docs/DEVELOPMENT.md
+  s_3d3887854e685c::t_a4be2272552932 27,57,59,75,83-84,87,90-92,94
+docs/RELEASE-0.3.8.md
+  s_3d3887854e685c::t_18c903f344927a 1-30
+docs/SYNTHID.md
+  s_3d3887854e685c::t_84ce6823cf37c0 35
+fixtures/synthid/environment-v1.json
+  s_3d3887854e685c::t_cbf78e4ba1e172 18,23-24
+native/openssl-lts.json
+  s_3d3887854e685c::t_c95b871201ab3a 10
+reference/synthid-runner-install-requirements.txt
+  s_3d3887854e685c::t_71e270aa6a38e1 6
+reference/synthid-runner-linux-cpu.lock
+  s_3d3887854e685c::t_8870788f1ca2f7 14-16,22,41-42,45-46
+reference/synthid-runner-lock-v1.json
+  s_3d3887854e685c::t_f4608b7af3ab59 90-93,96-97,101-104,108-111,116-118,125,184-196,354-356,362-369,396-398,402,413-420
+reference/synthid-runner-requirements.txt
+  s_3d3887854e685c::t_e5849e8cfc5105 8
+reference/synthid_model_runner.py
+  s_3d3887854e685c::t_66a942be1feb3e 45,169
+reference/verify_synthid_upstream.py
+  s_3d3887854e685c::t_e8d96b8b787d09 25
+release-manifest-v1.json
+  s_3d3887854e685c::t_f57712fd999eaf 3,8-9,113-114,228-229,233-234,239,244,248-249,259
+reports/security/december-update-2026-12-24.json
+  s_3d3887854e685c::t_d0ec4a752a854f 1-246
+scripts/build-python-runtime-lock.py
+  s_3d3887854e685c::t_29f02365b3478b 21
+scripts/check-python-advisories.py
+  s_3d3887854e685c::t_8265ad612c18a6 73
+scripts/check-python-runtime-lock.py
+  s_3d3887854e685c::t_f0343e244dd3c0 20,47-48,89
+scripts/generate-python-sbom.py
+  s_3d3887854e685c::t_23332185476a47 29
+scripts/generate-sbom.py
+  s_3d3887854e685c::t_6063e86ce19078 161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ef91a78f295482e645b9fd34b99d1d2a341d79f",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
