@@ -9,7 +9,7 @@
   },
   "oracle": {
     "name": "c2patool",
-    "version": "0.27.12"
+    "version": "0.29.1"
   },
   "cases": [
     {

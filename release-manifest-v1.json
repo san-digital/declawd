@@ -35,8 +35,8 @@
     },
     {
       "path": "fixtures/c2pa/signed-fixture-manifest.json",
-      "byte_length": 1347,
-      "sha256": "c1cdcc3f675f0b9c5f0af536f4c1d26901bd697945cc82c1a5505a2a26e56472"
+      "byte_length": 1346,
+      "sha256": "4d63b1fd038f88b0b6c19700675d6aafec529cd1a956f5e466db0f96cdb4dea2"
     },
     {
       "path": "fixtures/c2pa/signed.jpg",
