@@ -13,7 +13,7 @@ The repository separates recorded experiments from current tool and workflow doc
 | [V3](../experiments/declawd-v3/README.md) | Separate workflow registration: marked 1.90 below 3.30, one crossing among 96 full evaluation passages |
 | [Mixed passages](../experiments/mixed-passage-v1/README.md) | Adjusted search detected 19 of 648 marked mixtures and located six |
 | [Window families](../experiments/window-family-v1/README.md) | Exact probabilities for all 4,096 weighted sequences in an independent finite null |
-| [TrustMark](../experiments/trustmark-v1/README.md) | Ten of twelve payloads recovered before and after C2PA removal, with both misses retained |
+| [TrustMark](https://github.com/san-digital/declawd/blob/main/experiments/trustmark-v1/README.md) | Ten of twelve payloads recovered before and after C2PA removal, with both misses retained |
 | [SynthID](SYNTHID.md) | Integer-exact public-reference token scoring, with no detection decision |
 | [textGrain](TEXTGRAIN.md) | Token scoring with OpenAI's public test key, checked against its published rows, with no detection decision |
 
@@ -36,7 +36,7 @@ python3 experiments/window-family-v1/verify.py --fetch-history
 
 The three history verifiers need original Git objects, and their explicit `--fetch-history` options can retrieve missing recorded history from `origin`. The v3 checker pins `declawd-v3-evidence-2026-11-02` to its exact evidence commit so a squash merge does not substitute publication history for the original sequence. Numerical reproduction and original commit-order verification are separate checks.
 
-The [TrustMark guide](../experiments/trustmark-v1/README.md#check) gives its retained-byte and pixel checks, runtime lock and optional model reproduction. A fresh inference run downloads model weights separately. The [C2PA fixture guide](../fixtures/c2pa/public/README.md) records container and independent-validator controls.
+The [TrustMark guide](https://github.com/san-digital/declawd/blob/main/experiments/trustmark-v1/README.md#check) gives its retained-byte and pixel checks, runtime lock and optional model reproduction. A fresh inference run downloads model weights separately. The [C2PA fixture guide](../fixtures/c2pa/public/README.md) records container and independent-validator controls.
 
 ## V1 limits
 
@@ -73,4 +73,4 @@ The separate [text null study](../experiments/text-null-v1/README.md) tests Coun
 
 ## Rust comparison
 
-The separate [TrustMark Rust comparison](../experiments/trustmark-rust-v1/README.md) retains Rust/Python decoder differences, one unmarked Rust positive and eighteen initial PNG removal command errors. Its registered continuation uses the existing PNG files without re-encoding. C2PA removal preserved all 24 marked files, while pixel removal left zero exact recoveries for either decoder on those outputs. These matching-Q-model results supply no production-provider guarantee.
+The separate [TrustMark Rust comparison](https://github.com/san-digital/declawd/blob/main/experiments/trustmark-rust-v1/README.md) retains Rust/Python decoder differences, one unmarked Rust positive and eighteen initial PNG removal command errors. Its registered continuation uses the existing PNG files without re-encoding. C2PA removal preserved all 24 marked files, while pixel removal left zero exact recoveries for either decoder on those outputs. These matching-Q-model results supply no production-provider guarantee.

@@ -66,7 +66,7 @@ Successful output is written beside its destination, verified, flushed and atomi
 
 Container checks cover bounded PNG chunks, CRCs, a first 13-byte IHDR, at least one IDAT and an exact empty final IEND. JPEG checks cover bounded segments, scan framing, byte stuffing, restart markers, multiple scans and a terminal EOI. They do not enforce every format semantic or decode pixels. Use a full image decoder when those additional checks are required.
 
-The CLI reports store presence separately from signature or content-binding validation. A store with an invalid signature can still be a removal case. The [public fixture guide](../fixtures/c2pa/public/README.md) records the independent validation and preservation controls. The separate [TrustMark study](../experiments/trustmark-v1/README.md) measures one fixed pixel watermark that remains after store removal.
+The CLI reports store presence separately from signature or content-binding validation. A store with an invalid signature can still be a removal case. The [public fixture guide](../fixtures/c2pa/public/README.md) records the independent validation and preservation controls. The separate [TrustMark study](https://github.com/san-digital/declawd/blob/main/experiments/trustmark-v1/README.md) measures one fixed pixel watermark that remains after store removal.
 
 ## Reports
 
