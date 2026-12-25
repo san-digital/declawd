@@ -171,6 +171,8 @@ jobs:
         run: ./scripts/check-sboms-clean-checkouts.sh
       - name: Verify the deterministic SynthID teaching bundle
         run: ./scripts/check-synthid-bundle.sh
+      - name: Verify the release archive layout
+        run: python3 -B -m unittest discover -s scripts -p 'test_release_archive.py' -v
 
   c2patool-oracle:
     name: Linux c2patool oracle

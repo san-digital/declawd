@@ -3,12 +3,9 @@
 from __future__ import annotations
 
 import argparse
-import gzip
-import io
 from pathlib import Path
-import subprocess
-import tarfile
 
+import release_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
@@ -47,31 +44,14 @@ FILES = (
 )
 
 
-def git_epoch() -> int:
-    return int(subprocess.check_output(
-        ["git", "show", "-s", "--format=%ct", "HEAD"], cwd=ROOT, text=True
-    ).strip())
-
-
 def generate(destination: Path, epoch: int) -> None:
     if destination.exists():
         raise ValueError(f"refusing to overwrite {destination}")
     if not destination.parent.is_dir():
         raise ValueError(f"output directory does not exist: {destination.parent}")
-    with destination.open("xb") as raw:
-        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=epoch) as zipped:
-            with tarfile.open(fileobj=zipped, mode="w") as archive:
-                for name in FILES:
-                    data = (ROOT / name).read_bytes()
-                    info = tarfile.TarInfo(name)
-                    info.size = len(data)
-                    info.mtime = epoch
-                    info.mode = 0o644
-                    info.uid = 0
-                    info.gid = 0
-                    info.uname = "root"
-                    info.gname = "root"
-                    archive.addfile(info, io.BytesIO(data))
+    release_archive.write(
+        destination, epoch, ((name, 0o644, (ROOT / name).read_bytes()) for name in FILES)
+    )
 
 
 def main() -> int:
@@ -80,7 +60,7 @@ def main() -> int:
     parser.add_argument("--source-date-epoch", type=int)
     args = parser.parse_args()
     destination = args.output if args.output.is_absolute() else ROOT / args.output
-    epoch = args.source_date_epoch if args.source_date_epoch is not None else git_epoch()
+    epoch = args.source_date_epoch if args.source_date_epoch is not None else release_archive.git_epoch()
     if epoch < 0:
         raise ValueError("source date epoch must be non-negative")
     generate(destination, epoch)
