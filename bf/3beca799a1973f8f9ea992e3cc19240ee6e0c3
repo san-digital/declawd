@@ -1,0 +1,30 @@
+docs/DEVELOPMENT.md
+  s_3d3887854e685c::t_a358336245c30f 44
+.github/workflows/release.yml
+  s_3d3887854e685c::t_ed3158e1c931bc 88-89
+  s_3d3887854e685c::t_7e885f0c83137b 161
+scripts/generate-synthid-bundle.py
+  s_3d3887854e685c::t_238ff593f5e76a 8,52-54,63
+scripts/test_release_archive.py
+  s_3d3887854e685c::t_c7b042332313d8 1-62
+scripts/release_archive.py
+  s_3d3887854e685c::t_378ca2200519c9 1-54
+.github/workflows/ci.yml
+  s_3d3887854e685c::t_8105b921a952f0 174-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf3beca799a1973f8f9ea992e3cc19240ee6e0c3",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
