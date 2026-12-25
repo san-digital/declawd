@@ -118,6 +118,43 @@ fn a_reader_that_closes_a_socket_changes_no_exit_code() {
 
 #[cfg(target_os = "linux")]
 #[test]
+fn several_runs_can_share_an_output() {
+    use std::os::{fd::OwnedFd, unix::net::UnixDatagram};
+    use std::thread;
+
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.txt");
+    fs::write(&input, "\u{200b}".repeat(150)).unwrap();
+    for format in [&[][..], &["--json"], &["--sarif"]] {
+        // A datagram socket keeps each write apart. The empty message at the end stops the reader.
+        let (reader, writer) = UnixDatagram::pair().unwrap();
+        let end = writer.try_clone().unwrap();
+        let writes = thread::spawn(move || {
+            let mut message = vec![0; 1 << 18];
+            let mut writes = Vec::new();
+            loop {
+                match reader.recv(&mut message).unwrap() {
+                    0 => return writes,
+                    length => writes.push(message[..length].to_vec()),
+                }
+            }
+        });
+        let arguments = [&["inspect", input.to_str().unwrap()], format].concat();
+        let output = run_into(OwnedFd::from(writer), &arguments);
+        end.send(&[]).unwrap();
+        let writes = writes.join().unwrap();
+        assert_eq!(output.status.code(), Some(1), "{format:?}");
+        assert!(writes.concat().len() > 8192, "{format:?}");
+        assert!(
+            writes.iter().all(|write| write.ends_with(b"\n")),
+            "{format:?}"
+        );
+        assert!(format.is_empty() || writes.len() == 1, "{format:?}");
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[test]
 fn a_report_that_cannot_be_written_exits_two() {
     let directory = tempdir().unwrap();
     let input = directory.path().join("input.txt");

@@ -8,17 +8,19 @@ Version 0.4.1 fixes a crash when the reader of a report closes the pipe early, m
 
 A report that cannot be written for another reason, such as a full disk, now gives a message and exit code 2. By the time `clean` reports, its output file is already in place, and it stays there.
 
+A JSON or SARIF report now goes out in one write, so reports that several runs add to one file stay whole.
+
 ## SynthID traces
 
-`declawd lab synthid score` now refuses an array in place of an object in a trace, and `{"scored": null}` in place of a status, with exit code 2. Earlier releases scored such traces, although the schema and the Python reference refuse them. Where a trace needs an object, the error now says `expected a JSON object`. The Python reference now refuses `-0`, as the CLI does.
+`declawd lab synthid score` now refuses an array in place of an object in a trace, and `{"scored": null}` in place of a status, with exit code 2. Earlier releases scored such traces, although the schema and the Python reference refuse them. Where a trace needs an object, the error now says `expected a JSON object`. The Python reference now refuses `-0`, and its report lists the keys of `profile` in a fixed order, as the CLI does.
 
 ## Archives
 
-The macOS and Linux archives no longer hold an entry for the folder itself. GNU tar gave the mode of that entry to the folder you unpacked into. The files keep their names and modes, and the Windows zip keeps its layout.
+The macOS and Linux archives no longer hold an entry for the folder itself. GNU tar gave the mode of that entry to the folder you unpacked into. If you unpacked as root, tar also gave that folder and the files to the build account (user 1001 in the 0.4.0 Linux archive, 501 in the macOS ones), so check who owns them. The files in the archive now belong to root and keep their names and modes. The Windows zip keeps its layout.
 
 ## Licences
 
-`THIRD_PARTY_LICENSES.txt` now also reproduces the licence, copyright, notice, author and acknowledgement files that each package carries. It covers the Rust standard library too, because every binary contains parts of it. The file grows from 418 KB to 748 KB. Earlier archives keep the shorter one.
+`THIRD_PARTY_LICENSES.txt` now also reproduces the licence, copyright, notice, author and acknowledgement files at the top of each Rust package and in its `src` folder. It covers the Rust standard library too, because every binary contains parts of it. The file grows from 418 KB to 748 KB. Earlier archives keep the shorter one.
 
 ## Checks
 
