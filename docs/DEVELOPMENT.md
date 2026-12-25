@@ -24,7 +24,7 @@ $env:OPENSSL_DIR = "C:/declawd-openssl"
 cargo install --path . --locked
 ```
 
-For a registry install, use `cargo install declawd --locked --version 0.4.0` after the same setup. An existing OpenSSL 3.5 installation from 3.5.10 onwards can be selected with these variables. The build guard reads the version and pre-release tag from the installation's headers and rejects development builds, older versions and other series. The builder requires a fresh prefix and supports the four published targets. Cross compilation on macOS needs a separate target prefix, selected with the target-specific OpenSSL environment variable.
+For a registry install, use `cargo install declawd --locked --version 0.4.1` after the same setup. An existing OpenSSL 3.5 installation from 3.5.10 onwards can be selected with these variables. The build guard reads the version and pre-release tag from the installation's headers and rejects development builds, older versions and other series. The builder requires a fresh prefix and supports the four published targets. Cross compilation on macOS needs a separate target prefix, selected with the target-specific OpenSSL environment variable.
 
 ## Local checks
 
@@ -73,7 +73,7 @@ The Rust inventory covers runtime and build dependencies, excluding test-only de
 
 ## Release checks
 
-The 0.4.0 release adds version 2 of the hidden-character list and the textGrain lab. It keeps C2PA 0.92.10, the pinned OpenSSL 3.5.10 release and the Rust RSA dependency removal from 0.3.5. Publish only after the exact release commit passes CI, the crate package is verified and the version tag matches Cargo.toml. The tagged workflow builds four platform archives, a source contract, two CycloneDX 1.5 inventories and the deterministic SynthID teaching bundle, each with a checksum and GitHub provenance. Published 0.3.8 and earlier assets retain their original bytes.
+The 0.4.1 release fixes a crash on closed pipes and completes the licence notices. It keeps C2PA 0.92.10, the pinned OpenSSL 3.5.10 release and the Rust RSA dependency removal from 0.3.5. Publish only after the exact release commit passes CI, the crate package is verified and the version tag matches Cargo.toml. The tagged workflow builds four platform archives, a source contract, two CycloneDX 1.5 inventories and the deterministic SynthID teaching bundle, each with a checksum and GitHub provenance. Published 0.4.0 and earlier assets retain their original bytes.
 
 After publishing, verify the crate version and every release payload before updating the site's pinned download record. Historical experiment pins retain their original release identities.
 
@@ -81,18 +81,18 @@ Download a payload and its checksum together. Verify using the tool available on
 
 ```sh
 # Linux, or another shell with sha256sum
-sha256sum --check declawd-v0.4.0-<target>.tar.gz.sha256
-sha256sum --check declawd-v0.4.0-x86_64-pc-windows-msvc.zip.sha256
+sha256sum --check declawd-v0.4.1-<target>.tar.gz.sha256
+sha256sum --check declawd-v0.4.1-x86_64-pc-windows-msvc.zip.sha256
 
 # macOS
-shasum -a 256 --check declawd-v0.4.0-<target>.tar.gz.sha256
+shasum -a 256 --check declawd-v0.4.1-<target>.tar.gz.sha256
 
 # The same check applies to inventories and the teaching bundle
-sha256sum --check declawd-v0.4.0.cdx.json.sha256
-sha256sum --check declawd-v0.4.0-python.cdx.json.sha256
-sha256sum --check declawd-v0.4.0-synthid-contracts.tar.gz.sha256
+sha256sum --check declawd-v0.4.1.cdx.json.sha256
+sha256sum --check declawd-v0.4.1-python.cdx.json.sha256
+sha256sum --check declawd-v0.4.1-synthid-contracts.tar.gz.sha256
 
-gh attestation verify declawd-v0.4.0-<target>.tar.gz --repo san-digital/declawd
+gh attestation verify declawd-v0.4.1-<target>.tar.gz --repo san-digital/declawd
 ```
 
 Replace `<target>` with the archive's actual target. For an inventory, source contract, teaching bundle or Windows ZIP, give `gh attestation verify` that filename instead. The source contract embedded in every platform archive should match the standalone contract.
