@@ -76,10 +76,12 @@ With `--json`, `inspect` and `clean` follow [`declawd.report/v1`](../spec/report
 |---|---|
 | `0` | Inspection found no supported carrier, or cleaning completed |
 | `1` | Inspection found a supported carrier |
-| `2` | Usage or input failure |
+| `2` | Usage or input failure, or a report that cannot be written |
 | `3` | Post-transform verification failure |
 
 A lab exits with 0 when it prints a result, even if the trace holds nothing to score, with 2 when it refuses the trace and with 3 when the result differs from the trace's `expected`.
+
+A reader that closes the pipe early, as `head` can, does not change the exit code. By the time `clean` reports, its output file is already in place, and it stays there if the report cannot be written.
 
 Use `--exit-zero` when an inspection finding should not stop a shell pipeline. An empty result covers only the channels the tool inspected.
 

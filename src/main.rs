@@ -1,5 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::{self, Write};
+use std::io::{self, BufWriter, ErrorKind, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -246,41 +246,48 @@ fn map_synthid_error(error: SynthIdError) -> ToolError {
 
 fn print_synthid_report(report: &ScoreReport, json: bool) -> Result<(), ToolError> {
     if json {
-        println!(
-            "{}",
-            serde_json::to_string_pretty(report).map_err(|error| {
-                ToolError::Verification(format!("cannot render SynthID JSON report: {error}"))
-            })?
-        );
-        return Ok(());
+        let rendered = serde_json::to_string_pretty(report).map_err(|error| {
+            ToolError::Verification(format!("cannot render SynthID JSON report: {error}"))
+        })?;
+        return print(|out| writeln!(out, "{rendered}"));
     }
-    println!(
-        "Profile: {} ({})",
-        report.profile.id, report.profile.file_sha256
-    );
-    println!("Status: {:?}", report.status);
-    println!("Tokens: {}", report.token_count);
-    println!("Candidate contexts: {}", report.candidate_context_count);
-    println!("Valid contexts: {}", report.valid_context_count);
-    if let Some(score) = &report.raw_score {
-        println!(
-            "Raw mean: {} ({}/{})",
-            score.decimal, score.numerator, score.denominator
-        );
-    } else {
-        println!("Raw mean: insufficient data");
-    }
-    if let Some(score) = &report.weighted_score {
-        println!(
-            "Weighted mean: {} ({}/{})",
-            score.decimal, score.numerator, score.denominator
-        );
-    } else {
-        println!("Weighted mean: insufficient data");
-    }
-    println!("Scope: educational public reference profile; not Anthropic's production watermark.");
-    println!("No detector threshold or authorship verdict is applied.");
-    Ok(())
+    print(|out| {
+        writeln!(
+            out,
+            "Profile: {} ({})",
+            report.profile.id, report.profile.file_sha256
+        )?;
+        writeln!(out, "Status: {:?}", report.status)?;
+        writeln!(out, "Tokens: {}", report.token_count)?;
+        writeln!(
+            out,
+            "Candidate contexts: {}",
+            report.candidate_context_count
+        )?;
+        writeln!(out, "Valid contexts: {}", report.valid_context_count)?;
+        for (label, score) in [
+            ("Raw mean", &report.raw_score),
+            ("Weighted mean", &report.weighted_score),
+        ] {
+            if let Some(score) = score {
+                writeln!(
+                    out,
+                    "{label}: {} ({}/{})",
+                    score.decimal, score.numerator, score.denominator
+                )?;
+            } else {
+                writeln!(out, "{label}: insufficient data")?;
+            }
+        }
+        writeln!(
+            out,
+            "Scope: educational public reference profile; not Anthropic's production watermark."
+        )?;
+        writeln!(
+            out,
+            "No detector threshold or authorship verdict is applied."
+        )
+    })
 }
 
 fn map_textgrain_error(error: TextGrainError) -> ToolError {
@@ -292,40 +299,48 @@ fn map_textgrain_error(error: TextGrainError) -> ToolError {
 
 fn print_textgrain_report(report: &textgrain::ScoreReport, json: bool) -> Result<(), ToolError> {
     if json {
-        println!(
-            "{}",
-            serde_json::to_string_pretty(report).map_err(|error| {
-                ToolError::Verification(format!("cannot render textGrain JSON report: {error}"))
-            })?
-        );
-        return Ok(());
+        let rendered = serde_json::to_string_pretty(report).map_err(|error| {
+            ToolError::Verification(format!("cannot render textGrain JSON report: {error}"))
+        })?;
+        return print(|out| writeln!(out, "{rendered}"));
     }
     let score = &report.score;
-    println!(
-        "Profile: {} ({})",
-        report.profile.id, report.profile.file_sha256
-    );
-    println!("Status: {:?}", score.status);
-    println!("Tokens: {}", score.token_count);
-    println!("Candidate positions: {}", score.candidate_position_count);
-    println!("Repeated contexts: {}", score.repeated_context_count);
-    println!("Scored positions: {}", score.scored_position_count);
-    for (label, value) in [
-        ("Score sum", &score.score_sum),
-        ("Mean score", &score.mean_score),
-        ("Tail probability", &score.tail_probability),
-    ] {
-        println!(
-            "{label}: {}",
-            value.as_deref().unwrap_or("insufficient data")
-        );
-    }
-    println!("Scope: teaching profile with a public test key. It cannot check text from ChatGPT.");
-    println!(
-        "The mean score averages 1 without the mark. The tail probability averages over keys."
-    );
-    println!("No detector threshold or authorship verdict is applied.");
-    Ok(())
+    print(|out| {
+        writeln!(
+            out,
+            "Profile: {} ({})",
+            report.profile.id, report.profile.file_sha256
+        )?;
+        writeln!(out, "Status: {:?}", score.status)?;
+        writeln!(out, "Tokens: {}", score.token_count)?;
+        writeln!(
+            out,
+            "Candidate positions: {}",
+            score.candidate_position_count
+        )?;
+        writeln!(out, "Repeated contexts: {}", score.repeated_context_count)?;
+        writeln!(out, "Scored positions: {}", score.scored_position_count)?;
+        for (label, value) in [
+            ("Score sum", &score.score_sum),
+            ("Mean score", &score.mean_score),
+            ("Tail probability", &score.tail_probability),
+        ] {
+            let value = value.as_deref().unwrap_or("insufficient data");
+            writeln!(out, "{label}: {value}")?;
+        }
+        writeln!(
+            out,
+            "Scope: teaching profile with a public test key. It cannot check text from ChatGPT."
+        )?;
+        writeln!(
+            out,
+            "The mean score averages 1 without the mark. The tail probability averages over keys."
+        )?;
+        writeln!(
+            out,
+            "No detector threshold or authorship verdict is applied."
+        )
+    })
 }
 
 fn parse_selectors(
@@ -373,8 +388,7 @@ fn parse_selectors(
 fn print_sarif(report: &Report, uri: &str) -> Result<(), ToolError> {
     let rendered = serde_json::to_string_pretty(&to_sarif(report, uri))
         .map_err(|error| ToolError::Verification(format!("cannot render SARIF: {error}")))?;
-    println!("{rendered}");
-    Ok(())
+    print(|out| writeln!(out, "{rendered}"))
 }
 
 fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
@@ -383,46 +397,82 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
             ToolError::Verification(format!("cannot render JSON report: {error}"))
         })?;
         escape_registered_controls(&mut rendered);
-        println!("{rendered}");
-        return Ok(());
+        return print(|out| writeln!(out, "{rendered}"));
     }
-    println!("Operation: {}", report.operation);
-    println!(
-        "Input: {} bytes, SHA-256 {}",
-        report.input.byte_length, report.input.sha256
-    );
-    println!("Supported findings: {}", report.findings.len());
-    if let Some(output) = &report.output {
-        println!(
-            "Output: {} bytes, SHA-256 {}",
-            output.byte_length, output.sha256
-        );
-    } else if report.operation.starts_with("clean-") {
-        println!("Output: none");
-    }
-    println!("Changed: {}", report.changed);
-    for finding in &report.findings {
-        let label = finding.code_point.as_ref().or(finding.name.as_ref());
-        match (label, finding.scalar_offset) {
-            (Some(label), Some(offset)) => println!(
-                "- {} {} at scalar {} (line {}, column {}): {}",
-                finding.class,
-                label,
-                offset,
-                finding.line.unwrap_or(0),
-                finding.column.unwrap_or(0),
-                finding.disposition
-            ),
-            _ => println!("- {}: {}", finding.class, finding.disposition),
+    print(|out| {
+        writeln!(out, "Operation: {}", report.operation)?;
+        writeln!(
+            out,
+            "Input: {} bytes, SHA-256 {}",
+            report.input.byte_length, report.input.sha256
+        )?;
+        writeln!(out, "Supported findings: {}", report.findings.len())?;
+        if let Some(output) = &report.output {
+            writeln!(
+                out,
+                "Output: {} bytes, SHA-256 {}",
+                output.byte_length, output.sha256
+            )?;
+        } else if report.operation.starts_with("clean-") {
+            writeln!(out, "Output: none")?;
         }
+        writeln!(out, "Changed: {}", report.changed)?;
+        for finding in &report.findings {
+            let label = finding.code_point.as_ref().or(finding.name.as_ref());
+            match (label, finding.scalar_offset) {
+                (Some(label), Some(offset)) => writeln!(
+                    out,
+                    "- {} {} at scalar {} (line {}, column {}): {}",
+                    finding.class,
+                    label,
+                    offset,
+                    finding.line.unwrap_or(0),
+                    finding.column.unwrap_or(0),
+                    finding.disposition
+                )?,
+                _ => writeln!(out, "- {}: {}", finding.class, finding.disposition)?,
+            }
+        }
+        for channel in &report.untested_channels {
+            writeln!(out, "Not tested: {channel}")?;
+        }
+        for warning in &report.warnings {
+            writeln!(out, "Warning: {warning}")?;
+        }
+        Ok(())
+    })
+}
+
+/// Writes a report to standard output. The command has done its work by then, so a reader that closes the pipe early, as `head` can, is not a failure.
+fn print(write: impl FnOnce(&mut dyn Write) -> io::Result<()>) -> Result<(), ToolError> {
+    let mut out = BufWriter::new(io::stdout().lock());
+    match write(&mut out).and_then(|()| out.flush()) {
+        Err(error) if !reader_closed(error.kind()) => Err(ToolError::Input(format!(
+            "cannot write the report: {error}"
+        ))),
+        _ => Ok(()),
     }
-    for channel in &report.untested_channels {
-        println!("Not tested: {channel}");
+}
+
+/// Node and Bun read a program's output from a socket. A write after they close it can fail with ECONNRESET on Linux and ENOTCONN on macOS. A file on a lost network share can give the same errors, so they count only for a socket.
+fn reader_closed(kind: ErrorKind) -> bool {
+    match kind {
+        ErrorKind::BrokenPipe => true,
+        ErrorKind::ConnectionReset | ErrorKind::NotConnected => stdout_is_a_socket(),
+        _ => false,
     }
-    for warning in &report.warnings {
-        println!("Warning: {warning}");
-    }
-    Ok(())
+}
+
+#[cfg(unix)]
+fn stdout_is_a_socket() -> bool {
+    use std::os::unix::fs::FileTypeExt;
+
+    std::fs::metadata("/dev/stdout").is_ok_and(|data| data.file_type().is_socket())
+}
+
+#[cfg(not(unix))]
+fn stdout_is_a_socket() -> bool {
+    false
 }
 
 /// Clap repeats a rejected argument as it was given, so its message is taken from a second parse of the escaped arguments.
