@@ -1,5 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::{self, BufWriter, ErrorKind, Write};
+use std::io::{self, ErrorKind, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -249,7 +249,7 @@ fn print_synthid_report(report: &ScoreReport, json: bool) -> Result<(), ToolErro
         let rendered = serde_json::to_string_pretty(report).map_err(|error| {
             ToolError::Verification(format!("cannot render SynthID JSON report: {error}"))
         })?;
-        return print(|out| writeln!(out, "{rendered}"));
+        return print_json(rendered);
     }
     print(|out| {
         writeln!(
@@ -302,7 +302,7 @@ fn print_textgrain_report(report: &textgrain::ScoreReport, json: bool) -> Result
         let rendered = serde_json::to_string_pretty(report).map_err(|error| {
             ToolError::Verification(format!("cannot render textGrain JSON report: {error}"))
         })?;
-        return print(|out| writeln!(out, "{rendered}"));
+        return print_json(rendered);
     }
     let score = &report.score;
     print(|out| {
@@ -388,7 +388,7 @@ fn parse_selectors(
 fn print_sarif(report: &Report, uri: &str) -> Result<(), ToolError> {
     let rendered = serde_json::to_string_pretty(&to_sarif(report, uri))
         .map_err(|error| ToolError::Verification(format!("cannot render SARIF: {error}")))?;
-    print(|out| writeln!(out, "{rendered}"))
+    print_json(rendered)
 }
 
 fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
@@ -397,7 +397,7 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
             ToolError::Verification(format!("cannot render JSON report: {error}"))
         })?;
         escape_registered_controls(&mut rendered);
-        return print(|out| writeln!(out, "{rendered}"));
+        return print_json(rendered);
     }
     print(|out| {
         writeln!(out, "Operation: {}", report.operation)?;
@@ -443,9 +443,15 @@ fn print_report(report: &Report, json: bool) -> Result<(), ToolError> {
     })
 }
 
-/// Writes a report to standard output. The command has done its work by then, so a reader that closes the pipe early, as `head` can, is not a failure.
+/// Writes a JSON or SARIF report in one piece, so that reports from several runs stay whole in a file they share.
+fn print_json(mut rendered: String) -> Result<(), ToolError> {
+    rendered.push('\n');
+    print(|out| out.write_all(rendered.as_bytes()))
+}
+
+/// Writes a report to standard output. The command has done its work by then, so a reader that closes the pipe early, as `head` can, is not a failure. Standard output sends one line at a time, and a larger buffer would cut lines where several runs share a pipe.
 fn print(write: impl FnOnce(&mut dyn Write) -> io::Result<()>) -> Result<(), ToolError> {
-    let mut out = BufWriter::new(io::stdout().lock());
+    let mut out = io::stdout().lock();
     match write(&mut out).and_then(|()| out.flush()) {
         Err(error) if !reader_closed(error.kind()) => Err(ToolError::Input(format!(
             "cannot write the report: {error}"
