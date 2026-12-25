@@ -1,0 +1,27 @@
+reference/synthid_reference.py
+  s_3d3887854e685c::t_acd719c26370d6 68-73,85,329
+release-manifest-v1.json
+  s_3d3887854e685c::t_affb8c3d7edfd2 288-289
+src/synthid.rs
+  s_3d3887854e685c::t_c69578485e06c2 8,11,14-15,80,83,109,120,122,124,126,138-185,193-205,217,219,221,277,291-294
+src/textgrain.rs
+  s_3d3887854e685c::t_a36430365f38ed 10,14-16,83,122
+tests/synthid.rs
+  s_3d3887854e685c::t_d570c60c5aea41 227-241,243,254,364-368,481-522,548,574
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2cea9b3dc06cbef581134e68a37bed2b818174b3",
+  "prompts": {},
+  "sessions": {
+    "s_3d3887854e685c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c14db5-c87d-44bd-9e20-77a528774288",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Lee Crossley <leee@hotmail.co.uk>"
+    }
+  }
+}
