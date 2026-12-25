@@ -65,6 +65,12 @@ def reject_non_finite_constant(value: str) -> None:
     raise ValueError(f"non-finite JSON number is forbidden: {value}")
 
 
+def parse_unsigned_integer(value: str) -> int:
+    if value.startswith("-"):
+        raise ValueError(f"signed JSON integer is forbidden: {value}")
+    return int(value)
+
+
 def parse_strict_json_bytes(source: bytes) -> Any:
     try:
         text = source.decode("utf-8", errors="strict")
@@ -76,6 +82,7 @@ def parse_strict_json_bytes(source: bytes) -> Any:
         text,
         object_pairs_hook=reject_duplicate_object_pairs,
         parse_constant=reject_non_finite_constant,
+        parse_int=parse_unsigned_integer,
     )
 
 
@@ -319,7 +326,7 @@ def score_trace(trace: dict[str, Any], source_bytes: bytes) -> dict[str, Any]:
     report: dict[str, Any] = {
         "schema": SCORE_SCHEMA,
         "trace_id": trace_id,
-        "profile": trace["profile"],
+        "profile": {"id": PROFILE_ID, "file_sha256": PROFILE_SHA256},
         "trace_sha256": hashlib.sha256(source_bytes).hexdigest(),
         "status": "scored" if valid_count else "insufficient_data",
         "token_count": len(tokens),

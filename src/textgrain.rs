@@ -4,19 +4,16 @@
 
 use std::collections::HashSet;
 use std::f64::consts::LN_10;
-use std::fmt;
 use std::iter;
-use std::marker::PhantomData;
 use std::path::Path;
 
-use serde::de::value::MapAccessDeserializer;
-use serde::de::{IntoDeserializer, MapAccess, Visitor};
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
 use crate::synthid::{
-    ProfileReference, ScoreStatus, TOKEN_LIMIT, deserialize_required_option, is_lower_hex_sha256,
-    read_trace, sha256,
+    ProfileReference, ScoreStatus, StatusName, TOKEN_LIMIT, deserialize_expected,
+    deserialize_object, deserialize_required_option, is_lower_hex_sha256, parse_trace, read_trace,
+    sha256,
 };
 
 pub const PROFILE_ID: &str = "declawd.textgrain-profile/v1";
@@ -72,44 +69,6 @@ pub struct TextGrainTrace {
     pub expected: Option<Score>,
 }
 
-fn deserialize_expected<'de, D>(deserializer: D) -> Result<Option<Score>, D::Error>
-where
-    D: Deserializer<'de>,
-{
-    deserialize_object(deserializer).map(Some)
-}
-
-/// Refuses the array that a derived struct also reads, one item per field in declared order.
-fn deserialize_object<'de, D, T>(deserializer: D) -> Result<T, D::Error>
-where
-    D: Deserializer<'de>,
-    T: Deserialize<'de>,
-{
-    struct ObjectVisitor<T>(PhantomData<T>);
-
-    impl<'de, T: Deserialize<'de>> Visitor<'de> for ObjectVisitor<T> {
-        type Value = T;
-
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            formatter.write_str("a JSON object")
-        }
-
-        fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<T, A::Error> {
-            T::deserialize(MapAccessDeserializer::new(map))
-        }
-    }
-
-    deserializer.deserialize_map(ObjectVisitor(PhantomData))
-}
-
-/// Refuses the object `{"scored": null}` that a derived enum also reads.
-fn deserialize_status<'de, D>(deserializer: D) -> Result<ScoreStatus, D::Error>
-where
-    D: Deserializer<'de>,
-{
-    ScoreStatus::deserialize(String::deserialize(deserializer)?.into_deserializer())
-}
-
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TokenizerReference {
@@ -121,7 +80,7 @@ pub struct TokenizerReference {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Score {
-    #[serde(deserialize_with = "deserialize_status")]
+    #[serde(deserialize_with = "StatusName::deserialize")]
     pub status: ScoreStatus,
     pub token_count: u64,
     pub candidate_position_count: u64,
@@ -160,7 +119,7 @@ pub struct ScoreReport {
 
 pub fn score_trace_file(path: &Path) -> Result<ScoreReport, TextGrainError> {
     let bytes = read_trace(path).map_err(|error| TextGrainError::Input(error.to_string()))?;
-    let trace = parse_trace(&bytes)
+    let trace: TextGrainTrace = parse_trace(&bytes)
         .map_err(|error| TextGrainError::Input(format!("invalid trace JSON: {error}")))?;
     let report = score_trace(&trace, &bytes)?;
     if trace
@@ -172,13 +131,6 @@ pub fn score_trace_file(path: &Path) -> Result<ScoreReport, TextGrainError> {
         ));
     }
     Ok(report)
-}
-
-fn parse_trace(bytes: &[u8]) -> Result<TextGrainTrace, serde_json::Error> {
-    let mut deserializer = serde_json::Deserializer::from_slice(bytes);
-    let trace = deserialize_object(&mut deserializer)?;
-    deserializer.end()?;
-    Ok(trace)
 }
 
 pub fn score_trace(

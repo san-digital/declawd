@@ -5,10 +5,14 @@
 //! watermark, a detector threshold or an authorship decision.
 
 use std::collections::{HashMap, VecDeque};
+use std::fmt;
 use std::fs::{File, OpenOptions};
 use std::io::Read;
+use std::marker::PhantomData;
 use std::path::Path;
 
+use serde::de::value::MapAccessDeserializer;
+use serde::de::{DeserializeOwned, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
@@ -73,19 +77,14 @@ impl SynthIdError {
 pub struct SynthIdTrace {
     pub schema: String,
     pub trace_id: String,
+    #[serde(deserialize_with = "deserialize_object")]
     pub profile: ProfileReference,
     pub sequence_role: String,
+    #[serde(deserialize_with = "deserialize_object")]
     pub tokenizer: TokenizerReference,
     pub token_ids: Vec<u32>,
     #[serde(default, deserialize_with = "deserialize_expected")]
     pub expected: Option<ExpectedScore>,
-}
-
-fn deserialize_expected<'de, D>(deserializer: D) -> Result<Option<ExpectedScore>, D::Error>
-where
-    D: Deserializer<'de>,
-{
-    ExpectedScore::deserialize(deserializer).map(Some)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -107,6 +106,7 @@ pub struct TokenizerReference {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct ExpectedScore {
+    #[serde(deserialize_with = "StatusName::deserialize")]
     pub status: ScoreStatus,
     pub token_count: u64,
     pub candidate_context_count: u64,
@@ -117,11 +117,13 @@ pub struct ExpectedScore {
     pub valid_context_count: u64,
     pub g_value_one_count: u64,
     pub weighted_g_value_sum: u64,
+    #[serde(deserialize_with = "deserialize_object")]
     pub g_values: BitDigest,
+    #[serde(deserialize_with = "deserialize_object")]
     pub masks: ScoreMasks,
-    #[serde(deserialize_with = "deserialize_required_option")]
+    #[serde(deserialize_with = "deserialize_required_optional_object")]
     pub raw_score: Option<ExactScore>,
-    #[serde(deserialize_with = "deserialize_required_option")]
+    #[serde(deserialize_with = "deserialize_required_optional_object")]
     pub weighted_score: Option<ExactScore>,
 }
 
@@ -133,9 +135,70 @@ where
     Option::<T>::deserialize(deserializer)
 }
 
+fn deserialize_required_optional_object<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    Ok(Option::<Object<T>>::deserialize(deserializer)?.map(|Object(value)| value))
+}
+
+/// Refuses null, which would otherwise read as a trace without an expected result.
+pub(crate) fn deserialize_expected<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    deserialize_object(deserializer).map(Some)
+}
+
+pub(crate) fn deserialize_object<'de, D, T>(deserializer: D) -> Result<T, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    Object::deserialize(deserializer).map(|Object(value)| value)
+}
+
+/// Refuses the array that a derived struct also reads, one item per field in declared order.
+struct Object<T>(T);
+
+impl<'de, T: Deserialize<'de>> Deserialize<'de> for Object<T> {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct ObjectVisitor<T>(PhantomData<T>);
+
+        impl<'de, T: Deserialize<'de>> Visitor<'de> for ObjectVisitor<T> {
+            type Value = Object<T>;
+
+            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+                formatter.write_str("a JSON object")
+            }
+
+            fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Object<T>, A::Error> {
+                T::deserialize(MapAccessDeserializer::new(map)).map(Object)
+            }
+        }
+
+        deserializer.deserialize_map(ObjectVisitor(PhantomData))
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ScoreStatus {
+    Scored,
+    InsufficientData,
+}
+
+/// Reads a status from a string only. A derived enum also reads the object `{"scored": null}`.
+#[derive(Deserialize)]
+#[serde(
+    remote = "ScoreStatus",
+    variant_identifier,
+    rename_all = "snake_case",
+    expecting = "a string"
+)]
+pub(crate) enum StatusName {
     Scored,
     InsufficientData,
 }
@@ -151,8 +214,11 @@ pub struct BitDigest {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct ScoreMasks {
+    #[serde(deserialize_with = "deserialize_object")]
     pub repetition: BitDigest,
+    #[serde(deserialize_with = "deserialize_object")]
     pub eos: BitDigest,
+    #[serde(deserialize_with = "deserialize_object")]
     pub valid: BitDigest,
 }
 
@@ -208,7 +274,7 @@ impl ScoreReport {
 
 pub fn score_trace_file(path: &Path) -> Result<ScoreReport, SynthIdError> {
     let bytes = read_trace(path)?;
-    let trace: SynthIdTrace = serde_json::from_slice(&bytes)
+    let trace: SynthIdTrace = parse_trace(&bytes)
         .map_err(|error| SynthIdError::Input(format!("invalid trace JSON: {error}")))?;
     let expected = trace.expected.clone();
     let report = score_trace(&trace, &bytes)?;
@@ -220,6 +286,10 @@ pub fn score_trace_file(path: &Path) -> Result<ScoreReport, SynthIdError> {
         ));
     }
     Ok(report)
+}
+
+pub(crate) fn parse_trace<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, serde_json::Error> {
+    serde_json::from_slice(bytes).map(|Object(trace)| trace)
 }
 
 pub fn score_trace(trace: &SynthIdTrace, source_bytes: &[u8]) -> Result<ScoreReport, SynthIdError> {

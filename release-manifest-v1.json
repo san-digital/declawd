@@ -285,8 +285,8 @@
     },
     {
       "path": "reference/synthid_reference.py",
-      "byte_length": 15536,
-      "sha256": "338681a8dfa87fe58a06e19917e2393ddb08c2ed079ef06f2c17a535265c2f7f"
+      "byte_length": 15783,
+      "sha256": "218574d6ceca23d6ae384619e37bd61255b66217a48b04fb25a3b6c06ef2aa1e"
     },
     {
       "path": "reference/textgrain-verifier-requirements.txt",
