@@ -3,7 +3,7 @@ Copyright 2026 San Digital
 
 Licensed under the Apache License, Version 2.0.
 
-This distribution uses c2pa-rs 0.92.10, which declares the licence expression MIT OR Apache-2.0. San Digital elects the Apache-2.0 option for its use in this project. THIRD_PARTY_LICENSES.txt lists the Rust packages in this project's dependency graph, for every platform and with build and test dependencies, and reproduces the licence, copyright and notice files at the top of each package and in its src folder.
+This distribution uses c2pa-rs 0.92.10, which declares the licence expression MIT OR Apache-2.0. San Digital elects the Apache-2.0 option for its use in this project. THIRD_PARTY_LICENSES.txt lists the Rust packages in this project's dependency graph, for every platform and with build and test dependencies, and reproduces the licence, copyright and notice files at the top of each package and in its src folder. It also covers the Rust standard library, with the packages it is built from on the four release platforms, because every release binary contains parts of it.
 
 The human-text fixture corpus contains public-domain works. Its provenance and
 terms are recorded in fixtures/corpus.json.

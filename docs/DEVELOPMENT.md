@@ -44,7 +44,7 @@ python3 scripts/check-python-runtime-lock.py
 python3 -B -m unittest discover -s scripts -p 'test_release_archive.py' -v
 ```
 
-`check-third-party-licences.sh` needs cargo-about 0.8.4. `./scripts/check-textgrain-upstream.sh` compares the textGrain lab with OpenAI's file and needs network access. The C2PA oracle needs c2patool 0.29.1. The [CI workflow](https://github.com/san-digital/declawd/blob/main/.github/workflows/ci.yml) pins these tools and shows their installation steps. [Experiment reproduction](EVIDENCE.md#reproduce) and the [future-guard tests](FUTURE-REGISTRATION.md#checks) are separate from the root reference suite.
+`check-third-party-licences.sh` needs cargo-about 0.8.4, the exact Rust version in `rust-toolchain.toml` and the source of its standard library, which `rustup component add rust-src` installs. `./scripts/check-textgrain-upstream.sh` compares the textGrain lab with OpenAI's file and needs network access. The C2PA oracle needs c2patool 0.29.1. The [CI workflow](https://github.com/san-digital/declawd/blob/main/.github/workflows/ci.yml) pins these tools and shows their installation steps. [Experiment reproduction](EVIDENCE.md#reproduce) and the [future-guard tests](FUTURE-REGISTRATION.md#checks) are separate from the root reference suite.
 
 ## Dependency audits
 
