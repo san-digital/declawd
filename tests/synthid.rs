@@ -224,14 +224,23 @@ fn fixed_distribution_schema_rejects_every_fabricated_contract_field() {
 
 #[test]
 fn rust_and_python_reports_are_byte_identical() {
-    for name in [
-        "trace-prepared-v1.json",
-        "trace-eos-v1.json",
-        "trace-repeated-v1.json",
-        "trace-short-v1.json",
-        "gpt2-trace-v1.json",
+    let mut reordered: Value =
+        serde_json::from_slice(&fs::read(fixture("trace-prepared-v1.json")).unwrap()).unwrap();
+    let profile = reordered["profile"].as_object_mut().unwrap();
+    let id = profile.remove("id").unwrap();
+    profile.insert("id".to_owned(), id);
+    let directory = tempdir().unwrap();
+    let path = directory.path().join("profile-keys-reordered.json");
+    fs::write(&path, reordered.to_string()).unwrap();
+    for trace in [
+        fixture("trace-prepared-v1.json"),
+        fixture("trace-eos-v1.json"),
+        fixture("trace-repeated-v1.json"),
+        fixture("trace-short-v1.json"),
+        fixture("gpt2-trace-v1.json"),
+        path,
     ] {
-        let trace = fixture(name);
+        let name = trace.display();
         let rust = Command::cargo_bin("declawd")
             .unwrap()
             .args(["lab", "synthid", "score", trace.to_str().unwrap(), "--json"])
@@ -242,7 +251,7 @@ fn rust_and_python_reports_are_byte_identical() {
             .clone();
         let python = ProcessCommand::new("python3")
             .arg(root().join("reference/synthid_reference.py"))
-            .arg(trace)
+            .arg(&trace)
             .output()
             .unwrap();
         assert!(
@@ -351,6 +360,11 @@ fn malformed_expected_values_are_input_errors_in_both_runtimes() {
             let mut value = base.clone();
             value["expected"]["status"] = json!("insufficient_data");
             ("bad-status-relation", value)
+        },
+        {
+            let mut value = base.clone();
+            value["expected"]["status"] = json!({"scored": null});
+            ("status-tag", value)
         },
         {
             let mut value = base;
@@ -465,6 +479,48 @@ fn non_object_json_roots_are_input_errors_in_both_runtimes() {
 }
 
 #[test]
+fn arrays_in_place_of_objects_are_input_errors_in_both_runtimes() {
+    let schema = validator("synthid-trace-v1.schema.json");
+    let base: Value =
+        serde_json::from_slice(&fs::read(fixture("trace-prepared-v1.json")).unwrap()).unwrap();
+    let directory = tempdir().unwrap();
+    let path = directory.path().join("trace.json");
+    for pointer in [
+        "",
+        "/profile",
+        "/tokenizer",
+        "/expected",
+        "/expected/g_values",
+        "/expected/masks",
+        "/expected/masks/repetition",
+        "/expected/masks/eos",
+        "/expected/masks/valid",
+        "/expected/raw_score",
+        "/expected/weighted_score",
+    ] {
+        // The values keep the order of the file, which is the order serde would read them in.
+        let mut trace = base.clone();
+        let object = trace.pointer_mut(pointer).unwrap();
+        *object = object.as_object().unwrap().values().cloned().collect();
+        assert!(!schema.is_valid(&trace), "{pointer}");
+        fs::write(&path, serde_json::to_vec(&trace).unwrap()).unwrap();
+        Command::cargo_bin("declawd")
+            .unwrap()
+            .args(["lab", "synthid", "score", path.to_str().unwrap(), "--json"])
+            .assert()
+            .code(2)
+            .stdout("")
+            .stderr(predicate::str::contains("expected a JSON object"));
+        let python = ProcessCommand::new("python3")
+            .arg(root().join("reference/synthid_reference.py"))
+            .arg(&path)
+            .output()
+            .unwrap();
+        assert_eq!(python.status.code(), Some(2), "Python accepted {pointer}");
+    }
+}
+
+#[test]
 fn non_canonical_json_encodings_are_input_errors_in_both_runtimes() {
     let source = fs::read(fixture("trace-short-v1.json")).unwrap();
     let utf8 = String::from_utf8(source.clone()).unwrap();
@@ -489,6 +545,7 @@ fn non_canonical_json_encodings_are_input_errors_in_both_runtimes() {
         1,
     );
     let non_finite = utf8.replacen("\"token_ids\": [", "\"token_ids\": [NaN,", 1);
+    let negative_zero = utf8.replacen("\"token_ids\": [", "\"token_ids\": [-0,", 1);
     let utf16_le = utf8
         .encode_utf16()
         .flat_map(u16::to_le_bytes)
@@ -514,6 +571,7 @@ fn non_canonical_json_encodings_are_input_errors_in_both_runtimes() {
             duplicate_expected_digest.into_bytes(),
         ),
         ("non-finite", non_finite.into_bytes()),
+        ("negative-zero", negative_zero.into_bytes()),
         (
             "utf8-bom",
             [b"\xef\xbb\xbf".as_slice(), source.as_slice()].concat(),

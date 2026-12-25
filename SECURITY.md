@@ -42,7 +42,7 @@ Reviewed on 24 December 2026. Adobe's [APSB26-184](https://www.adobe.com/trust/s
 
 The CVE descriptions name no function or file format, and the affected code has not been shown to be reachable through Declawd. OSV and the GitHub Advisory Database list none of these bulletins against the c2pa crate, so the lock checks do not report them.
 
-All three bulletins also name Adobe's `c2patool`. Adobe's October and November ranges include version 0.27.12, and so does NVD's range for the two September CVEs above. CI, the release workflow and contributors use that version as a comparison tool, on the committed fixtures and on files Declawd writes from them. The TrustMark replay in `experiments/trustmark-v1` also signs and reads the images it generates with it. Avoid it for other files.
+All three bulletins also name Adobe's `c2patool`. CI, the release workflow and contributors use it as a comparison tool, on the committed fixtures and on files Declawd writes from them. They now use version 0.29.1, which is above the `c2patool` ranges in all three (the highest ends at 0.28.5). Releases 0.1.0 to 0.4.0 were checked with 0.27.12, which is in Adobe's October and November ranges and in NVD's range for the two September CVEs above. The TrustMark replay in `experiments/trustmark-v1` still needs 0.27.12 to sign and read the images it generates. Avoid that version for other files.
 
 ## RSA removal
 

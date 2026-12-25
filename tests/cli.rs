@@ -1,4 +1,6 @@
 use std::fs;
+use std::io;
+use std::process::{Command as ProcessCommand, Output, Stdio};
 
 use assert_cmd::Command;
 use declawd::{MAX_FINDINGS, TEXT_LIMIT};
@@ -26,6 +28,111 @@ fn inspect_findings_exit_one_and_exit_zero_is_available() {
         .args(["inspect", input.to_str().unwrap(), "--exit-zero"])
         .assert()
         .success();
+}
+
+fn run_into(stdout: impl Into<Stdio>, arguments: &[&str]) -> Output {
+    ProcessCommand::new(assert_cmd::cargo::cargo_bin("declawd"))
+        .args(arguments)
+        .stdout(stdout)
+        .output()
+        .unwrap()
+}
+
+#[test]
+fn a_reader_that_closes_the_pipe_changes_no_exit_code() {
+    let directory = tempdir().unwrap();
+    let path = |name: &str| directory.path().join(name).to_str().unwrap().to_owned();
+    let [marked, dense, text, image] = ["a.txt", "b.txt", "c.txt", "d.jpg"].map(path);
+    fs::write(&marked, "a\u{200b}b").unwrap();
+    fs::write(&dense, "\u{200b}".repeat(MAX_FINDINGS)).unwrap();
+    let synthid = "fixtures/synthid/trace-prepared-v1.json";
+    let textgrain = "fixtures/textgrain/trace-marked-v1.json";
+    let clean_text = ["clean", "text", &marked, "--remove", "U+200B", "--output"];
+    for (code, arguments) in [
+        (1, &["inspect", &marked][..]),
+        (1, &["inspect", &marked, "--json"]),
+        (1, &["inspect", &marked, "--sarif"]),
+        (1, &["inspect", &dense]),
+        (0, &["inspect", &dense, "--exit-zero"]),
+        (0, &["inspect", "README.md"]),
+        (0, &[&clean_text[..], &[&text]].concat()),
+        (
+            0,
+            &[
+                "clean",
+                "c2pa",
+                "fixtures/c2pa/signed.jpg",
+                "--output",
+                &image,
+                "--json",
+            ],
+        ),
+        (0, &["lab", "synthid", "score", synthid]),
+        (0, &["lab", "synthid", "score", synthid, "--json"]),
+        (0, &["lab", "textgrain", "score", textgrain]),
+        (0, &["lab", "textgrain", "score", textgrain, "--json"]),
+        (0, &["--help"]),
+    ] {
+        let (reader, writer) = io::pipe().unwrap();
+        drop(reader);
+        let output = run_into(writer, arguments);
+        assert_eq!(output.status.code(), Some(code), "{arguments:?}");
+        assert_eq!(
+            String::from_utf8(output.stderr).unwrap(),
+            "",
+            "{arguments:?}"
+        );
+    }
+    assert_eq!(fs::read(&text).unwrap(), b"ab");
+    assert_eq!(
+        fs::read(&image).unwrap(),
+        fs::read("fixtures/c2pa/source.jpg").unwrap()
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn a_reader_that_closes_a_socket_changes_no_exit_code() {
+    use std::io::Read;
+    use std::os::{fd::OwnedFd, unix::net::UnixStream};
+    use std::{thread, time::Duration};
+
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.txt");
+    fs::write(&input, "\u{200b}".repeat(MAX_FINDINGS)).unwrap();
+    let (mut reader, writer) = UnixStream::pair().unwrap();
+    let child = ProcessCommand::new(assert_cmd::cargo::cargo_bin("declawd"))
+        .args(["inspect", input.to_str().unwrap()])
+        .stdout(OwnedFd::from(writer))
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    // The report is larger than the socket holds, so the program is waiting in a write when the reader closes. Linux then fails that write with ECONNRESET.
+    reader.read_exact(&mut [0]).unwrap();
+    thread::sleep(Duration::from_millis(100));
+    drop(reader);
+    let output = child.wait_with_output().unwrap();
+    assert_eq!(String::from_utf8(output.stderr).unwrap(), "");
+    assert_eq!(output.status.code(), Some(1));
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_report_that_cannot_be_written_exits_two() {
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.txt");
+    fs::write(&input, "a\u{200b}b").unwrap();
+    for format in [&[][..], &["--json"], &["--sarif"]] {
+        let full = fs::File::options().write(true).open("/dev/full").unwrap();
+        let arguments = [&["inspect", input.to_str().unwrap()], format].concat();
+        let output = run_into(full, &arguments);
+        assert_eq!(output.status.code(), Some(2), "{format:?}");
+        let error = String::from_utf8(output.stderr).unwrap();
+        assert!(
+            error.starts_with("declawd: cannot write the report: No space left on device"),
+            "{format:?}: {error}"
+        );
+    }
 }
 
 #[test]

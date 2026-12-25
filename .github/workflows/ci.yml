@@ -171,6 +171,8 @@ jobs:
         run: ./scripts/check-sboms-clean-checkouts.sh
       - name: Verify the deterministic SynthID teaching bundle
         run: ./scripts/check-synthid-bundle.sh
+      - name: Verify the release archive layout
+        run: python3 -B -m unittest discover -s scripts -p 'test_release_archive.py' -v
 
   c2patool-oracle:
     name: Linux c2patool oracle
@@ -180,7 +182,7 @@ jobs:
       - uses: ./.github/actions/openssl-lts
       - run: cargo build --locked
       - name: Install pinned oracle
-        run: cargo install c2patool --version 0.27.12 --locked
+        run: cargo install c2patool --version 0.29.1 --locked
       - name: Validate test-signed fixtures and cleaned outputs
         run: ./scripts/check-c2patool-fixtures.sh
 

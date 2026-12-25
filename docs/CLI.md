@@ -66,7 +66,7 @@ Successful output is written beside its destination, verified, flushed and atomi
 
 Container checks cover bounded PNG chunks, CRCs, a first 13-byte IHDR, at least one IDAT and an exact empty final IEND. JPEG checks cover bounded segments, scan framing, byte stuffing, restart markers, multiple scans and a terminal EOI. They do not enforce every format semantic or decode pixels. Use a full image decoder when those additional checks are required.
 
-The CLI reports store presence separately from signature or content-binding validation. A store with an invalid signature can still be a removal case. The [public fixture guide](../fixtures/c2pa/public/README.md) records the independent validation and preservation controls. The separate [TrustMark study](../experiments/trustmark-v1/README.md) measures one fixed pixel watermark that remains after store removal.
+The CLI reports store presence separately from signature or content-binding validation. A store with an invalid signature can still be a removal case. The [public fixture guide](../fixtures/c2pa/public/README.md) records the independent validation and preservation controls. The separate [TrustMark study](https://github.com/san-digital/declawd/blob/main/experiments/trustmark-v1/README.md) measures one fixed pixel watermark that remains after store removal.
 
 ## Reports
 
@@ -76,10 +76,12 @@ With `--json`, `inspect` and `clean` follow [`declawd.report/v1`](../spec/report
 |---|---|
 | `0` | Inspection found no supported carrier, or cleaning completed |
 | `1` | Inspection found a supported carrier |
-| `2` | Usage or input failure |
+| `2` | Usage or input failure, or a report that cannot be written |
 | `3` | Post-transform verification failure |
 
 A lab exits with 0 when it prints a result, even if the trace holds nothing to score, with 2 when it refuses the trace and with 3 when the result differs from the trace's `expected`.
+
+A reader that closes the pipe early, as `head` can, does not change the exit code. By the time `clean` reports, its output file is already in place, and it stays there if the report cannot be written.
 
 Use `--exit-zero` when an inspection finding should not stop a shell pipeline. An empty result covers only the channels the tool inspected.
 

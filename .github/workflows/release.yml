@@ -85,8 +85,10 @@ jobs:
         run: ./scripts/check-sboms-clean-checkouts.sh
       - name: Verify the deterministic SynthID teaching bundle
         run: ./scripts/check-synthid-bundle.sh
+      - name: Verify the release archive layout
+        run: python3 -B -m unittest discover -s scripts -p 'test_release_archive.py' -v
       - run: cargo build --locked
-      - run: cargo install c2patool --version 0.27.12 --locked
+      - run: cargo install c2patool --version 0.29.1 --locked
       - run: ./scripts/check-c2patool-fixtures.sh
       - name: Verify committed contract digests
         run: |
@@ -156,7 +158,7 @@ jobs:
           cp "$openssl_prefix/openssl-build.json" stage/
           python3 scripts/generate-release-manifest.py --release "$RELEASE_NAME" --source-revision "$(git rev-parse HEAD)" --output stage/release-manifest-v1.json
           archive="declawd-${RELEASE_NAME}-${TARGET}.tar.gz"
-          tar -czf "$archive" -C stage .
+          python3 scripts/release_archive.py stage --output "$archive"
           shasum -a 256 "$archive" > "${archive}.sha256"
       - name: Package Windows binary
         if: runner.os == 'Windows'

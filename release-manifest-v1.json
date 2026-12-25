@@ -35,8 +35,8 @@
     },
     {
       "path": "fixtures/c2pa/signed-fixture-manifest.json",
-      "byte_length": 1347,
-      "sha256": "c1cdcc3f675f0b9c5f0af536f4c1d26901bd697945cc82c1a5505a2a26e56472"
+      "byte_length": 1346,
+      "sha256": "4d63b1fd038f88b0b6c19700675d6aafec529cd1a956f5e466db0f96cdb4dea2"
     },
     {
       "path": "fixtures/c2pa/signed.jpg",
@@ -285,8 +285,8 @@
     },
     {
       "path": "reference/synthid_reference.py",
-      "byte_length": 15536,
-      "sha256": "338681a8dfa87fe58a06e19917e2393ddb08c2ed079ef06f2c17a535265c2f7f"
+      "byte_length": 15783,
+      "sha256": "218574d6ceca23d6ae384619e37bd61255b66217a48b04fb25a3b6c06ef2aa1e"
     },
     {
       "path": "reference/textgrain-verifier-requirements.txt",
