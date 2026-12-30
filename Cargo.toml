@@ -58,7 +58,7 @@ include = [
 blake3 = { version = "=1.8.9", default-features = false, features = ["pure"] }
 clap = { version = "4.5.45", features = ["derive"] }
 c2pa = { version = "=0.92.10", default-features = false, features = ["file_io", "openssl"] }
-openssl-sys = "=0.9.118"
+openssl-sys = "=0.9.119"
 crc32fast = "1.5.0"
 hex = "0.4.3"
 img-parts = "0.4.0"
